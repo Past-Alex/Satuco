@@ -1,0 +1,6 @@
+{
+  "name": "Aurea Restaurant",
+  "description": "SATUCO Ecuador · E-commerce promocional y catálogo de alta empanadería ecuatoriana de autor en dólares ($ USD) con envíos en Quito, Cumbayá y Samborondón.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
