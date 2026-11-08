@@ -1,5 +1,10 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import {
+  saveStoreConfigToFirebase,
+  subscribeToStoreConfig,
+  saveReviewToFirebase,
+} from '../lib/firebase';
+import {
   RESTAURANT_INFO as DEFAULT_RESTAURANT_INFO,
   DISHES as DEFAULT_DISHES,
   EMPANADA_PACKS as DEFAULT_PACKS,
@@ -53,18 +58,18 @@ export interface ThemePreset {
 
 export const THEME_PRESETS: ThemePreset[] = [
   {
-    id: 'cafe_claro',
-    name: 'SATUCO Artisanal Food Commerce (Marfil, Chocolate & Terracota)',
-    previewColor: '#543724',
-    accentColor: '#D7A64B',
+    id: 'satuco_amarillo',
+    name: 'SATUCO Las Empanadas (Amarillo, Negro & Madera)',
+    previewColor: '#1C1712',
+    accentColor: '#FFCD00',
     config: {
-      primaryColor: '#543724',
-      primaryHoverColor: '#A66B3F',
-      textHeadingColor: '#543724',
-      bodyBgColor: '#F7F1E7',
+      primaryColor: '#1C1712',
+      primaryHoverColor: '#9A6B00',
+      textHeadingColor: '#1C1712',
+      bodyBgColor: '#FFFBF0',
       cardBgColor: '#FFFFFF',
-      accentGoldColor: '#D7A64B',
-      footerBgColor: '#29251F',
+      accentGoldColor: '#FFCD00',
+      footerBgColor: '#16120E',
     },
   },
   {
@@ -513,24 +518,24 @@ const INITIAL_STATE: AppCustomizationState = {
   coupons: DEFAULT_COUPONS,
   sectionHeaders: DEFAULT_SECTION_HEADERS,
   hero: {
-    badgeText: 'ALTA EMPANADERÍA ECUATORIANA',
+    badgeText: 'Recién salidas del horno',
     ratingText: '4.9 ★ · Alta Empanadería Artesanal',
     headlinePre: 'El arte de disfrutar',
-    headlineHighlight: 'una empanada extraordinaria.',
+    headlineHighlight: 'Las Empanadas',
     description:
       'Hojaldre artesanal, ingredientes seleccionados y sabores inspirados en nuestra tierra. Cada empanada es una experiencia recién salida del horno.',
     deliveryTimeEstimate: '30-40 min',
     bannerImage: '/src/assets/images/satuco_hero_empanadas_1794015850822.jpg',
   },
   theme: {
-    primaryColor: '#543724',
-    primaryHoverColor: '#A66B3F',
-    textHeadingColor: '#543724',
-    bodyBgColor: '#F7F1E7',
+    primaryColor: '#1C1712',
+    primaryHoverColor: '#9A6B00',
+    textHeadingColor: '#1C1712',
+    bodyBgColor: '#FFFBF0',
     cardBgColor: '#FFFFFF',
-    accentGoldColor: '#D7A64B',
-    footerBgColor: '#29251F',
-    activePreset: 'cafe_claro',
+    accentGoldColor: '#FFCD00',
+    footerBgColor: '#16120E',
+    activePreset: 'satuco_amarillo',
   },
   dishes: DEFAULT_DISHES,
   packs: DEFAULT_PACKS,
@@ -628,6 +633,15 @@ interface CustomizationContextType {
   importConfigJson: (jsonString: string) => boolean;
 }
 
+// Themes saved before the Satuco brand redesign (old 'cafe_claro' default) are
+// replaced by the new yellow/black brand theme; custom admin themes are kept.
+const migrateTheme = (saved?: Partial<ThemeConfig>): ThemeConfig => {
+  if (!saved || !saved.activePreset || saved.activePreset === 'cafe_claro') {
+    return INITIAL_STATE.theme;
+  }
+  return { ...INITIAL_STATE.theme, ...saved };
+};
+
 const CustomizationContext = createContext<CustomizationContextType | undefined>(undefined);
 
 export const CustomizationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -679,7 +693,7 @@ export const CustomizationProvider: React.FC<{ children: React.ReactNode }> = ({
               ...(parsed.sectionHeaders || {}),
             },
             hero: { ...INITIAL_STATE.hero, ...(parsed.hero || {}) },
-            theme: { ...INITIAL_STATE.theme, ...(parsed.theme || {}) },
+            theme: migrateTheme(parsed.theme),
             oven: { ...INITIAL_STATE.oven, ...(parsed.oven || {}) },
             deunaConfig: { ...INITIAL_STATE.deunaConfig, ...(parsed.deunaConfig || {}) },
             sectionsOrder: loadedSections,
@@ -718,18 +732,66 @@ export const CustomizationProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }, [state.theme]);
 
-  // Persist state to localStorage on update
+  // Real-time synchronization with Firebase Firestore (`satuco_config/main`)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const unsubscribe = subscribeToStoreConfig((remoteData) => {
+      if (!remoteData || typeof remoteData !== 'object') return;
+      setState((prev) => {
+        const merged: AppCustomizationState = {
+          ...prev,
+          ...(remoteData as Partial<AppCustomizationState>),
+          restaurantInfo: {
+            ...prev.restaurantInfo,
+            ...((remoteData.restaurantInfo as Partial<RestaurantInfoConfig>) || {}),
+          },
+          pricingRules: {
+            ...prev.pricingRules,
+            ...((remoteData.pricingRules as Partial<PricingAndPercentagesConfig>) || {}),
+          },
+          hero: { ...prev.hero, ...((remoteData.hero as Partial<HeroConfig>) || {}) },
+          theme: remoteData.theme ? migrateTheme(remoteData.theme as Partial<ThemeConfig>) : prev.theme,
+          oven: { ...prev.oven, ...((remoteData.oven as Partial<OvenConfig>) || {}) },
+          deunaConfig: {
+            ...prev.deunaConfig,
+            ...((remoteData.deunaConfig as Partial<DeunaConfig>) || {}),
+          },
+        };
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              ...merged,
+              catalogFirstV2: true,
+              ecuadorV1: true,
+              artisanalRedesignV5: true,
+            })
+          );
+        } catch {
+          // Ignore localStorage quota issues
+        }
+        return merged;
+      });
+    });
+    return () => unsubscribe();
+  }, []);
+
+  // Persist state to localStorage and Firebase Firestore on update
   const persist = (newState: AppCustomizationState) => {
     setState(newState);
+    const payload = {
+      ...newState,
+      catalogFirstV2: true,
+      ecuadorV1: true,
+      artisanalRedesignV5: true,
+    };
     if (typeof window !== 'undefined') {
       try {
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify({ ...newState, catalogFirstV2: true, ecuadorV1: true, artisanalRedesignV5: true })
-        );
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (err) {
         console.error('Failed to persist to localStorage', err);
       }
+      saveStoreConfigToFirebase(payload);
     }
   };
 
@@ -1185,7 +1247,7 @@ export const CustomizationProvider: React.FC<{ children: React.ReactNode }> = ({
           coupons: Array.isArray(parsed.coupons) ? parsed.coupons : DEFAULT_COUPONS,
           sectionHeaders: { ...DEFAULT_SECTION_HEADERS, ...(parsed.sectionHeaders || {}) },
           hero: { ...INITIAL_STATE.hero, ...(parsed.hero || {}) },
-          theme: { ...INITIAL_STATE.theme, ...(parsed.theme || {}) },
+          theme: migrateTheme(parsed.theme),
           oven: { ...INITIAL_STATE.oven, ...(parsed.oven || {}) },
           sectionsOrder: Array.isArray(parsed.sectionsOrder) && parsed.sectionsOrder.length > 0 ? parsed.sectionsOrder : DEFAULT_SECTIONS_ORDER,
           customSections: Array.isArray(parsed.customSections) ? parsed.customSections : [],

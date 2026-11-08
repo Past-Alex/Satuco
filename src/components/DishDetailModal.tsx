@@ -29,14 +29,14 @@ export default function DishDetailModal({ dish, onClose, onAddToCart }: DishDeta
     <div data-lenis-prevent="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div 
         data-lenis-prevent="true"
-        className="relative w-full max-w-xl bg-white border border-[#ded2be] rounded-3xl shadow-2xl overflow-hidden text-[#543d2b] max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-xl bg-white border border-[#EADFC2] rounded-3xl shadow-2xl overflow-hidden text-[#2A2118] max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="relative p-6 sm:p-9 bg-gradient-to-r from-[#fbf9f5] via-[#f7f2e8] to-[#f2ebd9] border-b border-[#e5dcd0]">
+        <div className="relative p-6 sm:p-9 bg-gradient-to-r from-[#FFFBF0] via-[#FFFBF0] to-[#FFF4D1] border-b border-[#e5dcd0]">
           <button
             onClick={onClose}
-            className="absolute top-4 sm:top-5 right-4 sm:right-5 p-2 rounded-full bg-white/80 text-[#7a6a58] hover:text-[#543d2b] hover:bg-white shadow-2xs transition-colors cursor-pointer"
+            className="absolute top-4 sm:top-5 right-4 sm:right-5 p-2 rounded-full bg-white/80 text-[#7a6a58] hover:text-[#2A2118] hover:bg-white shadow-2xs transition-colors cursor-pointer"
             aria-label="Cerrar"
           >
             <X className="w-5 h-5" />
@@ -47,19 +47,19 @@ export default function DishDetailModal({ dish, onClose, onAddToCart }: DishDeta
             <ProductVisual
               item={dish}
               kind="dish"
-              className="w-full h-44 sm:h-52 rounded-2xl border border-[#ded2be] shadow-sm"
+              className="w-full h-44 sm:h-52 rounded-2xl border border-[#EADFC2] shadow-sm"
             />
           </div>
 
           {/* Sello de Lacre */}
           <div className="flex items-center gap-2 text-xs font-serif uppercase tracking-wider mb-2">
-            <span className="bg-white/90 px-3 py-1 rounded-md shadow-2xs border border-[#ded2be] font-mono text-[10px] text-[#543d2b]">
+            <span className="bg-white/90 px-3 py-1 rounded-md shadow-2xs border border-[#EADFC2] font-mono text-[10px] text-[#2A2118]">
               🏷️ Sello: {dish.sealStamp || state.restaurantInfo.name}
             </span>
             {dish.isBestseller && (
               <span 
                 style={{ color: state.theme.primaryColor }}
-                className="bg-[#f2ebd9] px-3 py-1 rounded-md text-[10px] font-bold"
+                className="bg-[#FFF4D1] px-3 py-1 rounded-md text-[10px] font-bold"
               >
                 ★ Gran Reserva
               </span>
@@ -99,7 +99,7 @@ export default function DishDetailModal({ dish, onClose, onAddToCart }: DishDeta
           </div>
 
           {/* Repulgue Box */}
-          <div className="p-4 rounded-2xl bg-[#faf7f2] border border-[#ded2be] space-y-2">
+          <div className="p-4 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] space-y-2">
             <div className="flex items-center justify-between">
               <span 
                 style={{ color: state.theme.textHeadingColor }}
@@ -112,7 +112,7 @@ export default function DishDetailModal({ dish, onClose, onAddToCart }: DishDeta
             {dish.pairingSauce && (
               <div 
                 style={{ color: state.theme.primaryColor }}
-                className="flex items-center justify-between pt-2 border-t border-[#f0e7d8]"
+                className="flex items-center justify-between pt-2 border-t border-[#FFF4D1]"
               >
                 <span className="font-serif font-bold">Emulsión recomendada:</span>
                 <span className="font-serif italic truncate">{dish.pairingSauce}</span>
@@ -128,7 +128,7 @@ export default function DishDetailModal({ dish, onClose, onAddToCart }: DishDeta
             >
               Modalidad de entrega:
             </label>
-            <div className="grid grid-cols-2 gap-2 p-1 bg-[#f5efe6] rounded-2xl">
+            <div className="grid grid-cols-2 gap-2 p-1 bg-[#FFFBF0] rounded-2xl">
               <button
                 type="button"
                 onClick={() => setBakingStyle('horneadas_calientes')}
@@ -136,7 +136,7 @@ export default function DishDetailModal({ dish, onClose, onAddToCart }: DishDeta
                 className={`py-2.5 px-3 rounded-xl text-xs font-serif flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   bakingStyle === 'horneadas_calientes'
                     ? 'font-bold shadow-xs'
-                    : 'text-[#6b5844] hover:text-[#543d2b]'
+                    : 'text-[#6b5844] hover:text-[#2A2118]'
                 }`}
               >
                 <Flame className="w-3.5 h-3.5 text-white" />
@@ -149,7 +149,7 @@ export default function DishDetailModal({ dish, onClose, onAddToCart }: DishDeta
                 className={`py-2.5 px-3 rounded-xl text-xs font-serif flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   bakingStyle === 'para_hornear_en_casa'
                     ? 'font-bold shadow-xs'
-                    : 'text-[#6b5844] hover:text-[#543d2b]'
+                    : 'text-[#6b5844] hover:text-[#2A2118]'
                 }`}
               >
                 <Snowflake className="w-3.5 h-3.5 text-sky-300" />
@@ -167,20 +167,20 @@ export default function DishDetailModal({ dish, onClose, onAddToCart }: DishDeta
               >
                 Unidades:
               </span>
-              <div className="flex items-center border border-[#ded2be] rounded-full bg-white">
+              <div className="flex items-center border border-[#EADFC2] rounded-full bg-white">
                 <button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
                   disabled={quantity <= 1}
-                  className="p-2 text-[#6b5844] hover:text-[#543d2b] disabled:opacity-30 cursor-pointer"
+                  className="p-2 text-[#6b5844] hover:text-[#2A2118] disabled:opacity-30 cursor-pointer"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
-                <span className="px-3 text-sm font-serif tabular-nums font-bold text-[#543d2b]">
+                <span className="px-3 text-sm font-serif tabular-nums font-bold text-[#2A2118]">
                   {quantity}
                 </span>
                 <button
                   onClick={() => setQuantity(quantity + 1)}
-                  className="p-2 text-[#6b5844] hover:text-[#543d2b] cursor-pointer"
+                  className="p-2 text-[#6b5844] hover:text-[#2A2118] cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
@@ -200,10 +200,10 @@ export default function DishDetailModal({ dish, onClose, onAddToCart }: DishDeta
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 sm:p-6 bg-[#faf7f2] border-t border-[#ded2be] flex items-center justify-end gap-3">
+        <div className="p-4 sm:p-6 bg-[#FFFBF0] border-t border-[#EADFC2] flex items-center justify-end gap-3">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-xs font-serif text-[#7a6a58] hover:text-[#543d2b] cursor-pointer"
+            className="px-4 py-2 text-xs font-serif text-[#7a6a58] hover:text-[#2A2118] cursor-pointer"
           >
             Cerrar
           </button>

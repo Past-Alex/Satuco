@@ -152,15 +152,15 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
     <section id="armar-caja" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
       {/* Editorial Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-        <span className="inline-block text-[11px] font-sans font-semibold uppercase tracking-[0.22em] text-[#A66B3F] mb-2">
+        <span className="inline-block text-[11px] font-sans font-semibold uppercase tracking-[0.22em] text-[#9A6B00] mb-2">
           Experiencia Interactiva · Armador de Cofres 3D
         </span>
 
-        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#543724] tracking-tight leading-tight mb-3 font-normal">
+        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#1C1712] tracking-tight leading-tight mb-3 font-normal">
           Arma tu caja de degustación a medida
         </h2>
 
-        <p className="text-sm sm:text-base text-[#29251F]/80 font-sans max-w-2xl mx-auto leading-relaxed">
+        <p className="text-sm sm:text-base text-[#16120E]/80 font-sans max-w-2xl mx-auto leading-relaxed">
           Elige el tamaño de tu cofre, combina tus sabores favoritos recién salidos del horno y selecciona nuestras salsas artesanales incluidas.
         </p>
       </div>
@@ -177,21 +177,21 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
               onClick={() => handlePackChange(pack)}
               className={`relative text-left p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
                 isSelected
-                  ? 'bg-white border-[#543724] ring-2 ring-[#543724]/15 shadow-md'
-                  : 'bg-[#EFE5D6]/60 border-[#543724]/12 hover:bg-white hover:border-[#A66B3F]/45'
+                  ? 'bg-white border-[#1C1712] ring-2 ring-[#1C1712]/15 shadow-md'
+                  : 'bg-[#FFF4D1]/60 border-[#1C1712]/12 hover:bg-white hover:border-[#9A6B00]/45'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-[10px] font-sans font-semibold uppercase tracking-[0.16em] text-[#A66B3F]">
+                  <span className="text-[10px] font-sans font-semibold uppercase tracking-[0.16em] text-[#9A6B00]">
                     {pack.empanadasCount} Empanadas · {pack.saucesCount} Salsas
                   </span>
                   {pack.tag && (
                     <span
                       className={`px-2 py-0.5 rounded text-[10px] font-sans font-semibold uppercase tracking-wider ${
                         isSelected
-                          ? 'bg-[#543724] text-[#F7F1E7]'
-                          : 'bg-[#F7F1E7] text-[#543724] border border-[#543724]/15'
+                          ? 'bg-[#1C1712] text-[#FFFBF0]'
+                          : 'bg-[#FFFBF0] text-[#1C1712] border border-[#1C1712]/15'
                       }`}
                     >
                       {pack.tag}
@@ -199,26 +199,26 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
                   )}
                 </div>
 
-                <h3 className="font-serif text-xl text-[#543724] font-normal mb-1">{pack.name}</h3>
-                <p className="text-xs text-[#29251F]/70 font-sans leading-relaxed line-clamp-2 mb-4">
+                <h3 className="font-serif text-xl text-[#1C1712] font-normal mb-1">{pack.name}</h3>
+                <p className="text-xs text-[#16120E]/70 font-sans leading-relaxed line-clamp-2 mb-4">
                   {pack.description}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[#543724]/10 flex items-baseline justify-between gap-2 w-full">
+              <div className="pt-3 border-t border-[#1C1712]/10 flex items-baseline justify-between gap-2 w-full">
                 <div>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="font-serif text-2xl font-semibold text-[#543724] tabular-nums">
+                    <span className="font-serif text-2xl font-semibold text-[#1C1712] tabular-nums">
                       ${pack.price.toFixed(2)}
                     </span>
                     {pack.originalPrice && (
-                      <span className="text-xs text-[#29251F]/45 line-through tabular-nums">
+                      <span className="text-xs text-[#16120E]/45 line-through tabular-nums">
                         ${pack.originalPrice.toFixed(2)}
                       </span>
                     )}
                   </div>
                   {saving > 0 && (
-                    <span className="text-[10px] font-sans font-semibold text-[#A66B3F] block">
+                    <span className="text-[10px] font-sans font-semibold text-[#9A6B00] block">
                       Ahorras ${saving.toFixed(2)} USD
                     </span>
                   )}
@@ -227,8 +227,8 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
                 <div
                   className={`w-6 h-6 rounded-full border flex items-center justify-center ${
                     isSelected
-                      ? 'bg-[#543724] border-[#543724] text-[#F7F1E7]'
-                      : 'border-[#543724]/25 text-transparent'
+                      ? 'bg-[#1C1712] border-[#1C1712] text-[#FFFBF0]'
+                      : 'border-[#1C1712]/25 text-transparent'
                   }`}
                 >
                   <CheckCircle2 className="w-4 h-4" />
@@ -242,13 +242,13 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
       {/* Main Dual Stage: Interactive Box Tray + Flavor Selector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start mb-8">
         {/* LEFT: Interactive Box Visualization */}
-        <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-[#EFE5D6] border border-[#543724]/15 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#543724]/12 mb-6">
+        <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-[#FFF4D1] border border-[#1C1712]/15 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#1C1712]/12 mb-6">
             <div>
-              <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.18em] text-[#A66B3F] block">
+              <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.18em] text-[#9A6B00] block">
                 Tu Cofre Personalizado · {activePack.name}
               </span>
-              <div className="font-serif text-xl sm:text-2xl text-[#543724] mt-0.5">
+              <div className="font-serif text-xl sm:text-2xl text-[#1C1712] mt-0.5">
                 {slotItems.length} de {activePack.empanadasCount} empanadas seleccionadas
               </div>
             </div>
@@ -257,9 +257,9 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
               <button
                 type="button"
                 onClick={handleAutoFill}
-                className="px-4 py-2 rounded-xl bg-white hover:bg-[#F7F1E7] text-[#543724] font-sans font-semibold text-xs border border-[#543724]/15 transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                className="px-4 py-2 rounded-xl bg-white hover:bg-[#FFFBF0] text-[#1C1712] font-sans font-semibold text-xs border border-[#1C1712]/15 transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#D7A64B]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#FFCD00]" />
                 <span>Selección del Chef</span>
               </button>
 
@@ -267,7 +267,7 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
                 <button
                   type="button"
                   onClick={handleResetSlots}
-                  className="p-2 rounded-xl bg-white hover:bg-[#F7F1E7] text-[#543724] border border-[#543724]/15 transition-colors cursor-pointer"
+                  className="p-2 rounded-xl bg-white hover:bg-[#FFFBF0] text-[#1C1712] border border-[#1C1712]/15 transition-colors cursor-pointer"
                   title="Vaciar caja"
                 >
                   <RotateCcw className="w-4 h-4" />
@@ -296,8 +296,8 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
                   onClick={() => item && removeDishFromSlot(slotIndex)}
                   className={`relative aspect-[4/3] rounded-2xl border transition-all duration-200 overflow-hidden flex flex-col items-center justify-center select-none ${
                     item
-                      ? 'bg-white border-[#543724]/25 shadow-xs cursor-pointer group'
-                      : 'bg-[#F7F1E7]/75 border-dashed border-[#543724]/25 text-[#543724]/50'
+                      ? 'bg-white border-[#1C1712]/25 shadow-xs cursor-pointer group'
+                      : 'bg-[#FFFBF0]/75 border-dashed border-[#1C1712]/25 text-[#1C1712]/50'
                   }`}
                 >
                   {item ? (
@@ -316,23 +316,23 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
                       ) : (
                         <ProductVisual item={item} kind="dish" compact className="w-full h-full" />
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#29251F]/80 via-[#29251F]/10 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#16120E]/80 via-[#16120E]/10 to-transparent" />
                       <div className="absolute bottom-2 left-2 right-2 text-left">
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#D7A64B] font-bold block leading-none">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#FFCD00] font-bold block leading-none">
                           {item.sealStamp}
                         </span>
-                        <span className="text-[11px] font-serif text-[#F7F1E7] truncate block">
+                        <span className="text-[11px] font-serif text-[#FFFBF0] truncate block">
                           {item.name}
                         </span>
                       </div>
-                      <span className="absolute inset-0 bg-[#543724]/90 text-[#F7F1E7] text-xs font-sans font-semibold uppercase tracking-wider flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="absolute inset-0 bg-[#1C1712]/90 text-[#FFFBF0] text-xs font-sans font-semibold uppercase tracking-wider flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                         Quitar
                       </span>
                     </motion.div>
                   ) : (
                     <div className="flex flex-col items-center text-center p-2">
-                      <span className="font-serif text-sm text-[#543724]/60">Espacio #{slotIndex + 1}</span>
-                      <span className="text-[11px] font-sans text-[#29251F]/45">Elige un sabor</span>
+                      <span className="font-serif text-sm text-[#1C1712]/60">Espacio #{slotIndex + 1}</span>
+                      <span className="text-[11px] font-sans text-[#16120E]/45">Elige un sabor</span>
                     </div>
                   )}
                 </div>
@@ -341,21 +341,21 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
           </div>
 
           {/* Baking Mode Selector */}
-          <div className="mt-6 pt-5 border-t border-[#543724]/12 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            <span className="text-xs font-sans font-semibold text-[#543724] uppercase tracking-wider">
+          <div className="mt-6 pt-5 border-t border-[#1C1712]/12 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <span className="text-xs font-sans font-semibold text-[#1C1712] uppercase tracking-wider">
               Preparación de tu caja:
             </span>
-            <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#F7F1E7] rounded-xl border border-[#543724]/15">
+            <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#FFFBF0] rounded-xl border border-[#1C1712]/15">
               <button
                 type="button"
                 onClick={() => setBakingStyle('horneadas_calientes')}
                 className={`py-2 px-3.5 rounded-lg text-xs font-sans font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                   bakingStyle === 'horneadas_calientes'
-                    ? 'bg-[#543724] text-[#F7F1E7] font-semibold shadow-2xs'
-                    : 'text-[#543724] hover:bg-[#EFE5D6]'
+                    ? 'bg-[#1C1712] text-[#FFFBF0] font-semibold shadow-2xs'
+                    : 'text-[#1C1712] hover:bg-[#FFF4D1]'
                 }`}
               >
-                <Flame className="w-3.5 h-3.5 text-[#D7A64B]" />
+                <Flame className="w-3.5 h-3.5 text-[#FFCD00]" />
                 <span>Recién horneadas</span>
               </button>
               <button
@@ -363,11 +363,11 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
                 onClick={() => setBakingStyle('para_hornear_en_casa')}
                 className={`py-2 px-3.5 rounded-lg text-xs font-sans font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                   bakingStyle === 'para_hornear_en_casa'
-                    ? 'bg-[#543724] text-[#F7F1E7] font-semibold shadow-2xs'
-                    : 'text-[#543724] hover:bg-[#EFE5D6]'
+                    ? 'bg-[#1C1712] text-[#FFFBF0] font-semibold shadow-2xs'
+                    : 'text-[#1C1712] hover:bg-[#FFF4D1]'
                 }`}
               >
-                <Snowflake className="w-3.5 h-3.5 text-[#D7A64B]" />
+                <Snowflake className="w-3.5 h-3.5 text-[#FFCD00]" />
                 <span>Para hornear en casa</span>
               </button>
             </div>
@@ -375,19 +375,19 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
         </div>
 
         {/* RIGHT: Flavor Picker List */}
-        <div className="lg:col-span-5 bg-white border border-[#543724]/12 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-[#EFE5D6]">
+        <div className="lg:col-span-5 bg-white border border-[#1C1712]/12 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#FFF4D1]">
             <div>
-              <h3 className="font-serif text-lg sm:text-xl text-[#543724] font-normal">
+              <h3 className="font-serif text-lg sm:text-xl text-[#1C1712] font-normal">
                 Elige tus sabores
               </h3>
-              <span className="text-xs text-[#29251F]/70 font-sans">
+              <span className="text-xs text-[#16120E]/70 font-sans">
                 {remainingEmpanadas > 0
                   ? `Selecciona ${remainingEmpanadas} ${remainingEmpanadas === 1 ? 'empanada más' : 'empanadas más'}`
                   : 'Caja completa y lista para añadir'}
               </span>
             </div>
-            <span className="text-xs font-sans font-semibold text-[#543724] bg-[#EFE5D6] px-3 py-1 rounded-full">
+            <span className="text-xs font-sans font-semibold text-[#1C1712] bg-[#FFF4D1] px-3 py-1 rounded-full">
               {slotItems.length} / {activePack.empanadasCount}
             </span>
           </div>
@@ -404,8 +404,8 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
                   onClick={() => addDishToSlot(dish)}
                   className={`p-3 rounded-2xl border transition-all flex items-center justify-between gap-3 cursor-pointer ${
                     currentInBox > 0
-                      ? 'bg-[#F7F1E7] border-[#543724]'
-                      : 'bg-white border-[#543724]/10 hover:bg-[#F7F1E7]/60'
+                      ? 'bg-[#FFFBF0] border-[#1C1712]'
+                      : 'bg-white border-[#1C1712]/10 hover:bg-[#FFFBF0]/60'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -416,25 +416,25 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
                       className="w-14 h-11 rounded-xl shrink-0"
                     />
                     <div className="min-w-0">
-                      <div className="font-serif text-sm sm:text-base text-[#543724] font-normal truncate">
+                      <div className="font-serif text-sm sm:text-base text-[#1C1712] font-normal truncate">
                         {dish.name}
                       </div>
-                      <span className="text-[11px] text-[#29251F]/65 block truncate font-sans">
-                        Sello <strong className="text-[#A66B3F]">{dish.sealStamp}</strong> · Valor ref. ${dish.price.toFixed(2)}
+                      <span className="text-[11px] text-[#16120E]/65 block truncate font-sans">
+                        Sello <strong className="text-[#9A6B00]">{dish.sealStamp}</strong> · Valor ref. ${dish.price.toFixed(2)}
                       </span>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
                     {currentInBox > 0 && (
-                      <span className="w-6 h-6 rounded-full bg-[#A66B3F] text-white text-xs font-sans font-semibold flex items-center justify-center">
+                      <span className="w-6 h-6 rounded-full bg-[#9A6B00] text-white text-xs font-sans font-semibold flex items-center justify-center">
                         {currentInBox}
                       </span>
                     )}
                     <button
                       type="button"
                       disabled={slotItems.length >= activePack.empanadasCount}
-                      className="w-8 h-8 rounded-xl bg-[#543724] text-[#F7F1E7] flex items-center justify-center disabled:opacity-25 cursor-pointer hover:bg-[#3f291b] transition-colors"
+                      className="w-8 h-8 rounded-xl bg-[#1C1712] text-[#FFFBF0] flex items-center justify-center disabled:opacity-25 cursor-pointer hover:bg-[#0F0C09] transition-colors"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
@@ -447,13 +447,13 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
       </div>
 
       {/* Step 3: Included Artisanal Sauces */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#543724]/12 shadow-xs mb-8 space-y-4">
+      <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#1C1712]/12 shadow-xs mb-8 space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div>
-            <h3 className="font-serif text-xl text-[#543724] font-normal">
+            <h3 className="font-serif text-xl text-[#1C1712] font-normal">
               Salsas artesanales incluidas ({totalSaucesSelected} de {activePack.saucesCount})
             </h3>
-            <span className="text-xs text-[#29251F]/70 font-sans">
+            <span className="text-xs text-[#16120E]/70 font-sans">
               {remainingSauces > 0
                 ? `Elige ${remainingSauces} ${remainingSauces === 1 ? 'salsa más' : 'salsas más'} sin costo adicional`
                 : 'Selección de salsas completa'}
@@ -469,40 +469,40 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
                 key={sauce.id}
                 className={`p-4 rounded-2xl border transition-all flex flex-col justify-between ${
                   count > 0
-                    ? 'bg-[#F7F1E7] border-[#543724]'
-                    : 'bg-[#F7F1E7]/50 border-[#543724]/10'
+                    ? 'bg-[#FFFBF0] border-[#1C1712]'
+                    : 'bg-[#FFFBF0]/50 border-[#1C1712]/10'
                 }`}
               >
                 <div>
-                  <div className="font-serif text-base text-[#543724] font-normal mb-1">
+                  <div className="font-serif text-base text-[#1C1712] font-normal mb-1">
                     {sauce.name}
                   </div>
-                  <div className="text-xs text-[#29251F]/70 font-sans leading-relaxed mb-3 line-clamp-2">
+                  <div className="text-xs text-[#16120E]/70 font-sans leading-relaxed mb-3 line-clamp-2">
                     {sauce.description}
                   </div>
                 </div>
 
-                <div className="pt-2.5 border-t border-[#543724]/10 flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-sans font-semibold text-[#A66B3F] uppercase tracking-wider">
+                <div className="pt-2.5 border-t border-[#1C1712]/10 flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-sans font-semibold text-[#9A6B00] uppercase tracking-wider">
                     {sauce.spiciness > 0 ? `Picor ${sauce.spiciness}/3` : 'Suave'}
                   </span>
-                  <div className="flex items-center border border-[#543724]/15 rounded-lg bg-white p-0.5">
+                  <div className="flex items-center border border-[#1C1712]/15 rounded-lg bg-white p-0.5">
                     <button
                       type="button"
                       onClick={() => decrementSauce(sauce.id)}
                       disabled={count <= 0}
-                      className="w-6 h-6 flex items-center justify-center text-[#543724] disabled:opacity-25 cursor-pointer"
+                      className="w-6 h-6 flex items-center justify-center text-[#1C1712] disabled:opacity-25 cursor-pointer"
                     >
                       <Minus className="w-3 h-3" />
                     </button>
-                    <span className="w-6 text-center text-xs font-sans font-semibold text-[#29251F]">
+                    <span className="w-6 text-center text-xs font-sans font-semibold text-[#16120E]">
                       {count}
                     </span>
                     <button
                       type="button"
                       onClick={() => incrementSauce(sauce.id)}
                       disabled={totalSaucesSelected >= activePack.saucesCount}
-                      className="w-6 h-6 flex items-center justify-center text-[#543724] disabled:opacity-25 cursor-pointer"
+                      className="w-6 h-6 flex items-center justify-center text-[#1C1712] disabled:opacity-25 cursor-pointer"
                     >
                       <Plus className="w-3 h-3" />
                     </button>
@@ -515,36 +515,36 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
       </div>
 
       {/* Step 4: Summary & Add Custom Box to Cart Bar */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-[#543724] text-[#F7F1E7] shadow-md flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5">
+      <div className="p-6 sm:p-8 rounded-3xl bg-[#1C1712] text-[#FFFBF0] shadow-md flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.18em] text-[#D7A64B]">
+            <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.18em] text-[#FFCD00]">
               Resumen de tu caja · {activePack.name}
             </span>
             {packSavings > 0 && (
-              <span className="px-2 py-0.5 rounded bg-[#D7A64B]/20 text-[#D7A64B] text-[10px] font-sans font-semibold flex items-center gap-1">
+              <span className="px-2 py-0.5 rounded bg-[#FFCD00]/20 text-[#FFCD00] text-[10px] font-sans font-semibold flex items-center gap-1">
                 <Tag className="w-3 h-3" />
                 Ahorro incluido: ${packSavings.toFixed(2)}
               </span>
             )}
           </div>
-          <div className="font-serif text-xl sm:text-2xl text-[#F7F1E7]">
+          <div className="font-serif text-xl sm:text-2xl text-[#FFFBF0]">
             {slotItems.length} de {activePack.empanadasCount} empanadas ·{' '}
             {bakingStyle === 'horneadas_calientes' ? 'Recién horneadas' : 'Para hornear en casa'}
           </div>
-          <span className="text-xs text-[#EFE5D6]/80 font-sans block mt-0.5">
+          <span className="text-xs text-[#FFF4D1]/80 font-sans block mt-0.5">
             {isComplete
               ? 'Tu selección está completa y lista para añadir al carrito.'
               : `Selecciona ${remainingEmpanadas} ${remainingEmpanadas === 1 ? 'sabor más' : 'sabores más'} para completar tu caja.`}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-4 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-[#F7F1E7]/15">
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-4 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-[#FFFBF0]/15">
           <div className="text-left sm:text-right">
-            <span className="text-[11px] text-[#EFE5D6]/75 block uppercase tracking-wider font-sans">
+            <span className="text-[11px] text-[#FFF4D1]/75 block uppercase tracking-wider font-sans">
               Precio total del cofre
             </span>
-            <span className="font-serif text-2xl sm:text-3xl text-[#F7F1E7] tabular-nums font-semibold">
+            <span className="font-serif text-2xl sm:text-3xl text-[#FFFBF0] tabular-nums font-semibold">
               ${activePack.price.toFixed(2)} USD
             </span>
           </div>
@@ -553,7 +553,7 @@ export default function BoxBuilderSection({ onAddBoxToCart }: BoxBuilderSectionP
             type="button"
             onClick={handleAddToCart}
             disabled={!isComplete}
-            className="px-7 py-4 bg-[#D7A64B] hover:bg-[#c8963c] text-[#29251F] text-xs font-sans font-semibold uppercase tracking-[0.15em] rounded-xl shadow-sm transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+            className="px-7 py-4 bg-[#FFCD00] hover:bg-[#c8963c] text-[#16120E] text-xs font-sans font-semibold uppercase tracking-[0.15em] rounded-xl shadow-sm transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
           >
             <ShoppingBag className="w-4 h-4" />
             <span>Añadir caja al carrito</span>

@@ -82,9 +82,9 @@ export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdmin
           <button
             type="button"
             onClick={handleCreateNewPromo}
-            className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#faf7f2] text-[#543d2b] border border-[#ded2be] text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer shadow-2xs"
+            className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#FFFBF0] text-[#2A2118] border border-[#EADFC2] text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer shadow-2xs"
           >
-            <Plus className="w-3.5 h-3.5 text-[#8c6f50]" />
+            <Plus className="w-3.5 h-3.5 text-[#7A6A55]" />
             <span>+ Añadir Promo</span>
           </button>
 
@@ -106,30 +106,30 @@ export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdmin
       {isEditingHeader && (
         <div className="mb-6 p-4 rounded-2xl bg-amber-50/90 border border-amber-300 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div>
-            <label className="block font-serif font-bold text-[#543d2b] mb-1">Insignia Superior:</label>
+            <label className="block font-serif font-bold text-[#2A2118] mb-1">Insignia Superior:</label>
             <input
               type="text"
               value={sectionHeader.badge}
               onChange={(e) => updateSectionHeader('promos', { badge: e.target.value })}
-              className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be]"
+              className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2]"
             />
           </div>
           <div>
-            <label className="block font-serif font-bold text-[#543d2b] mb-1">Título de la Sección:</label>
+            <label className="block font-serif font-bold text-[#2A2118] mb-1">Título de la Sección:</label>
             <input
               type="text"
               value={sectionHeader.title}
               onChange={(e) => updateSectionHeader('promos', { title: e.target.value })}
-              className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be]"
+              className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2]"
             />
           </div>
           <div>
-            <label className="block font-serif font-bold text-[#543d2b] mb-1">Descripción:</label>
+            <label className="block font-serif font-bold text-[#2A2118] mb-1">Descripción:</label>
             <input
               type="text"
               value={sectionHeader.description}
               onChange={(e) => updateSectionHeader('promos', { description: e.target.value })}
-              className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be]"
+              className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2]"
             />
           </div>
         </div>
@@ -137,9 +137,9 @@ export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdmin
 
       {/* Active Coupons Strip */}
       {activeCoupons.length > 0 && (
-        <div className="mb-6 p-3.5 rounded-2xl bg-[#faf7f2] border border-[#ded2be] flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-serif text-[#543d2b]">
-            <Tag className="w-4 h-4 text-[#8c6f50]" />
+        <div className="mb-6 p-3.5 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs font-serif text-[#2A2118]">
+            <Tag className="w-4 h-4 text-[#7A6A55]" />
             <span className="font-bold">Cupones de Descuento Activos (Haz clic para aplicar en tu carrito):</span>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -148,10 +148,10 @@ export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdmin
                 key={coup.id}
                 type="button"
                 onClick={() => onApplyCoupon(coup.code)}
-                className="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-[#ded2be] text-xs font-mono font-bold text-[#543d2b] flex items-center gap-2 shadow-2xs cursor-pointer transition-transform hover:scale-102"
+                className="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-[#EADFC2] text-xs font-mono font-bold text-[#2A2118] flex items-center gap-2 shadow-2xs cursor-pointer transition-transform hover:scale-102"
                 title={coup.description}
               >
-                <span className="text-[#8c6f50]">{coup.code}</span>
+                <span className="text-[#7A6A55]">{coup.code}</span>
                 <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-serif text-[10px]">
                   -{coup.discountPercent}%
                 </span>
@@ -178,10 +178,10 @@ export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdmin
               style={isPrimary ? { backgroundColor: state.theme.primaryColor } : undefined}
               className={`p-5 sm:p-7 rounded-3xl flex flex-col justify-between shadow-xl transition-all duration-300 min-h-[280px] relative group ${
                 isPrimary
-                  ? 'text-[#fbf9f5] border border-black/10'
+                  ? 'text-[#FFFBF0] border border-black/10'
                   : isCream
-                  ? 'bg-gradient-to-br from-[#fbf9f5] to-[#f5efe6] border border-[#ded2be] text-[#543d2b]'
-                  : 'bg-white text-[#543d2b] border border-[#ded2be]'
+                  ? 'bg-gradient-to-br from-[#FFFBF0] to-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]'
+                  : 'bg-white text-[#2A2118] border border-[#EADFC2]'
               }`}
             >
               {/* Quick Edit & Delete Overlay Buttons */}
@@ -225,17 +225,17 @@ export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdmin
                   <span
                     className={`px-3 py-1 rounded-full uppercase tracking-wider text-[10px] ${
                       isPrimary
-                        ? 'bg-white/20 text-[#fbf9f5] border border-white/25'
+                        ? 'bg-white/20 text-[#FFFBF0] border border-white/25'
                         : isCream
                         ? 'bg-[#e2ebd8] text-[#3b694a]'
-                        : 'bg-[#f2ebd9] text-[#543d2b] border border-[#ded2be]'
+                        : 'bg-[#FFF4D1] text-[#2A2118] border border-[#EADFC2]'
                     }`}
                   >
                     {promo.badge}
                   </span>
                   <span
                     style={!isPrimary ? { color: state.theme.primaryColor } : undefined}
-                    className={`font-serif font-bold ${isPrimary ? 'text-[#fbf9f5]' : ''}`}
+                    className={`font-serif font-bold ${isPrimary ? 'text-[#FFFBF0]' : ''}`}
                   >
                     {promo.discountBadge}
                   </span>
@@ -250,7 +250,7 @@ export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdmin
 
                 <p
                   className={`text-xs leading-relaxed mb-4 sm:mb-6 font-sans ${
-                    isPrimary ? 'text-[#f2e6d6]' : 'text-[#6b5844]'
+                    isPrimary ? 'text-[#FFF4D1]' : 'text-[#6b5844]'
                   }`}
                 >
                   {promo.description}
@@ -259,7 +259,7 @@ export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdmin
 
               <div
                 className={`flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t ${
-                  isPrimary ? 'border-white/20' : 'border-[#f0e7d8]'
+                  isPrimary ? 'border-white/20' : 'border-[#FFF4D1]'
                 }`}
               >
                 <div className="flex items-baseline gap-1.5 shrink-0">
@@ -268,7 +268,7 @@ export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdmin
                       className={`text-xs sm:text-sm font-mono tracking-widest px-3 py-1.5 rounded-lg border ${
                         isPrimary
                           ? 'bg-white/20 text-white border-white/30'
-                          : 'bg-[#faf7f2] text-[#543d2b] border-[#ded2be]'
+                          : 'bg-[#FFFBF0] text-[#2A2118] border-[#EADFC2]'
                       }`}
                     >
                       {promo.codeOrPrice}
@@ -300,7 +300,7 @@ export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdmin
                         : { backgroundColor: state.theme.primaryColor }
                     }
                     className={`px-4 py-2 rounded-full text-xs font-serif font-bold uppercase tracking-wider transition-all cursor-pointer hover:scale-105 shrink-0 ${
-                      isPrimary ? 'bg-[#fbf9f5] hover:bg-white' : 'text-white'
+                      isPrimary ? 'bg-[#FFFBF0] hover:bg-white' : 'text-white'
                     }`}
                   >
                     {promo.ctaText}
@@ -315,7 +315,7 @@ export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdmin
                         : { backgroundColor: state.theme.primaryColor }
                     }
                     className={`px-3.5 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-serif uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 hover:scale-105 shrink-0 whitespace-nowrap ml-auto ${
-                      isPrimary ? 'bg-[#fbf9f5] hover:bg-white font-bold' : 'text-white'
+                      isPrimary ? 'bg-[#FFFBF0] hover:bg-white font-bold' : 'text-white'
                     }`}
                   >
                     <span>{promo.ctaText}</span>
@@ -330,7 +330,7 @@ export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdmin
                         : { backgroundColor: state.theme.primaryColor }
                     }
                     className={`px-4 py-2 rounded-full text-xs font-serif uppercase tracking-wider transition-all hover:scale-105 shrink-0 ${
-                      isPrimary ? 'bg-[#fbf9f5] hover:bg-white font-bold' : 'text-white'
+                      isPrimary ? 'bg-[#FFFBF0] hover:bg-white font-bold' : 'text-white'
                     }`}
                   >
                     {promo.ctaText}
@@ -351,17 +351,17 @@ export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdmin
         >
           <div
             data-lenis-prevent="true"
-            className="w-full max-w-lg bg-white border border-[#ded2be] rounded-3xl p-6 shadow-2xl space-y-4 text-xs"
+            className="w-full max-w-lg bg-white border border-[#EADFC2] rounded-3xl p-6 shadow-2xl space-y-4 text-xs"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#f0e7d8] pb-3">
-              <h4 className="font-serif font-bold text-lg text-[#543d2b]">
+            <div className="flex items-center justify-between border-b border-[#FFF4D1] pb-3">
+              <h4 className="font-serif font-bold text-lg text-[#2A2118]">
                 Editar Tarjeta Promocional
               </h4>
               <button
                 type="button"
                 onClick={() => setEditingPromo(null)}
-                className="p-1.5 rounded-full text-[#7a6a58] hover:text-[#543d2b] cursor-pointer"
+                className="p-1.5 rounded-full text-[#7a6a58] hover:text-[#2A2118] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -369,84 +369,84 @@ export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdmin
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-serif font-bold text-[#543d2b] mb-1">Insignia Izquierda:</label>
+                <label className="block font-serif font-bold text-[#2A2118] mb-1">Insignia Izquierda:</label>
                 <input
                   type="text"
                   value={editingPromo.badge}
                   onChange={(e) => setEditingPromo({ ...editingPromo, badge: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
                 />
               </div>
               <div>
-                <label className="block font-serif font-bold text-[#543d2b] mb-1">% o Etiqueta Derecha:</label>
+                <label className="block font-serif font-bold text-[#2A2118] mb-1">% o Etiqueta Derecha:</label>
                 <input
                   type="text"
                   placeholder="Ej: -20% DTO"
                   value={editingPromo.discountBadge}
                   onChange={(e) => setEditingPromo({ ...editingPromo, discountBadge: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block font-serif font-bold text-[#543d2b] mb-1">Título de la Promoción:</label>
+              <label className="block font-serif font-bold text-[#2A2118] mb-1">Título de la Promoción:</label>
               <input
                 type="text"
                 value={editingPromo.title}
                 onChange={(e) => setEditingPromo({ ...editingPromo, title: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be]"
+                className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
               />
             </div>
 
             <div>
-              <label className="block font-serif font-bold text-[#543d2b] mb-1">Descripción:</label>
+              <label className="block font-serif font-bold text-[#2A2118] mb-1">Descripción:</label>
               <textarea
                 rows={2}
                 value={editingPromo.description}
                 onChange={(e) => setEditingPromo({ ...editingPromo, description: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be]"
+                className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block font-serif font-bold text-[#543d2b] mb-1">Precio o Código:</label>
+                <label className="block font-serif font-bold text-[#2A2118] mb-1">Precio o Código:</label>
                 <input
                   type="text"
                   value={editingPromo.codeOrPrice}
                   onChange={(e) => setEditingPromo({ ...editingPromo, codeOrPrice: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
                 />
               </div>
               <div>
-                <label className="block font-serif font-bold text-[#543d2b] mb-1">Precio Tachado (Opc.):</label>
+                <label className="block font-serif font-bold text-[#2A2118] mb-1">Precio Tachado (Opc.):</label>
                 <input
                   type="text"
                   placeholder="Ej: $62.00"
                   value={editingPromo.originalPriceText || ''}
                   onChange={(e) => setEditingPromo({ ...editingPromo, originalPriceText: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
                 />
               </div>
               <div>
-                <label className="block font-serif font-bold text-[#543d2b] mb-1">Texto del Botón:</label>
+                <label className="block font-serif font-bold text-[#2A2118] mb-1">Texto del Botón:</label>
                 <input
                   type="text"
                   value={editingPromo.ctaText}
                   onChange={(e) => setEditingPromo({ ...editingPromo, ctaText: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block font-serif font-bold text-[#543d2b] mb-1">Tipo de Acción:</label>
+                <label className="block font-serif font-bold text-[#2A2118] mb-1">Tipo de Acción:</label>
                 <select
                   value={editingPromo.actionType}
                   onChange={(e) => setEditingPromo({ ...editingPromo, actionType: e.target.value as any })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
                 >
                   <option value="coupon">Activar Cupón</option>
                   <option value="pack">Abrir Cofre / Pack</option>
@@ -454,20 +454,20 @@ export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdmin
                 </select>
               </div>
               <div>
-                <label className="block font-serif font-bold text-[#543d2b] mb-1">Código / Destino:</label>
+                <label className="block font-serif font-bold text-[#2A2118] mb-1">Código / Destino:</label>
                 <input
                   type="text"
                   value={editingPromo.actionTarget}
                   onChange={(e) => setEditingPromo({ ...editingPromo, actionTarget: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
                 />
               </div>
               <div>
-                <label className="block font-serif font-bold text-[#543d2b] mb-1">Estilo de Tarjeta:</label>
+                <label className="block font-serif font-bold text-[#2A2118] mb-1">Estilo de Tarjeta:</label>
                 <select
                   value={editingPromo.styleVariant}
                   onChange={(e) => setEditingPromo({ ...editingPromo, styleVariant: e.target.value as any })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
                 >
                   <option value="primary">Color Principal</option>
                   <option value="white">Blanco Elegante</option>
@@ -476,8 +476,8 @@ export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdmin
               </div>
             </div>
 
-            <div className="flex items-center justify-between p-3 rounded-xl bg-[#faf7f2] border border-[#ded2be]">
-              <span className="font-serif font-bold text-[#543d2b]">Fotografía Opcional en la Tarjeta:</span>
+            <div className="flex items-center justify-between p-3 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]">
+              <span className="font-serif font-bold text-[#2A2118]">Fotografía Opcional en la Tarjeta:</span>
               <div className="flex items-center gap-2">
                 <label
                   style={{ backgroundColor: state.theme.primaryColor }}
@@ -514,7 +514,7 @@ export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdmin
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t border-[#f0e7d8]">
+            <div className="flex justify-end gap-2 pt-2 border-t border-[#FFF4D1]">
               <button
                 type="button"
                 onClick={() => setEditingPromo(null)}

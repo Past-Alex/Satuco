@@ -33,20 +33,20 @@ export default function LiveOvenStatus() {
   return (
     <div 
       style={{ backgroundColor: state.theme.primaryHoverColor }}
-      className="text-[#fbf9f5] border-b border-black/15 py-3.5 px-4 sm:px-6 lg:px-8 shadow-inner transition-colors duration-300"
+      className="text-[#FFFBF0] border-b border-black/15 py-3.5 px-4 sm:px-6 lg:px-8 shadow-inner transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-sans">
         {/* Left: Oven Status */}
         <div className="flex items-center gap-3">
           <div className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#f2e6d6] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#fbf9f5]" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFF4D1] opacity-75" />
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FFFBF0]" />
           </div>
           <div>
-            <span className="font-serif tracking-widest text-[#fbf9f5] uppercase text-[11px] block">
+            <span className="font-serif tracking-widest text-[#FFFBF0] uppercase text-[11px] block">
               Atelier Gastronomique · Hornos de Piedra Volcánica a {state.oven.temperature}°C
             </span>
-            <span className="text-[#ded2be] text-[10px]">
+            <span className="text-[#EADFC2] text-[10px]">
               Tanda de horneado #{currentBatch} en curso · Hojaldrado al punto
             </span>
           </div>
@@ -54,15 +54,15 @@ export default function LiveOvenStatus() {
 
         {/* Center: Live Countdown */}
         <div className="flex items-center gap-2.5 bg-white/15 px-4 py-1.5 rounded-full border border-white/20">
-          <Clock className="w-3.5 h-3.5 text-[#fbf9f5] shrink-0" />
-          <span className="text-[#f2e6d6] text-[11px]">Próxima hornada dorada en:</span>
+          <Clock className="w-3.5 h-3.5 text-[#FFFBF0] shrink-0" />
+          <span className="text-[#FFF4D1] text-[11px]">Próxima hornada dorada en:</span>
           <span className="font-mono text-white font-bold text-xs tracking-wider tabular-nums">
             {timeFormatted} min
           </span>
         </div>
 
         {/* Right: Accolades */}
-        <div className="flex items-center gap-4 text-[#ded2be] text-[11px]">
+        <div className="flex items-center gap-4 text-[#EADFC2] text-[11px]">
           <span className="hidden lg:inline">✦ Quito · Cumbayá · Samborondón</span>
           <span className="hidden sm:inline text-white/30">·</span>
           <span>✦ Hornos Volcánicos Andinos & Takeaway de Autor</span>

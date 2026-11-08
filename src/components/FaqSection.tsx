@@ -41,13 +41,13 @@ export default function FaqSection() {
               key={index}
               style={isOpen ? { borderColor: `${state.theme.primaryColor}55` } : undefined}
               className={`rounded-2xl bg-white border transition-colors duration-300 overflow-hidden ${
-                isOpen ? 'shadow-md ring-1 ring-black/5' : 'border-[#ded2be] shadow-2xs'
+                isOpen ? 'shadow-md ring-1 ring-black/5' : 'border-[#EADFC2] shadow-2xs'
               }`}
             >
               <button
                 type="button"
                 onClick={() => toggleFaq(index)}
-                className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-[#faf7f2]/80 transition-colors select-none"
+                className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-[#FFFBF0]/80 transition-colors select-none"
                 aria-expanded={isOpen}
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -100,8 +100,8 @@ export default function FaqSection() {
                     }}
                     className="overflow-hidden"
                   >
-                    <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-2 text-xs sm:text-sm text-[#5c4f42] leading-relaxed border-t border-[#f0e7d8] bg-[#faf7f2]/70 font-sans">
-                      <p className="pl-6 sm:pl-7 border-l-2 border-[#8c6f50]/30 py-0.5">
+                    <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-2 text-xs sm:text-sm text-[#5c4f42] leading-relaxed border-t border-[#FFF4D1] bg-[#FFFBF0]/70 font-sans">
+                      <p className="pl-6 sm:pl-7 border-l-2 border-[#7A6A55]/30 py-0.5">
                         {faq.a}
                       </p>
                     </div>

@@ -77,14 +77,14 @@ export default function CrossSectionExplorer() {
     <section id="anatomia" className="py-12 sm:py-20 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-[#f2ebd9] border border-[#ded2be] text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-[#543d2b] mb-2 sm:mb-3">
-          <Layers className="w-3.5 h-3.5 text-[#8c6f50]" />
+        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-[#FFF4D1] border border-[#EADFC2] text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-[#2A2118] mb-2 sm:mb-3">
+          <Layers className="w-3.5 h-3.5 text-[#7A6A55]" />
           <span>Haute Couture Culinaria</span>
-          <span className="text-[#8c6f50]">·</span>
+          <span className="text-[#7A6A55]">·</span>
           <span>Radiografía del Hojaldre</span>
         </div>
 
-        <h2 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#543d2b] tracking-tight leading-tight mb-2 font-normal">
+        <h2 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#2A2118] tracking-tight leading-tight mb-2 font-normal">
           Anatomía de la Excelencia
         </h2>
 
@@ -93,7 +93,7 @@ export default function CrossSectionExplorer() {
         </p>
 
         {/* Flavor Selector Tabs */}
-        <div className="mt-5 sm:mt-7 inline-flex p-1 bg-[#ede4d5] rounded-full gap-1 border border-[#ded2be] max-w-full overflow-x-auto no-scrollbar">
+        <div className="mt-5 sm:mt-7 inline-flex p-1 bg-[#FFF4D1] rounded-full gap-1 border border-[#EADFC2] max-w-full overflow-x-auto no-scrollbar">
           {(['carne', 'trufa', 'cuatro_quesos'] as const).map((key) => (
             <button
               key={key}
@@ -103,8 +103,8 @@ export default function CrossSectionExplorer() {
               }}
               className={`px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-serif tracking-wide transition-all cursor-pointer whitespace-nowrap ${
                 activeFlavor === key
-                  ? 'bg-[#8c6f50] text-white shadow-md'
-                  : 'text-[#543d2b] hover:text-[#2b2520]'
+                  ? 'bg-[#7A6A55] text-white shadow-md'
+                  : 'text-[#2A2118] hover:text-[#2b2520]'
               }`}
             >
               {key === 'carne' ? 'Lomo Fino Andino' : key === 'trufa' ? 'Hornado & Queso de Hoja' : '4 Quesos del Ecuador'}
@@ -114,16 +114,16 @@ export default function CrossSectionExplorer() {
       </div>
 
       {/* Main Interactive Stage */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center bg-white border border-[#ded2be] rounded-3xl p-4 sm:p-7 lg:p-10 shadow-xl shadow-[#8c6f50]/5 relative overflow-hidden">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center bg-white border border-[#EADFC2] rounded-3xl p-4 sm:p-7 lg:p-10 shadow-xl shadow-[#7A6A55]/5 relative overflow-hidden">
         {/* Left: Cutaway Graphic */}
-        <div className="md:col-span-7 relative flex flex-col items-center justify-center min-h-[260px] sm:min-h-[340px] p-3 sm:p-6 bg-gradient-to-b from-[#fbf9f5] to-[#f5efe6] rounded-2xl sm:rounded-3xl border border-[#e5dcd0]">
+        <div className="md:col-span-7 relative flex flex-col items-center justify-center min-h-[260px] sm:min-h-[340px] p-3 sm:p-6 bg-gradient-to-b from-[#FFFBF0] to-[#FFFBF0] rounded-2xl sm:rounded-3xl border border-[#e5dcd0]">
           <div className="relative w-full max-w-md aspect-[4/3] flex items-center justify-center select-none">
             <svg viewBox="0 0 500 380" className="w-full h-full filter drop-shadow-xl">
               {/* Outer Golden Crust Dome */}
               <path
                 d="M50 260 C70 120, 220 50, 420 120 C460 170, 460 260, 420 270 C240 310, 110 300, 50 260 Z"
                 fill="url(#luxuryCrust)"
-                stroke="#8c6f50"
+                stroke="#7A6A55"
                 strokeWidth="3"
               />
               {/* Braided Repulgue Top Edge */}
@@ -141,7 +141,7 @@ export default function CrossSectionExplorer() {
                 cy="195"
                 rx="155"
                 ry="75"
-                fill={activeFlavor === 'trufa' ? '#faf7f2' : activeFlavor === 'cuatro_quesos' ? '#fef3c7' : '#5c3d28'}
+                fill={activeFlavor === 'trufa' ? '#FFFBF0' : activeFlavor === 'cuatro_quesos' ? '#fef3c7' : '#5c3d28'}
                 stroke="#785c40"
                 strokeWidth="2.5"
               />
@@ -157,9 +157,9 @@ export default function CrossSectionExplorer() {
               {activeFlavor === 'trufa' && (
                 <>
                   <path d="M180 185 Q260 220 340 185" stroke="#f0ebe1" strokeWidth="16" fill="none" />
-                  <circle cx="220" cy="190" r="6" fill="#543d2b" />
-                  <circle cx="270" cy="180" r="8" fill="#543d2b" />
-                  <circle cx="300" cy="205" r="5" fill="#543d2b" />
+                  <circle cx="220" cy="190" r="6" fill="#2A2118" />
+                  <circle cx="270" cy="180" r="8" fill="#2A2118" />
+                  <circle cx="300" cy="205" r="5" fill="#2A2118" />
                   <rect x="235" y="195" width="28" height="12" rx="3" fill="#991b1b" />
                 </>
               )}
@@ -175,7 +175,7 @@ export default function CrossSectionExplorer() {
               {/* Steam */}
               <path
                 d="M210 110 Q220 80 210 50 M260 95 Q275 65 260 35 M310 110 Q325 80 315 50"
-                stroke="#ded2be"
+                stroke="#EADFC2"
                 strokeWidth="3.5"
                 strokeLinecap="round"
                 fill="none"
@@ -186,8 +186,8 @@ export default function CrossSectionExplorer() {
               <defs>
                 <linearGradient id="luxuryCrust" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#e5c89f" />
-                  <stop offset="40%" stopColor="#c5a880" />
-                  <stop offset="85%" stopColor="#8c6f50" />
+                  <stop offset="40%" stopColor="#FFCD00" />
+                  <stop offset="85%" stopColor="#7A6A55" />
                   <stop offset="100%" stopColor="#6e5238" />
                 </linearGradient>
               </defs>
@@ -211,10 +211,10 @@ export default function CrossSectionExplorer() {
                 >
                   <span className="relative flex h-5 w-5 sm:h-7 sm:w-7 items-center justify-center">
                     <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                      isSelected ? 'bg-[#8c6f50]' : 'bg-[#c5a880]'
+                      isSelected ? 'bg-[#7A6A55]' : 'bg-[#FFCD00]'
                     }`} />
                     <span className={`relative inline-flex rounded-full h-5 w-5 sm:h-7 sm:w-7 items-center justify-center text-[9px] sm:text-[10px] font-serif font-bold shadow-md ${
-                      isSelected ? 'bg-[#8c6f50] text-white ring-2 sm:ring-4 ring-[#ded2be]' : 'bg-white text-[#543d2b] border border-[#8c6f50]'
+                      isSelected ? 'bg-[#7A6A55] text-white ring-2 sm:ring-4 ring-[#EADFC2]' : 'bg-white text-[#2A2118] border border-[#7A6A55]'
                     }`}>
                       {pin.id + 1}
                     </span>
@@ -226,9 +226,9 @@ export default function CrossSectionExplorer() {
 
           <button
             onClick={handleCrunch}
-            className="mt-3 px-3.5 py-1.5 rounded-full bg-white border border-[#ded2be] text-[#543d2b] hover:bg-[#f5efe6] text-[11px] sm:text-xs font-serif font-medium flex items-center gap-1.5 shadow-2xs hover:scale-105 transition-all cursor-pointer"
+            className="mt-3 px-3.5 py-1.5 rounded-full bg-white border border-[#EADFC2] text-[#2A2118] hover:bg-[#FFFBF0] text-[11px] sm:text-xs font-serif font-medium flex items-center gap-1.5 shadow-2xs hover:scale-105 transition-all cursor-pointer"
           >
-            <Volume2 className="w-3.5 h-3.5 text-[#8c6f50]" />
+            <Volume2 className="w-3.5 h-3.5 text-[#7A6A55]" />
             <span>Escuchar Crujido Hojaldre 🔊</span>
           </button>
         </div>
@@ -236,10 +236,10 @@ export default function CrossSectionExplorer() {
         {/* Right: Explanations */}
         <div className="md:col-span-5 space-y-3 sm:space-y-5">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#8c6f50] block mb-0.5">
+            <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#7A6A55] block mb-0.5">
               {current.tag}
             </span>
-            <h3 className="text-xl sm:text-2xl lg:text-3xl font-serif text-[#543d2b] font-normal leading-snug">
+            <h3 className="text-xl sm:text-2xl lg:text-3xl font-serif text-[#2A2118] font-normal leading-snug">
               {current.name}
             </h3>
             <p className="text-[11px] sm:text-xs text-[#7a6a58] mt-0.5 font-serif italic">
@@ -254,15 +254,15 @@ export default function CrossSectionExplorer() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.25 }}
-              className="p-3.5 sm:p-4 rounded-2xl bg-[#faf7f2] border border-[#ded2be] space-y-1.5 shadow-2xs"
+              className="p-3.5 sm:p-4 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] space-y-1.5 shadow-2xs"
             >
-              <div className="flex items-center gap-2 text-xs font-serif text-[#8c6f50] font-bold uppercase tracking-wider">
-                <span className="w-4 h-4 rounded-full bg-[#8c6f50] text-white flex items-center justify-center text-[10px]">
+              <div className="flex items-center gap-2 text-xs font-serif text-[#7A6A55] font-bold uppercase tracking-wider">
+                <span className="w-4 h-4 rounded-full bg-[#7A6A55] text-white flex items-center justify-center text-[10px]">
                   {activePin + 1}
                 </span>
                 <span className="truncate">{pins[activePin].title}</span>
               </div>
-              <p className="text-[11px] sm:text-xs text-[#543d2b] leading-relaxed font-sans font-normal">
+              <p className="text-[11px] sm:text-xs text-[#2A2118] leading-relaxed font-sans font-normal">
                 {activePin === 0 && current.dough}
                 {activePin === 1 && current.filling}
                 {activePin === 2 && current.specialIngredient}
@@ -272,21 +272,21 @@ export default function CrossSectionExplorer() {
 
           <div className="space-y-2.5 pt-1">
             <div className="space-y-1">
-              <div className="flex justify-between text-xs font-medium text-[#543d2b]">
+              <div className="flex justify-between text-xs font-medium text-[#2A2118]">
                 <span className="flex items-center gap-1.5 font-serif text-xs sm:text-sm">✦ Melosidad & Jugo:</span>
-                <span className="font-serif text-xs sm:text-sm font-bold text-[#8c6f50]">{current.juiciness} / 10</span>
+                <span className="font-serif text-xs sm:text-sm font-bold text-[#7A6A55]">{current.juiciness} / 10</span>
               </div>
-              <div className="w-full bg-[#ede4d5] h-1.5 rounded-full overflow-hidden">
-                <div className="bg-[#8c6f50] h-full rounded-full" style={{ width: `${current.juiciness * 10}%` }} />
+              <div className="w-full bg-[#FFF4D1] h-1.5 rounded-full overflow-hidden">
+                <div className="bg-[#7A6A55] h-full rounded-full" style={{ width: `${current.juiciness * 10}%` }} />
               </div>
             </div>
 
             <div className="space-y-1">
-              <div className="flex justify-between text-xs font-medium text-[#543d2b]">
+              <div className="flex justify-between text-xs font-medium text-[#2A2118]">
                 <span className="flex items-center gap-1.5 font-serif text-xs sm:text-sm">✦ Finura del Crujido:</span>
                 <span className="font-serif text-xs sm:text-sm font-bold text-[#a88967]">{current.crispiness} / 10</span>
               </div>
-              <div className="w-full bg-[#ede4d5] h-1.5 rounded-full overflow-hidden">
+              <div className="w-full bg-[#FFF4D1] h-1.5 rounded-full overflow-hidden">
                 <div className="bg-[#a88967] h-full rounded-full" style={{ width: `${current.crispiness * 10}%` }} />
               </div>
             </div>

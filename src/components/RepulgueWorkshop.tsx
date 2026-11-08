@@ -52,11 +52,11 @@ export default function RepulgueWorkshop() {
 
   return (
     <section className="py-12 sm:py-20 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div className="p-5 sm:p-10 lg:p-14 rounded-3xl bg-[#8c6f50] text-[#fbf9f5] shadow-2xl relative overflow-hidden border border-[#785c40]">
+      <div className="p-5 sm:p-10 lg:p-14 rounded-3xl bg-[#7A6A55] text-[#FFFBF0] shadow-2xl relative overflow-hidden border border-[#785c40]">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-10 items-center">
           {/* Left Column: Workshop Story */}
           <div className="md:col-span-6 space-y-4 sm:space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 border border-white/25 text-[10px] sm:text-xs font-serif tracking-widest uppercase text-[#fbf9f5]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 border border-white/25 text-[10px] sm:text-xs font-serif tracking-widest uppercase text-[#FFFBF0]">
               <Sparkles className="w-3.5 h-3.5 text-[#fff3e0]" />
               <span>Orfebrería en Masa Hojaldrada</span>
             </div>
@@ -65,7 +65,7 @@ export default function RepulgueWorkshop() {
               L'Art du Pliage & Repulgue Manual
             </h2>
 
-            <p className="text-xs sm:text-sm text-[#f2e6d6] font-normal leading-relaxed font-sans">
+            <p className="text-xs sm:text-sm text-[#FFF4D1] font-normal leading-relaxed font-sans">
               En SATUCO no intervienen prensas mecánicas. Cada empanada se pliega y sella a mano por nuestras maestras hojaldreras siguiendo códigos heráldicos centenarios que garantizan la pureza y el sabor de cada receta.
             </p>
 
@@ -79,8 +79,8 @@ export default function RepulgueWorkshop() {
                   }}
                   className={`p-2.5 sm:p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
                     selectedRepulgueIndex === idx
-                      ? 'bg-white text-[#543d2b] border-transparent shadow-md font-bold'
-                      : 'bg-white/10 border-white/20 text-[#fbf9f5] hover:bg-white/20'
+                      ? 'bg-white text-[#2A2118] border-transparent shadow-md font-bold'
+                      : 'bg-white/10 border-white/20 text-[#FFFBF0] hover:bg-white/20'
                   }`}
                 >
                   <div className="text-[8px] sm:text-[9px] uppercase tracking-wider font-mono opacity-80">
@@ -95,10 +95,10 @@ export default function RepulgueWorkshop() {
           {/* Right Column */}
           <div className="md:col-span-6 p-5 sm:p-7 lg:p-9 rounded-3xl bg-white/15 backdrop-blur-md border border-white/20 space-y-3 sm:space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] sm:text-[11px] font-serif uppercase tracking-widest text-[#fbf9f5]">
+              <span className="text-[10px] sm:text-[11px] font-serif uppercase tracking-widest text-[#FFFBF0]">
                 {current.difficulty} · {current.foldsCount}
               </span>
-              <span className="bg-white text-[#543d2b] text-[9px] sm:text-[10px] font-mono font-bold px-2.5 sm:px-3 py-1 rounded-full uppercase tracking-wider">
+              <span className="bg-white text-[#2A2118] text-[9px] sm:text-[10px] font-mono font-bold px-2.5 sm:px-3 py-1 rounded-full uppercase tracking-wider">
                 Lacre: {current.stamp}
               </span>
             </div>
@@ -111,11 +111,11 @@ export default function RepulgueWorkshop() {
               ✦ Creación asociada: <strong>{current.flavor}</strong>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#f2e6d6] leading-relaxed font-sans">
+            <p className="text-xs sm:text-sm text-[#FFF4D1] leading-relaxed font-sans">
               {current.description}
             </p>
 
-            <div className="pt-2 sm:pt-3 border-t border-white/20 text-xs text-[#fbf9f5] flex items-center gap-2">
+            <div className="pt-2 sm:pt-3 border-t border-white/20 text-xs text-[#FFFBF0] flex items-center gap-2">
               <Check className="w-4 h-4 text-[#fff3e0] shrink-0" />
               <span className="font-serif italic text-[11px] sm:text-xs">{current.sealMeaning}</span>
             </div>

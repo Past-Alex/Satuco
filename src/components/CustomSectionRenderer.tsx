@@ -46,8 +46,8 @@ export default function CustomSectionRenderer({ section, onCtaClick }: CustomSec
 
     return (
       <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="bg-white border border-[#ded2be] rounded-3xl overflow-hidden shadow-xl">
-          <div className="relative h-72 sm:h-96 w-full bg-[#241a13] overflow-hidden">
+        <div className="bg-white border border-[#EADFC2] rounded-3xl overflow-hidden shadow-xl">
+          <div className="relative h-72 sm:h-96 w-full bg-[#0F0C09] overflow-hidden">
             {section.image ? (
               <img
                 src={section.image}
@@ -56,10 +56,10 @@ export default function CustomSectionRenderer({ section, onCtaClick }: CustomSec
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#2b1f16] via-[#4a3525] to-[#1e150f] text-white p-6 text-center">
+              <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#2b1f16] via-[#4a3525] to-[#0F0C09] text-white p-6 text-center">
                 <span className="text-6xl mb-3">{section.highlightEmoji || '📸'}</span>
                 <span className="font-serif text-lg text-amber-200">{section.title}</span>
-                <span className="text-xs text-[#f2e6d6]/80 mt-1">
+                <span className="text-xs text-[#FFF4D1]/80 mt-1">
                   Haz clic en &quot;Subir Foto&quot; arriba a la derecha para colocar tu imagen promocional
                 </span>
               </div>
@@ -111,9 +111,9 @@ export default function CustomSectionRenderer({ section, onCtaClick }: CustomSec
           </div>
 
           {galleryList.length > 0 && (
-            <div className="p-6 grid grid-cols-1 sm:grid-cols-3 gap-4 bg-[#faf7f2]">
+            <div className="p-6 grid grid-cols-1 sm:grid-cols-3 gap-4 bg-[#FFFBF0]">
               {galleryList.map((imgUrl, i) => (
-                <div key={i} className="h-48 rounded-2xl overflow-hidden border border-[#ded2be] bg-white">
+                <div key={i} className="h-48 rounded-2xl overflow-hidden border border-[#EADFC2] bg-white">
                   <img
                     src={imgUrl}
                     alt={`${section.title} ${i + 1}`}
@@ -133,10 +133,10 @@ export default function CustomSectionRenderer({ section, onCtaClick }: CustomSec
   if (section.layout === 'feature_split') {
     return (
       <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center bg-white border border-[#ded2be] rounded-3xl p-6 sm:p-10 lg:p-14 shadow-xl shadow-[#8c6f50]/5 relative overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center bg-white border border-[#EADFC2] rounded-3xl p-6 sm:p-10 lg:p-14 shadow-xl shadow-[#7A6A55]/5 relative overflow-hidden">
           <div className="md:col-span-7 space-y-4 sm:space-y-6">
             {section.badge && (
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f2ebd9] border border-[#ded2be] text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-[#543d2b]">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF4D1] border border-[#EADFC2] text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-[#2A2118]">
                 <Sparkles
                   style={{ color: state.theme.primaryColor }}
                   className="w-3.5 h-3.5"
@@ -168,7 +168,7 @@ export default function CustomSectionRenderer({ section, onCtaClick }: CustomSec
             {section.cards && section.cards.length > 0 && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {section.cards.map((c, idx) => (
-                  <div key={idx} className="p-3 rounded-2xl bg-[#faf7f2] border border-[#ded2be] space-y-1">
+                  <div key={idx} className="p-3 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] space-y-1">
                     <div className="flex items-center gap-2">
                       <span className="text-lg">{c.icon || '✦'}</span>
                       <h4
@@ -199,7 +199,7 @@ export default function CustomSectionRenderer({ section, onCtaClick }: CustomSec
             )}
           </div>
 
-          <div className="md:col-span-5 relative rounded-3xl bg-gradient-to-br from-[#fbf9f5] via-[#f7f2e8] to-[#f2ebd9] border border-[#ded2be] overflow-hidden min-h-[260px] flex flex-col items-center justify-center">
+          <div className="md:col-span-5 relative rounded-3xl bg-gradient-to-br from-[#FFFBF0] via-[#FFFBF0] to-[#FFF4D1] border border-[#EADFC2] overflow-hidden min-h-[260px] flex flex-col items-center justify-center">
             {section.image ? (
               <img
                 src={section.image}
@@ -212,7 +212,7 @@ export default function CustomSectionRenderer({ section, onCtaClick }: CustomSec
                 <span className="text-6xl sm:text-7xl mb-3 transform hover:scale-110 transition-transform select-none">
                   {section.highlightEmoji || '🥟'}
                 </span>
-                <span className="font-serif text-sm text-[#543d2b] font-bold">
+                <span className="font-serif text-sm text-[#2A2118] font-bold">
                   {section.title}
                 </span>
                 {section.badge && (
@@ -275,7 +275,7 @@ export default function CustomSectionRenderer({ section, onCtaClick }: CustomSec
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif text-white font-normal leading-tight">
               {section.title}
             </h2>
-            <p className="text-xs sm:text-sm text-[#f2e6d6] leading-relaxed font-sans">
+            <p className="text-xs sm:text-sm text-[#FFF4D1] leading-relaxed font-sans">
               {section.description}
             </p>
           </div>
@@ -300,7 +300,7 @@ export default function CustomSectionRenderer({ section, onCtaClick }: CustomSec
                 type="button"
                 onClick={handleButtonClick}
                 style={{ color: state.theme.textHeadingColor }}
-                className="px-7 py-3.5 bg-white hover:bg-[#faf7f2] text-xs font-serif font-bold uppercase tracking-wider rounded-full shadow-lg transition-all flex items-center gap-2 cursor-pointer shrink-0 hover:scale-105 whitespace-nowrap"
+                className="px-7 py-3.5 bg-white hover:bg-[#FFFBF0] text-xs font-serif font-bold uppercase tracking-wider rounded-full shadow-lg transition-all flex items-center gap-2 cursor-pointer shrink-0 hover:scale-105 whitespace-nowrap"
               >
                 <span>{section.buttonText}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -318,7 +318,7 @@ export default function CustomSectionRenderer({ section, onCtaClick }: CustomSec
       <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           {section.badge && (
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f2ebd9] border border-[#ded2be] text-xs font-semibold uppercase tracking-widest text-[#543d2b] mb-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF4D1] border border-[#EADFC2] text-xs font-semibold uppercase tracking-widest text-[#2A2118] mb-3">
               <Sparkles
                 style={{ color: state.theme.primaryColor }}
                 className="w-3.5 h-3.5"
@@ -348,7 +348,7 @@ export default function CustomSectionRenderer({ section, onCtaClick }: CustomSec
           ).map((card, idx) => (
             <div
               key={idx}
-              className="p-6 sm:p-7 rounded-3xl bg-white border border-[#ded2be] hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+              className="p-6 sm:p-7 rounded-3xl bg-white border border-[#EADFC2] hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 {card.image ? (
@@ -356,7 +356,7 @@ export default function CustomSectionRenderer({ section, onCtaClick }: CustomSec
                     src={card.image}
                     alt={card.title}
                     referrerPolicy="no-referrer"
-                    className="w-full h-40 object-cover rounded-2xl mb-4 border border-[#ded2be]"
+                    className="w-full h-40 object-cover rounded-2xl mb-4 border border-[#EADFC2]"
                   />
                 ) : (
                   <span className="text-3xl mb-3 block">{card.icon || '✦'}</span>
@@ -395,13 +395,13 @@ export default function CustomSectionRenderer({ section, onCtaClick }: CustomSec
   // LAYOUT 4: Text Quote (Editorial Manifesto / Chef Quote)
   return (
     <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
-      <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-b from-[#fbf9f5] via-[#f7f2e8] to-[#f2ebd9] border border-[#ded2be] shadow-lg relative">
+      <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-b from-[#FFFBF0] via-[#FFFBF0] to-[#FFF4D1] border border-[#EADFC2] shadow-lg relative">
         <Quote
           style={{ color: state.theme.primaryColor }}
           className="w-10 sm:w-12 h-10 sm:h-12 mx-auto mb-4 opacity-75"
         />
         {section.badge && (
-          <span className="text-[10px] font-serif uppercase tracking-[0.25em] text-[#8c6f50] font-bold block mb-2">
+          <span className="text-[10px] font-serif uppercase tracking-[0.25em] text-[#7A6A55] font-bold block mb-2">
             {section.badge}
           </span>
         )}
@@ -413,7 +413,7 @@ export default function CustomSectionRenderer({ section, onCtaClick }: CustomSec
         </h2>
 
         {(section.quoteAuthor || section.subtitle) && (
-          <div className="pt-3 border-t border-[#ded2be] max-w-xs mx-auto">
+          <div className="pt-3 border-t border-[#EADFC2] max-w-xs mx-auto">
             <div
               style={{ color: state.theme.textHeadingColor }}
               className="font-serif font-bold text-sm"

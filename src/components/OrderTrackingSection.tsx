@@ -85,27 +85,27 @@ export default function OrderTrackingSection({ onGoToShop, currentOrderId }: Ord
     <section id="seguimiento" className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       {/* Title & E-Commerce Tracker Header */}
       <div className="text-center max-w-2xl mx-auto mb-10">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f2ebd9] border border-[#ded2be] text-[#8c6f50] text-xs font-serif uppercase tracking-widest font-bold mb-4 shadow-2xs">
-          <Bike className="w-3.5 h-3.5 text-[#8c6f50]" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF4D1] border border-[#EADFC2] text-[#7A6A55] text-xs font-serif uppercase tracking-widest font-bold mb-4 shadow-2xs">
+          <Bike className="w-3.5 h-3.5 text-[#7A6A55]" />
           <span>E-Commerce Live Dispatch & Tracking</span>
         </div>
-        <h2 className="font-serif text-3xl sm:text-4xl text-[#543d2b] font-bold tracking-tight">
+        <h2 className="font-serif text-3xl sm:text-4xl text-[#2A2118] font-bold tracking-tight">
           Seguimiento de su Pedido en Tiempo Real
         </h2>
-        <p className="text-sm text-[#8c6f50] mt-2.5">
+        <p className="text-sm text-[#7A6A55] mt-2.5">
           Consulte el estado exacto de cocción de sus empanadas y la ubicación de nuestro motorizado en Quito, Valles y Samborondón.
         </p>
 
         {/* Order search bar */}
         <div className="mt-6 flex items-center justify-center max-w-md mx-auto">
           <div className="relative w-full flex items-center">
-            <Search className="w-4 h-4 text-[#8c6f50] absolute left-3.5" />
+            <Search className="w-4 h-4 text-[#7A6A55] absolute left-3.5" />
             <input
               type="text"
               value={orderQuery}
               onChange={(e) => setOrderQuery(e.target.value)}
               placeholder="Número de pedido (ej: SAT-88492)"
-              className="w-full pl-10 pr-24 py-2.5 bg-white border border-[#ded2be] rounded-full text-xs font-mono text-[#543d2b] focus:outline-none focus:border-[#8c6f50] shadow-2xs"
+              className="w-full pl-10 pr-24 py-2.5 bg-white border border-[#EADFC2] rounded-full text-xs font-mono text-[#2A2118] focus:outline-none focus:border-[#7A6A55] shadow-2xs"
             />
             <button
               onClick={() => setCurrentStep(3)}
@@ -119,18 +119,18 @@ export default function OrderTrackingSection({ onGoToShop, currentOrderId }: Ord
       </div>
 
       {/* Main Order Card */}
-      <div className="bg-[#faf7f2] border border-[#ded2be] rounded-3xl p-6 sm:p-8 shadow-sm">
+      <div className="bg-[#FFFBF0] border border-[#EADFC2] rounded-3xl p-6 sm:p-8 shadow-sm">
         {/* Top status bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#ded2be]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#EADFC2]">
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-mono text-xs font-bold bg-[#f2ebd9] text-[#543d2b] px-2.5 py-1 rounded-md border border-[#ded2be]">
+              <span className="font-mono text-xs font-bold bg-[#FFF4D1] text-[#2A2118] px-2.5 py-1 rounded-md border border-[#EADFC2]">
                 PEDIDO: {orderQuery}
               </span>
               <button
                 onClick={handleCopyCode}
                 title="Copiar código"
-                className="text-[#8c6f50] hover:text-[#543d2b] p-1 rounded-md transition-colors cursor-pointer text-xs flex items-center gap-1"
+                className="text-[#7A6A55] hover:text-[#2A2118] p-1 rounded-md transition-colors cursor-pointer text-xs flex items-center gap-1"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                 <span className="text-[11px] font-sans">{copied ? 'Copiado' : 'Copiar'}</span>
@@ -138,7 +138,7 @@ export default function OrderTrackingSection({ onGoToShop, currentOrderId }: Ord
             </div>
             <div className="flex items-center gap-2 mt-2">
               <span className="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-sm font-serif font-bold text-[#543d2b]">
+              <span className="text-sm font-serif font-bold text-[#2A2118]">
                 En Reparto Express · Llegada en ~{simulatedMinutesLeft} minutos
               </span>
             </div>
@@ -156,9 +156,9 @@ export default function OrderTrackingSection({ onGoToShop, currentOrderId }: Ord
             </a>
             <button
               onClick={onGoToShop}
-              className="px-3.5 py-2 rounded-full bg-white hover:bg-[#ede4d5] text-[#543d2b] border border-[#ded2be] text-xs font-serif font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs"
+              className="px-3.5 py-2 rounded-full bg-white hover:bg-[#FFF4D1] text-[#2A2118] border border-[#EADFC2] text-xs font-serif font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs"
             >
-              <ShoppingBag className="w-3.5 h-3.5 text-[#8c6f50]" />
+              <ShoppingBag className="w-3.5 h-3.5 text-[#7A6A55]" />
               <span>Nueva Compra</span>
             </button>
           </div>
@@ -173,32 +173,32 @@ export default function OrderTrackingSection({ onGoToShop, currentOrderId }: Ord
                 key={s.step}
                 className={`p-4 rounded-2xl border transition-all ${
                   s.current
-                    ? 'bg-white border-[#8c6f50] shadow-sm ring-2 ring-[#8c6f50]/20'
+                    ? 'bg-white border-[#7A6A55] shadow-sm ring-2 ring-[#7A6A55]/20'
                     : s.done
                     ? 'bg-white/70 border-emerald-200'
-                    : 'bg-[#faf7f2]/50 border-[#ded2be]/60 opacity-60'
+                    : 'bg-[#FFFBF0]/50 border-[#EADFC2]/60 opacity-60'
                 }`}
               >
                 <div className="flex items-center justify-between mb-3">
                   <div
                     className={`w-9 h-9 rounded-xl flex items-center justify-center ${
                       s.current
-                        ? 'bg-[#8c6f50] text-white shadow-xs'
+                        ? 'bg-[#7A6A55] text-white shadow-xs'
                         : s.done
                         ? 'bg-emerald-500 text-white'
-                        : 'bg-[#ded2be] text-[#8c6f50]'
+                        : 'bg-[#EADFC2] text-[#7A6A55]'
                     }`}
                   >
                     <Icon className="w-4 h-4" />
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-[#8c6f50] bg-[#f2ebd9] px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-mono font-bold text-[#7A6A55] bg-[#FFF4D1] px-2 py-0.5 rounded-full">
                     {s.time}
                   </span>
                 </div>
-                <h4 className="font-serif text-xs font-bold text-[#543d2b] mb-1">
+                <h4 className="font-serif text-xs font-bold text-[#2A2118] mb-1">
                   {s.title}
                 </h4>
-                <p className="text-[11px] text-[#8c6f50] leading-snug">
+                <p className="text-[11px] text-[#7A6A55] leading-snug">
                   {s.desc}
                 </p>
               </div>
@@ -207,20 +207,20 @@ export default function OrderTrackingSection({ onGoToShop, currentOrderId }: Ord
         </div>
 
         {/* Courier details & Map representation */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-6 border-t border-[#ded2be]">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-6 border-t border-[#EADFC2]">
           {/* Courier Card */}
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#ded2be] flex flex-col justify-between">
+          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#EADFC2] flex flex-col justify-between">
             <div>
-              <span className="text-[10px] uppercase font-bold text-[#8c6f50] tracking-wider block mb-2">
+              <span className="text-[10px] uppercase font-bold text-[#7A6A55] tracking-wider block mb-2">
                 Repartidor Asignado
               </span>
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-[#f2ebd9] border border-[#ded2be] flex items-center justify-center font-serif font-bold text-[#543d2b] text-base">
+                <div className="w-12 h-12 rounded-full bg-[#FFF4D1] border border-[#EADFC2] flex items-center justify-center font-serif font-bold text-[#2A2118] text-base">
                   CM
                 </div>
                 <div>
-                  <h5 className="font-serif text-sm font-bold text-[#543d2b]">Carlos Mendoza</h5>
-                  <p className="text-[11px] text-[#8c6f50] flex items-center gap-1">
+                  <h5 className="font-serif text-sm font-bold text-[#2A2118]">Carlos Mendoza</h5>
+                  <p className="text-[11px] text-[#7A6A55] flex items-center gap-1">
                     <span>Moto Eléctrica Ecológica</span>
                     <span>· 4.95 ★</span>
                   </p>
@@ -228,62 +228,62 @@ export default function OrderTrackingSection({ onGoToShop, currentOrderId }: Ord
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#f2ebd9] flex items-center gap-2">
+            <div className="mt-4 pt-3 border-t border-[#FFF4D1] flex items-center gap-2">
               <a
                 href={`tel:${state.restaurantInfo.phone}`}
-                className="flex-1 py-2 px-3 rounded-xl bg-[#faf7f2] hover:bg-[#ede4d5] text-[#543d2b] border border-[#ded2be] text-xs font-serif font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="flex-1 py-2 px-3 rounded-xl bg-[#FFFBF0] hover:bg-[#FFF4D1] text-[#2A2118] border border-[#EADFC2] text-xs font-serif font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
-                <Phone className="w-3.5 h-3.5 text-[#8c6f50]" />
+                <Phone className="w-3.5 h-3.5 text-[#7A6A55]" />
                 <span>Llamar</span>
               </a>
               <button
                 onClick={() => alert('Mensaje enviado al repartidor: ¡Estamos atentos en el portero automático!')}
-                className="flex-1 py-2 px-3 rounded-xl bg-white hover:bg-[#f2ebd9] text-[#543d2b] border border-[#ded2be] text-xs font-serif font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="flex-1 py-2 px-3 rounded-xl bg-white hover:bg-[#FFF4D1] text-[#2A2118] border border-[#EADFC2] text-xs font-serif font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
-                <MessageCircle className="w-3.5 h-3.5 text-[#8c6f50]" />
+                <MessageCircle className="w-3.5 h-3.5 text-[#7A6A55]" />
                 <span>Mensaje</span>
               </button>
             </div>
           </div>
 
           {/* Delivery destination card */}
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#ded2be] flex flex-col justify-between">
+          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#EADFC2] flex flex-col justify-between">
             <div>
-              <span className="text-[10px] uppercase font-bold text-[#8c6f50] tracking-wider block mb-2">
+              <span className="text-[10px] uppercase font-bold text-[#7A6A55] tracking-wider block mb-2">
                 Destino de Entrega
               </span>
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#8c6f50] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#7A6A55] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-serif text-xs font-bold text-[#543d2b]">
+                  <p className="font-serif text-xs font-bold text-[#2A2118]">
                     La Carolina / Cumbayá · Quito, Ecuador
                   </p>
-                  <p className="text-[11px] text-[#8c6f50] mt-0.5">
+                  <p className="text-[11px] text-[#7A6A55] mt-0.5">
                     Empanadas acondicionadas en cofre térmico micro-ventilado.
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#f2ebd9] flex items-center justify-between text-xs">
-              <span className="text-[#8c6f50]">Tipo de embalaje:</span>
-              <span className="font-serif font-bold text-[#543d2b]">Cofre de Lujo Satinado</span>
+            <div className="mt-4 pt-3 border-t border-[#FFF4D1] flex items-center justify-between text-xs">
+              <span className="text-[#7A6A55]">Tipo de embalaje:</span>
+              <span className="font-serif font-bold text-[#2A2118]">Cofre de Lujo Satinado</span>
             </div>
           </div>
 
           {/* Simulated Route Snapshot */}
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#ded2be] flex flex-col justify-between relative overflow-hidden">
+          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#EADFC2] flex flex-col justify-between relative overflow-hidden">
             <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#8c6f50_1px,transparent_1px)] [background-size:12px_12px]" />
             <div className="relative z-10">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] uppercase font-bold text-[#8c6f50] tracking-wider">
+                <span className="text-[10px] uppercase font-bold text-[#7A6A55] tracking-wider">
                   Ruta GPS Activa
                 </span>
                 <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
                   En tiempo real
                 </span>
               </div>
-              <div className="text-xs font-serif text-[#543d2b] space-y-1">
+              <div className="text-xs font-serif text-[#2A2118] space-y-1">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-amber-500" />
                   <span>Origen: Obrador Central {state.restaurantInfo.name}</span>
@@ -295,7 +295,7 @@ export default function OrderTrackingSection({ onGoToShop, currentOrderId }: Ord
               </div>
             </div>
 
-            <div className="relative z-10 mt-4 pt-3 border-t border-[#f2ebd9] text-[11px] text-[#8c6f50] flex items-center justify-between">
+            <div className="relative z-10 mt-4 pt-3 border-t border-[#FFF4D1] text-[11px] text-[#7A6A55] flex items-center justify-between">
               <span>Distancia: 1.8 km</span>
               <span>Tráfico fluido</span>
             </div>

@@ -71,9 +71,9 @@ export default function FloatingActionBar({
             <button
               onClick={onOpenBoxBuilder}
               style={{ color: state.theme.textHeadingColor }}
-              className="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white hover:bg-[#faf7f2] text-xs font-serif font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer flex items-center gap-1.5 hover:scale-105"
+              className="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white hover:bg-[#FFFBF0] text-xs font-serif font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer flex items-center gap-1.5 hover:scale-105"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#8c6f50]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#7A6A55]" />
               <span className="hidden xs:inline">Diseñar Cofre</span>
               <span className="xs:hidden">Cofres</span>
               <ArrowRight className="w-3 h-3" />

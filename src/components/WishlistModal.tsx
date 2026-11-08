@@ -37,22 +37,22 @@ export default function WishlistModal({
           initial={{ opacity: 0, scale: 0.95, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          className="relative w-full max-w-2xl bg-[#faf7f2] rounded-3xl shadow-2xl border border-[#ded2be] overflow-hidden flex flex-col max-h-[88vh]"
+          className="relative w-full max-w-2xl bg-[#FFFBF0] rounded-3xl shadow-2xl border border-[#EADFC2] overflow-hidden flex flex-col max-h-[88vh]"
         >
           {/* Header */}
-          <div className="p-5 sm:p-6 border-b border-[#ded2be] flex items-center justify-between bg-white/70">
+          <div className="p-5 sm:p-6 border-b border-[#EADFC2] flex items-center justify-between bg-white/70">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-rose-50 text-rose-500 border border-rose-200 flex items-center justify-center shadow-xs">
                 <Heart className="w-5 h-5 fill-rose-500" />
               </div>
               <div>
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#543d2b] flex items-center gap-2">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2A2118] flex items-center gap-2">
                   <span>Mis Favoritos Guardados</span>
-                  <span className="text-xs bg-[#f2ebd9] text-[#8c6f50] font-sans px-2.5 py-0.5 rounded-full font-bold">
+                  <span className="text-xs bg-[#FFF4D1] text-[#7A6A55] font-sans px-2.5 py-0.5 rounded-full font-bold">
                     {wishlistDishes.length} {wishlistDishes.length === 1 ? 'producto' : 'productos'}
                   </span>
                 </h3>
-                <p className="text-xs text-[#8c6f50]">
+                <p className="text-xs text-[#7A6A55]">
                   Tus creaciones gastronómicas preferidas listas para añadir a la comanda.
                 </p>
               </div>
@@ -60,7 +60,7 @@ export default function WishlistModal({
 
             <button
               onClick={onClose}
-              className="p-2 rounded-full hover:bg-[#ede4d5] text-[#8c6f50] transition-colors cursor-pointer"
+              className="p-2 rounded-full hover:bg-[#FFF4D1] text-[#7A6A55] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -70,12 +70,12 @@ export default function WishlistModal({
           <div className="p-4 sm:p-6 overflow-y-auto space-y-3 flex-1">
             {wishlistDishes.length === 0 ? (
               <div className="py-12 text-center space-y-4">
-                <div className="w-16 h-16 mx-auto rounded-full bg-[#f2ebd9] flex items-center justify-center text-[#8c6f50]">
-                  <Heart className="w-8 h-8 text-[#8c6f50]/40" />
+                <div className="w-16 h-16 mx-auto rounded-full bg-[#FFF4D1] flex items-center justify-center text-[#7A6A55]">
+                  <Heart className="w-8 h-8 text-[#7A6A55]/40" />
                 </div>
                 <div>
-                  <h4 className="font-serif text-lg font-bold text-[#543d2b]">Aún no tienes favoritos</h4>
-                  <p className="text-xs text-[#8c6f50] max-w-sm mx-auto mt-1">
+                  <h4 className="font-serif text-lg font-bold text-[#2A2118]">Aún no tienes favoritos</h4>
+                  <p className="text-xs text-[#7A6A55] max-w-sm mx-auto mt-1">
                     Explora nuestra tienda y haz clic en el corazón de cualquier empanada para guardarla aquí.
                   </p>
                 </div>
@@ -85,26 +85,26 @@ export default function WishlistModal({
                 {wishlistDishes.map((dish) => (
                   <div
                     key={dish.id}
-                    className="p-3.5 bg-white rounded-2xl border border-[#ded2be] hover:border-[#8c6f50]/50 transition-all flex flex-col justify-between group shadow-2xs"
+                    className="p-3.5 bg-white rounded-2xl border border-[#EADFC2] hover:border-[#7A6A55]/50 transition-all flex flex-col justify-between group shadow-2xs"
                   >
                     <div className="flex items-start gap-3">
                       <ProductVisual
                         item={dish}
                         kind="dish"
                         compact
-                        className="w-16 h-14 rounded-xl border border-[#ded2be] shrink-0"
+                        className="w-16 h-14 rounded-xl border border-[#EADFC2] shrink-0"
                       />
                       <div className="flex-1 min-w-0">
-                        <span className="text-[10px] uppercase font-bold text-[#8c6f50] tracking-wider block truncate">
+                        <span className="text-[10px] uppercase font-bold text-[#7A6A55] tracking-wider block truncate">
                           {dish.highlightTag || dish.category}
                         </span>
                         <h4
                           onClick={() => onSelectDish(dish)}
-                          className="font-serif text-sm font-bold text-[#543d2b] truncate group-hover:text-[#8c6f50] cursor-pointer transition-colors"
+                          className="font-serif text-sm font-bold text-[#2A2118] truncate group-hover:text-[#7A6A55] cursor-pointer transition-colors"
                         >
                           {dish.name}
                         </h4>
-                        <div className="text-xs font-serif font-bold text-[#543d2b] mt-1">
+                        <div className="text-xs font-serif font-bold text-[#2A2118] mt-1">
                           ${dish.price.toFixed(2)} USD
                         </div>
                       </div>
@@ -117,10 +117,10 @@ export default function WishlistModal({
                       </button>
                     </div>
 
-                    <div className="mt-3 pt-2.5 border-t border-[#f2ebd9] flex items-center gap-2">
+                    <div className="mt-3 pt-2.5 border-t border-[#FFF4D1] flex items-center gap-2">
                       <button
                         onClick={() => onSelectDish(dish)}
-                        className="text-[11px] text-[#8c6f50] hover:underline font-serif"
+                        className="text-[11px] text-[#7A6A55] hover:underline font-serif"
                       >
                         Ver Ficha
                       </button>
@@ -141,10 +141,10 @@ export default function WishlistModal({
 
           {/* Footer */}
           {wishlistDishes.length > 0 && (
-            <div className="p-4 sm:p-5 border-t border-[#ded2be] bg-white/70 flex flex-wrap items-center justify-between gap-3">
+            <div className="p-4 sm:p-5 border-t border-[#EADFC2] bg-white/70 flex flex-wrap items-center justify-between gap-3">
               <button
                 onClick={onClose}
-                className="text-xs text-[#8c6f50] hover:text-[#543d2b] font-serif font-bold"
+                className="text-xs text-[#7A6A55] hover:text-[#2A2118] font-serif font-bold"
               >
                 Seguir comprando
               </button>

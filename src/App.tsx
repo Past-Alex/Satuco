@@ -537,7 +537,7 @@ function AppContent() {
   return (
     <div 
       style={{ backgroundColor: state.theme.bodyBgColor, color: state.theme.textHeadingColor }}
-      className="min-h-screen selection:bg-[#8c6f50]/25 selection:text-[#543d2b] transition-colors duration-500"
+      className="min-h-screen selection:bg-[#7A6A55]/25 selection:text-[#2A2118] transition-colors duration-500"
     >
       {/* Top Reading Progress Indicator */}
       <motion.div
@@ -573,7 +573,7 @@ function AppContent() {
       />
 
       {/* Dynamic Section Ordering & Visibility Engine */}
-      <main>
+      <main className="satuco-wood satuco-dark">
         {state.sectionsOrder
           .filter((sec) => sec.enabled)
           .map((sec, index) => renderSectionItem(sec.id, index))}
@@ -590,15 +590,15 @@ function AppContent() {
           title="Herramientas de personalización y administración"
           className={`w-10 h-10 rounded-full border shadow-md flex items-center justify-center transition-all cursor-pointer ${
             isToolsExpanded || liveEditMode
-              ? 'bg-[#543724] text-[#F7F1E7] border-[#D7A64B]'
-              : 'bg-[#F7F1E7]/90 hover:bg-white text-[#543724] border-[#543724]/20 opacity-75 hover:opacity-100'
+              ? 'bg-[#1C1712] text-[#FFFBF0] border-[#FFCD00]'
+              : 'bg-[#FFFBF0]/90 hover:bg-white text-[#1C1712] border-[#1C1712]/20 opacity-75 hover:opacity-100'
           }`}
         >
           {isToolsExpanded ? <X className="w-4 h-4" /> : <SlidersHorizontal className="w-4 h-4" />}
         </button>
 
         {isToolsExpanded && (
-          <div className="flex flex-wrap items-center gap-1.5 bg-[#F7F1E7]/95 backdrop-blur-md p-1.5 rounded-2xl border border-[#543724]/15 shadow-xl">
+          <div className="flex flex-wrap items-center gap-1.5 bg-[#FFFBF0]/95 backdrop-blur-md p-1.5 rounded-2xl border border-[#1C1712]/15 shadow-xl">
             <button
               type="button"
               onClick={() => {
@@ -612,8 +612,8 @@ function AppContent() {
               }}
               className={`px-3 py-2 rounded-xl text-xs font-sans font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
                 liveEditMode
-                  ? 'bg-[#D7A64B] text-[#29251F]'
-                  : 'bg-white hover:bg-[#EFE5D6] text-[#543724] border border-[#543724]/12'
+                  ? 'bg-[#FFCD00] text-[#16120E]'
+                  : 'bg-white hover:bg-[#FFF4D1] text-[#1C1712] border border-[#1C1712]/12'
               }`}
             >
               <Edit3 className="w-3.5 h-3.5" />
@@ -626,9 +626,9 @@ function AppContent() {
                 setAdminEditorInitialTab('pricing');
                 setIsAdminEditorOpen(true);
               }}
-              className="px-3 py-2 rounded-xl bg-white hover:bg-[#EFE5D6] text-[#543724] border border-[#543724]/12 flex items-center gap-1.5 text-xs font-sans font-semibold transition-colors cursor-pointer"
+              className="px-3 py-2 rounded-xl bg-white hover:bg-[#FFF4D1] text-[#1C1712] border border-[#1C1712]/12 flex items-center gap-1.5 text-xs font-sans font-semibold transition-colors cursor-pointer"
             >
-              <Percent className="w-3.5 h-3.5 text-[#A66B3F]" />
+              <Percent className="w-3.5 h-3.5 text-[#9A6B00]" />
               <span>Precios & %</span>
             </button>
 
@@ -638,9 +638,9 @@ function AppContent() {
                 setAdminEditorInitialTab('promos');
                 setIsAdminEditorOpen(true);
               }}
-              className="px-3 py-2 rounded-xl bg-white hover:bg-[#EFE5D6] text-[#543724] border border-[#543724]/12 flex items-center gap-1.5 text-xs font-sans font-semibold transition-colors cursor-pointer"
+              className="px-3 py-2 rounded-xl bg-white hover:bg-[#FFF4D1] text-[#1C1712] border border-[#1C1712]/12 flex items-center gap-1.5 text-xs font-sans font-semibold transition-colors cursor-pointer"
             >
-              <Tag className="w-3.5 h-3.5 text-[#A66B3F]" />
+              <Tag className="w-3.5 h-3.5 text-[#9A6B00]" />
               <span>Promociones</span>
             </button>
 
@@ -650,9 +650,9 @@ function AppContent() {
                 setAdminEditorInitialTab('sections');
                 setIsAdminEditorOpen(true);
               }}
-              className="px-3 py-2 rounded-xl bg-white hover:bg-[#EFE5D6] text-[#543724] border border-[#543724]/12 flex items-center gap-1.5 text-xs font-sans font-semibold transition-colors cursor-pointer"
+              className="px-3 py-2 rounded-xl bg-white hover:bg-[#FFF4D1] text-[#1C1712] border border-[#1C1712]/12 flex items-center gap-1.5 text-xs font-sans font-semibold transition-colors cursor-pointer"
             >
-              <LayoutGrid className="w-3.5 h-3.5 text-[#A66B3F]" />
+              <LayoutGrid className="w-3.5 h-3.5 text-[#9A6B00]" />
               <span>Gestor de Secciones</span>
             </button>
           </div>
@@ -669,14 +669,14 @@ function AppContent() {
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
-            className="px-5 py-3.5 rounded-2xl bg-[#543724] hover:bg-[#3f291b] text-[#F7F1E7] shadow-xl border border-[#F7F1E7]/15 flex items-center gap-3 cursor-pointer transition-all"
+            className="px-5 py-3.5 rounded-2xl bg-[#1C1712] hover:bg-[#0F0C09] text-[#FFFBF0] shadow-xl border border-[#FFFBF0]/15 flex items-center gap-3 cursor-pointer transition-all"
           >
-            <ShoppingBag className="w-4 h-4 text-[#D7A64B]" />
+            <ShoppingBag className="w-4 h-4 text-[#FFCD00]" />
             <div className="text-xs font-sans text-left">
               <span className="font-semibold">{totalCartCount} {totalCartCount === 1 ? 'producto' : 'productos'}</span>
-              <span className="text-[#D7A64B] font-semibold ml-1.5">· ${cartSubtotal.toFixed(2)} USD</span>
+              <span className="text-[#FFCD00] font-semibold ml-1.5">· ${cartSubtotal.toFixed(2)} USD</span>
             </div>
-            <span className="pl-2 border-l border-[#F7F1E7]/20 text-[11px] font-sans font-semibold uppercase tracking-wider flex items-center gap-1">
+            <span className="pl-2 border-l border-[#FFFBF0]/20 text-[11px] font-sans font-semibold uppercase tracking-wider flex items-center gap-1">
               <span>Ver carrito</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </span>

@@ -91,7 +91,7 @@ export default function DeunaQrCard({ amount, compact = false }: DeunaQrCardProp
     ctx.fillRect(0, 0, 600, 760);
 
     // Top yellow bar
-    ctx.fillStyle = '#ffdd00';
+    ctx.fillStyle = '#FFCD00';
     ctx.fillRect(0, 0, 600, 14);
 
     // Header text
@@ -100,7 +100,7 @@ export default function DeunaQrCard({ amount, compact = false }: DeunaQrCardProp
     ctx.textAlign = 'center';
     ctx.fillText('Deuna! · Banco Pichincha', 300, 68);
 
-    ctx.fillStyle = '#ffdd00';
+    ctx.fillStyle = '#FFCD00';
     ctx.font = 'bold 22px sans-serif';
     ctx.fillText(deunaConfig.merchantName, 300, 105);
 
@@ -127,12 +127,12 @@ export default function DeunaQrCard({ amount, compact = false }: DeunaQrCardProp
     ctx.beginPath();
     ctx.roundRect(262, 307, 76, 76, 16);
     ctx.fill();
-    ctx.fillStyle = '#ffdd00';
+    ctx.fillStyle = '#FFCD00';
     ctx.font = 'bold 22px sans-serif';
     ctx.fillText('d!', 300, 353);
 
     // Amount & Account Footer
-    ctx.fillStyle = '#ffdd00';
+    ctx.fillStyle = '#FFCD00';
     ctx.font = 'bold 36px sans-serif';
     ctx.fillText(`Total: $${amount.toFixed(2)} USD`, 300, 615);
 
@@ -152,12 +152,12 @@ export default function DeunaQrCard({ amount, compact = false }: DeunaQrCardProp
   return (
     <div className="rounded-3xl bg-gradient-to-br from-[#1e1145] via-[#2a1763] to-[#0f265c] text-white p-4 sm:p-6 shadow-xl border border-white/15 relative overflow-hidden">
       {/* Top Banco Pichincha Yellow Accent Bar */}
-      <div className="absolute top-0 inset-x-0 h-1.5 bg-[#ffdd00]" />
+      <div className="absolute top-0 inset-x-0 h-1.5 bg-[#FFCD00]" />
 
       <div className={`grid grid-cols-1 ${compact ? 'md:grid-cols-12' : 'sm:grid-cols-12'} gap-5 items-center`}>
         {/* Left: Scannable QR Box */}
         <div className="sm:col-span-5 flex flex-col items-center">
-          <div className="bg-white p-3.5 rounded-2xl shadow-lg border-2 border-[#ffdd00] relative w-48 h-48 flex items-center justify-center">
+          <div className="bg-white p-3.5 rounded-2xl shadow-lg border-2 border-[#FFCD00] relative w-48 h-48 flex items-center justify-center">
             {deunaConfig.customQrImageUrl ? (
               <img
                 src={deunaConfig.customQrImageUrl}
@@ -182,12 +182,12 @@ export default function DeunaQrCard({ amount, compact = false }: DeunaQrCardProp
                   )
                 )}
                 {/* Center Deuna Emblem */}
-                <rect x="78" y="78" width="54" height="54" rx="12" fill="#5b21b6" stroke="#ffdd00" strokeWidth="3" />
+                <rect x="78" y="78" width="54" height="54" rx="12" fill="#5b21b6" stroke="#FFCD00" strokeWidth="3" />
                 <text
                   x="105"
                   y="110"
                   textAnchor="middle"
-                  fill="#ffdd00"
+                  fill="#FFCD00"
                   fontSize="16"
                   fontWeight="bold"
                   fontFamily="sans-serif"
@@ -201,7 +201,7 @@ export default function DeunaQrCard({ amount, compact = false }: DeunaQrCardProp
           <button
             type="button"
             onClick={handleDownloadQrImage}
-            className="mt-2.5 px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[#ffdd00] text-[11px] font-sans font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="mt-2.5 px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[#FFCD00] text-[11px] font-sans font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Descargar QR para subir en App</span>
@@ -212,7 +212,7 @@ export default function DeunaQrCard({ amount, compact = false }: DeunaQrCardProp
         <div className="sm:col-span-7 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-2.5">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-lg bg-[#ffdd00] text-[#0f265c] font-sans font-black text-xs tracking-tight">
+              <span className="px-2.5 py-1 rounded-lg bg-[#FFCD00] text-[#0f265c] font-sans font-black text-xs tracking-tight">
                 Deuna!
               </span>
               <span className="text-xs font-sans text-white/90 font-semibold">
@@ -229,14 +229,14 @@ export default function DeunaQrCard({ amount, compact = false }: DeunaQrCardProp
               <span className="text-[10px] uppercase tracking-wider text-purple-200 block">
                 Monto Exacto a Transferir:
               </span>
-              <span className="text-xl sm:text-2xl font-serif font-bold text-[#ffdd00] tabular-nums">
+              <span className="text-xl sm:text-2xl font-serif font-bold text-[#FFCD00] tabular-nums">
                 ${amount.toFixed(2)} USD
               </span>
             </div>
             <button
               type="button"
               onClick={() => handleCopy('monto', amount.toFixed(2))}
-              className="px-3 py-1.5 rounded-xl bg-[#ffdd00] hover:bg-amber-300 text-[#0f265c] text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-[#FFCD00] hover:bg-amber-300 text-[#0f265c] text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
             >
               {copiedField === 'monto' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copiedField === 'monto' ? 'Copiado' : 'Copiar Monto'}</span>
@@ -249,14 +249,14 @@ export default function DeunaQrCard({ amount, compact = false }: DeunaQrCardProp
               <div className="min-w-0">
                 <span className="text-[10px] text-purple-200 block">Celular Afiliado a Deuna! / Peigo:</span>
                 <span className="font-mono font-bold text-white text-xs sm:text-sm">{deunaConfig.deunaPhone}</span>
-                <span className="text-[10px] text-[#ffdd00] ml-2">({deunaConfig.deunaAlias})</span>
+                <span className="text-[10px] text-[#FFCD00] ml-2">({deunaConfig.deunaAlias})</span>
               </div>
               <button
                 type="button"
                 onClick={() => handleCopy('phone', deunaConfig.deunaPhone.replace(/\s/g, ''))}
                 className="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] flex items-center gap-1 shrink-0 cursor-pointer"
               >
-                {copiedField === 'phone' ? <Check className="w-3 h-3 text-[#ffdd00]" /> : <Copy className="w-3 h-3" />}
+                {copiedField === 'phone' ? <Check className="w-3 h-3 text-[#FFCD00]" /> : <Copy className="w-3 h-3" />}
                 <span>{copiedField === 'phone' ? 'Copiado' : 'Copiar Celular'}</span>
               </button>
             </div>
@@ -276,7 +276,7 @@ export default function DeunaQrCard({ amount, compact = false }: DeunaQrCardProp
                 onClick={() => handleCopy('account', deunaConfig.accountNumber)}
                 className="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] flex items-center gap-1 shrink-0 cursor-pointer"
               >
-                {copiedField === 'account' ? <Check className="w-3 h-3 text-[#ffdd00]" /> : <Copy className="w-3 h-3" />}
+                {copiedField === 'account' ? <Check className="w-3 h-3 text-[#FFCD00]" /> : <Copy className="w-3 h-3" />}
                 <span>{copiedField === 'account' ? 'Copiado' : 'Copiar Cuenta'}</span>
               </button>
             </div>
@@ -289,7 +289,7 @@ export default function DeunaQrCard({ amount, compact = false }: DeunaQrCardProp
                 <button
                   type="button"
                   onClick={() => handleCopy('sec', deunaConfig.secondaryAccountNumber.replace(/\D/g, ''))}
-                  className="text-[#ffdd00] hover:underline font-semibold shrink-0 cursor-pointer"
+                  className="text-[#FFCD00] hover:underline font-semibold shrink-0 cursor-pointer"
                 >
                   {copiedField === 'sec' ? '✓ Copiado' : 'Copiar'}
                 </button>

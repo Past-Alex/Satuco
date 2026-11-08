@@ -13,7 +13,7 @@ export default function SaucesSection({ onAddSauce }: SaucesSectionProps) {
   return (
     <section id="salsas" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#f2ebd9] border border-[#ded2be] text-xs font-semibold uppercase tracking-widest text-[#543d2b] mb-3">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF4D1] border border-[#EADFC2] text-xs font-semibold uppercase tracking-widest text-[#2A2118] mb-3">
           <Sparkles 
             style={{ color: state.theme.primaryColor }}
             className="w-3.5 h-3.5" 
@@ -35,13 +35,13 @@ export default function SaucesSection({ onAddSauce }: SaucesSectionProps) {
         {state.sauces.map((sauce) => (
           <div
             key={sauce.id}
-            className="p-5 sm:p-6 rounded-3xl bg-white border border-[#ded2be] hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+            className="p-5 sm:p-6 rounded-3xl bg-white border border-[#EADFC2] hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
           >
             <div>
               <ProductVisual
                 item={sauce}
                 kind="sauce"
-                className="w-full aspect-[4/3] rounded-2xl border border-[#ded2be] mb-4"
+                className="w-full aspect-[4/3] rounded-2xl border border-[#EADFC2] mb-4"
               />
               <div className="flex items-center justify-between text-xs mb-2">
                 <span 
@@ -56,13 +56,13 @@ export default function SaucesSection({ onAddSauce }: SaucesSectionProps) {
               </p>
               <div 
                 style={{ color: state.theme.primaryColor }}
-                className="text-[11px] bg-[#faf7f2] px-3 py-1.5 rounded-xl font-serif mb-5 border border-[#f0e7d8] italic"
+                className="text-[11px] bg-[#FFFBF0] px-3 py-1.5 rounded-xl font-serif mb-5 border border-[#FFF4D1] italic"
               >
                 {sauce.pairing}
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#f0e7d8] flex items-center justify-between">
+            <div className="pt-3 border-t border-[#FFF4D1] flex items-center justify-between">
               <span 
                 style={{ color: state.theme.textHeadingColor }}
                 className="text-xl font-serif tabular-nums font-normal"

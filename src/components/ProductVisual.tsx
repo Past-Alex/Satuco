@@ -41,7 +41,7 @@ function getDishPalette(dish: Dish): DishPalette {
         fillingHighlight: '#f3d078',
         sauceColor: '#4d6b3c',
         herbColor: '#5e8c49',
-        crustTone: '#d9933d',
+        crustTone: '#FFCD00',
         waxColor: '#7a2020',
         cutawayLabel: 'Lomo Fino de los Andes & Reducción de Chicha',
         garnishType: 'herbs',
@@ -68,7 +68,7 @@ function getDishPalette(dish: Dish): DishPalette {
         bgOuter: '#211d17',
         bgInner: '#463b2d',
         plateRim: '#eae2d3',
-        plateCenter: '#faf6ee',
+        plateCenter: '#FFFBF0',
         fillingBase: '#c9a675',
         fillingSecondary: '#e5cda4',
         fillingAccent: '#6f8f52',
@@ -136,7 +136,7 @@ function getDishPalette(dish: Dish): DishPalette {
         bgOuter: '#291512',
         bgInner: '#59281e',
         plateRim: '#e8dbc8',
-        plateCenter: '#f7efe2',
+        plateCenter: '#FFFBF0',
         fillingBase: '#7a2216',
         fillingSecondary: '#b83c23',
         fillingAccent: '#e87a24',
@@ -210,7 +210,7 @@ function getDishPalette(dish: Dish): DishPalette {
         fillingAccent: '#edd082',
         fillingHighlight: '#c9934b',
         sauceColor: '#361b14',
-        herbColor: '#d4af37',
+        herbColor: '#FFCD00',
         crustTone: '#c78336',
         waxColor: '#3b1c14',
         cutawayLabel: 'Ganache Cacao Arriba 75%, Maduro & Macadamia',
@@ -238,14 +238,14 @@ function getDishPalette(dish: Dish): DishPalette {
         bgOuter: '#241b15',
         bgInner: '#473427',
         plateRim: '#e6dccb',
-        plateCenter: '#f7f2e8',
+        plateCenter: '#FFFBF0',
         fillingBase: '#6e2c1e',
         fillingSecondary: '#9c4530',
         fillingAccent: '#e0a958',
-        fillingHighlight: '#f7dfa8',
+        fillingHighlight: '#FFF4D1',
         sauceColor: '#52733b',
         herbColor: '#5b8244',
-        crustTone: '#d9933d',
+        crustTone: '#FFCD00',
         waxColor: '#7a2420',
         cutawayLabel: dish.sealStamp || 'Receta de Autor SATUCO',
         garnishType: 'herbs',
@@ -267,7 +267,7 @@ export default function ProductVisual({
     return (
       <div
         onClick={onClick}
-        className={`relative overflow-hidden bg-[#EFE5D6] select-none group/visual ${className}`}
+        className={`relative overflow-hidden bg-[#FFF4D1] select-none group/visual ${className}`}
       >
         <img
           src={item.image}
@@ -360,7 +360,7 @@ export default function ProductVisual({
 
           {/* Porcelain Dipping Sauce Ramekin (Top Right of Plate) */}
           <g filter={`url(#${uid}-soft)`} transform="translate(292, 86)">
-            <circle cx="0" cy="0" r="28" fill="#fcf9f2" stroke="#ded2be" strokeWidth="2.5" />
+            <circle cx="0" cy="0" r="28" fill="#fcf9f2" stroke="#EADFC2" strokeWidth="2.5" />
             <circle cx="0" cy="0" r="22" fill={p.sauceColor} />
             {/* Glossy reflection on sauce */}
             <path
@@ -445,7 +445,7 @@ export default function ProductVisual({
                 rx="11"
                 ry="6.5"
                 transform={`rotate(${idx * 14 - 75} ${rx} ${ry})`}
-                fill="#eab257"
+                fill="#FFCD00"
                 stroke="#7a4311"
                 strokeWidth="1.3"
               />
@@ -454,7 +454,7 @@ export default function ProductVisual({
             {/* Artisanal Wax/Fire Brand Seal Stamp in Center of Pastry */}
             <g transform="translate(0, -10)">
               <circle cx="0" cy="0" r="20" fill={p.waxColor} opacity="0.9" stroke="#f6cb79" strokeWidth="1.2" />
-              <circle cx="0" cy="0" r="16" fill="none" stroke="#f7dfa8" strokeWidth="0.7" strokeDasharray="3 2" />
+              <circle cx="0" cy="0" r="16" fill="none" stroke="#FFF4D1" strokeWidth="0.7" strokeDasharray="3 2" />
               <text
                 x="0"
                 y="3"
@@ -475,8 +475,8 @@ export default function ProductVisual({
                 <circle cx="-35" cy="-18" r="1.8" fill="#ffffff" />
                 <circle cx="28" cy="-22" r="1.5" fill="#ffffff" />
                 <circle cx="-18" cy="18" r="1.5" fill="#ffffff" />
-                <ellipse cx="32" cy="8" rx="6" ry="3" transform="rotate(20 32 8)" fill="#f5deb3" stroke="#b8860b" strokeWidth="0.6" />
-                <ellipse cx="-38" cy="6" rx="5.5" ry="2.8" transform="rotate(-15 -38 6)" fill="#f5deb3" stroke="#b8860b" strokeWidth="0.6" />
+                <ellipse cx="32" cy="8" rx="6" ry="3" transform="rotate(20 32 8)" fill="#f5deb3" stroke="#B98200" strokeWidth="0.6" />
+                <ellipse cx="-38" cy="6" rx="5.5" ry="2.8" transform="rotate(-15 -38 6)" fill="#f5deb3" stroke="#B98200" strokeWidth="0.6" />
               </g>
             )}
           </g>
@@ -494,7 +494,7 @@ export default function ProductVisual({
             {/* Flaky 72-Layer Cross-Section Rim */}
             <path
               d="M -68 12 C -65 -30, -18 -43, 15 -40 C 48 -37, 68 -12, 66 15 C 62 27, -64 27, -68 12 Z"
-              fill="#f7dfa8"
+              fill="#FFF4D1"
               stroke="#b87628"
               strokeWidth="1.5"
             />
@@ -629,7 +629,7 @@ export default function ProductVisual({
               <text
                 x="21"
                 y="-2.5"
-                fill="#f7efe2"
+                fill="#FFFBF0"
                 fontSize="9.5"
                 fontFamily="serif"
                 letterSpacing="0.4"
@@ -640,7 +640,7 @@ export default function ProductVisual({
                 x="362"
                 y="-2.5"
                 textAnchor="end"
-                fill="#eab257"
+                fill="#FFCD00"
                 fontSize="9"
                 fontFamily="monospace"
                 fontWeight="bold"
@@ -681,8 +681,8 @@ export default function ProductVisual({
               <stop offset="100%" stopColor="#21160f" />
             </linearGradient>
             <linearGradient id={`${uid}-gold`} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#f7dfa8" />
-              <stop offset="50%" stopColor="#d4af37" />
+              <stop offset="0%" stopColor="#FFF4D1" />
+              <stop offset="50%" stopColor="#FFCD00" />
               <stop offset="100%" stopColor="#9a7420" />
             </linearGradient>
           </defs>
@@ -704,7 +704,7 @@ export default function ProductVisual({
             x="200"
             y="55"
             textAnchor="middle"
-            fill="#f5e3b8"
+            fill="#FFF4D1"
             fontSize="13"
             fontFamily="serif"
             letterSpacing="3"
@@ -715,7 +715,7 @@ export default function ProductVisual({
             x="200"
             y="73"
             textAnchor="middle"
-            fill="#c5a880"
+            fill="#FFCD00"
             fontSize="8.5"
             fontFamily="monospace"
             letterSpacing="1.5"
@@ -825,14 +825,14 @@ export default function ProductVisual({
           {/* Bottom Price & Contents Strip */}
           <g transform="translate(14, 276)">
             <rect x="0" y="-17" width="372" height="22" rx="6" fill="#17100b" fillOpacity="0.8" />
-            <text x="12" y="-2.5" fill="#f7efe2" fontSize="9.5" fontFamily="serif">
+            <text x="12" y="-2.5" fill="#FFFBF0" fontSize="9.5" fontFamily="serif">
               {pack.empanadasCount} Empanadas + {pack.saucesCount} Emulsiones en Estuche Térmico
             </text>
             <text
               x="362"
               y="-2.5"
               textAnchor="middle"
-              fill="#eab257"
+              fill="#FFCD00"
               fontSize="9.5"
               fontFamily="monospace"
               fontWeight="bold"
@@ -900,7 +900,7 @@ export default function ProductVisual({
         {/* Glass Apothecary Jar */}
         <g transform="translate(200, 142)">
           {/* Brass / Gold Lid */}
-          <rect x="-44" y="-76" width="88" height="18" rx="5" fill="#d4af37" stroke="#8c6918" strokeWidth="1.5" />
+          <rect x="-44" y="-76" width="88" height="18" rx="5" fill="#FFCD00" stroke="#B98200" strokeWidth="1.5" />
           <rect x="-38" y="-58" width="76" height="8" fill="#e6dccb" />
 
           {/* Glass Jar Body */}
@@ -938,15 +938,15 @@ export default function ProductVisual({
             width="84"
             height="46"
             rx="6"
-            fill="#faf6ee"
-            stroke="#c5a880"
+            fill="#FFFBF0"
+            stroke="#FFCD00"
             strokeWidth="1.5"
           />
           <text
             x="0"
             y="5"
             textAnchor="middle"
-            fill="#543d2b"
+            fill="#2A2118"
             fontSize="8.5"
             fontFamily="serif"
             fontWeight="bold"
@@ -958,7 +958,7 @@ export default function ProductVisual({
             x="0"
             y="18"
             textAnchor="middle"
-            fill="#8c6f50"
+            fill="#7A6A55"
             fontSize="7"
             fontFamily="monospace"
           >
@@ -968,7 +968,7 @@ export default function ProductVisual({
             x="0"
             y="28"
             textAnchor="middle"
-            fill="#543d2b"
+            fill="#2A2118"
             fontSize="7.5"
             fontFamily="monospace"
             fontWeight="bold"

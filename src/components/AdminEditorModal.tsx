@@ -402,20 +402,20 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
     <div data-lenis-prevent="true" className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-stone-950/75 backdrop-blur-md animate-in fade-in duration-200">
       <div
         data-lenis-prevent="true"
-        className="w-full max-w-5xl bg-white border border-[#ded2be] rounded-3xl shadow-2xl flex flex-col h-[90vh] overflow-hidden text-[#543d2b] relative"
+        className="w-full max-w-5xl bg-white border border-[#EADFC2] rounded-3xl shadow-2xl flex flex-col h-[90vh] overflow-hidden text-[#2A2118] relative"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
         <div 
           style={{ backgroundColor: state.theme.primaryColor }}
-          className="p-5 sm:p-6 text-[#fbf9f5] border-b border-black/10 flex items-center justify-between shrink-0 transition-colors duration-300"
+          className="p-5 sm:p-6 text-[#FFFBF0] border-b border-black/10 flex items-center justify-between shrink-0 transition-colors duration-300"
         >
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center">
               <LayoutGrid className="w-5 h-5 text-white" />
             </div>
             <div>
-              <span className="text-[9px] uppercase tracking-[0.3em] text-[#f2e6d6] block font-serif">
+              <span className="text-[9px] uppercase tracking-[0.3em] text-[#FFF4D1] block font-serif">
                 Panel Maestro de la Web
               </span>
               <h2 className="text-xl sm:text-2xl font-serif font-normal text-white">
@@ -440,7 +440,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
               }}
               className={`px-3 py-1.5 rounded-full text-xs font-serif font-bold flex items-center gap-1.5 transition-all cursor-pointer border ${
                 liveEditMode
-                  ? 'bg-amber-400 text-[#241a13] border-amber-300 shadow-md'
+                  ? 'bg-amber-400 text-[#0F0C09] border-amber-300 shadow-md'
                   : 'bg-white/15 hover:bg-white/25 text-white border-white/25'
               }`}
               title="Activa la edición rápida directamente sobre el catálogo, banners y promociones"
@@ -454,7 +454,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                 logoutAdmin();
                 onClose();
               }}
-              className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-serif text-[#f2e6d6] hover:text-white transition-colors"
+              className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-serif text-[#FFF4D1] hover:text-white transition-colors"
             >
               Cerrar Sesión
             </button>
@@ -470,7 +470,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
         </div>
 
         {/* Tab Navigation */}
-        <div className="bg-[#faf7f2] border-b border-[#ded2be] px-4 py-2 flex items-center justify-start gap-1.5 overflow-x-auto no-scrollbar shrink-0 text-xs font-serif">
+        <div className="bg-[#FFFBF0] border-b border-[#EADFC2] px-4 py-2 flex items-center justify-start gap-1.5 overflow-x-auto no-scrollbar shrink-0 text-xs font-serif">
           {[
             { id: 'pricing', label: '💰 Porcentajes, Precios & IVA', icon: Percent },
             { id: 'promos', label: `🏷️ Promociones, Cupones & Textos (${(state.promoCards?.length || 0) + (state.coupons?.length || 0)})`, icon: Tag },
@@ -501,7 +501,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                 className={`px-3.5 py-2 rounded-xl flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
                   isActive
                     ? 'font-bold shadow-xs'
-                    : 'text-[#6b5844] hover:text-[#543d2b] hover:bg-white'
+                    : 'text-[#6b5844] hover:text-[#2A2118] hover:bg-white'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -516,7 +516,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
           {/* TAB: PRICING, PERCENTAGES, TAXES & MASS ADJUSTMENT */}
           {activeTab === 'pricing' && (
             <div className="space-y-6 max-w-4xl mx-auto">
-              <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-[#241a13] via-[#38271c] to-[#543d2b] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-lg">
+              <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-[#0F0C09] via-[#38271c] to-[#2A2118] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-lg">
                 <div className="space-y-1">
                   <span className="text-[10px] font-serif uppercase tracking-[0.25em] text-amber-300 font-bold block">
                     100% Editable en Tiempo Real · Moneda Oficial $ USD
@@ -531,11 +531,11 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
               </div>
 
               {/* 1. Todos los Porcentajes de Descuento y Ahorro */}
-              <div className="p-5 rounded-3xl bg-[#faf7f2] border border-[#ded2be] space-y-4">
-                <div className="flex items-center justify-between border-b border-[#ded2be] pb-3">
+              <div className="p-5 rounded-3xl bg-[#FFFBF0] border border-[#EADFC2] space-y-4">
+                <div className="flex items-center justify-between border-b border-[#EADFC2] pb-3">
                   <div className="flex items-center gap-2">
-                    <Percent className="w-4 h-4 text-[#8c6f50]" />
-                    <h4 className="text-base font-serif font-bold text-[#543d2b]">
+                    <Percent className="w-4 h-4 text-[#7A6A55]" />
+                    <h4 className="text-base font-serif font-bold text-[#2A2118]">
                       1. Porcentajes de Descuento, Volumen & Ahorro en Catálogo
                     </h4>
                   </div>
@@ -545,8 +545,8 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  <div className="p-3.5 rounded-2xl bg-white border border-[#ded2be]">
-                    <label className="block font-serif font-bold text-[#543d2b] mb-1">
+                  <div className="p-3.5 rounded-2xl bg-white border border-[#EADFC2]">
+                    <label className="block font-serif font-bold text-[#2A2118] mb-1">
                       % Descuento Retiro en Local (Click & Collect)
                     </label>
                     <div className="flex items-center gap-2">
@@ -560,17 +560,17 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           updatePricingRules({ pickupDiscountPercent: Number(e.target.value) });
                           triggerSaveNotification();
                         }}
-                        className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] font-mono font-bold text-sm text-[#543d2b]"
+                        className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] font-mono font-bold text-sm text-[#2A2118]"
                       />
-                      <span className="font-mono font-bold text-sm text-[#8c6f50]">%</span>
+                      <span className="font-mono font-bold text-sm text-[#7A6A55]">%</span>
                     </div>
                     <p className="text-[10px] text-[#7a6a58] mt-1">
                       Se descuenta en la cesta cuando el cliente elige retirar en tienda.
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-white border border-[#ded2be]">
-                    <label className="block font-serif font-bold text-[#543d2b] mb-1">
+                  <div className="p-3.5 rounded-2xl bg-white border border-[#EADFC2]">
+                    <label className="block font-serif font-bold text-[#2A2118] mb-1">
                       % Descuento por Volumen (Llevando 3 unidades)
                     </label>
                     <div className="flex items-center gap-2">
@@ -584,17 +584,17 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           updatePricingRules({ qty3DiscountPercent: Number(e.target.value) });
                           triggerSaveNotification();
                         }}
-                        className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] font-mono font-bold text-sm text-[#543d2b]"
+                        className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] font-mono font-bold text-sm text-[#2A2118]"
                       />
-                      <span className="font-mono font-bold text-sm text-[#8c6f50]">%</span>
+                      <span className="font-mono font-bold text-sm text-[#7A6A55]">%</span>
                     </div>
                     <p className="text-[10px] text-[#7a6a58] mt-1">
                       Etiqueta en botón rápido &ldquo;x3 (-{state.pricingRules.qty3DiscountPercent}%)&rdquo; de cada empanada.
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-white border border-[#ded2be]">
-                    <label className="block font-serif font-bold text-[#543d2b] mb-1">
+                  <div className="p-3.5 rounded-2xl bg-white border border-[#EADFC2]">
+                    <label className="block font-serif font-bold text-[#2A2118] mb-1">
                       % Descuento por Volumen (Llevando 6 unidades)
                     </label>
                     <div className="flex items-center gap-2">
@@ -608,17 +608,17 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           updatePricingRules({ qty6DiscountPercent: Number(e.target.value) });
                           triggerSaveNotification();
                         }}
-                        className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] font-mono font-bold text-sm text-[#543d2b]"
+                        className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] font-mono font-bold text-sm text-[#2A2118]"
                       />
-                      <span className="font-mono font-bold text-sm text-[#8c6f50]">%</span>
+                      <span className="font-mono font-bold text-sm text-[#7A6A55]">%</span>
                     </div>
                     <p className="text-[10px] text-[#7a6a58] mt-1">
                       Etiqueta en botón rápido &ldquo;x6 (-{state.pricingRules.qty6DiscountPercent}%)&rdquo; de cada empanada.
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-white border border-[#ded2be]">
-                    <label className="block font-serif font-bold text-[#543d2b] mb-1">
+                  <div className="p-3.5 rounded-2xl bg-white border border-[#EADFC2]">
+                    <label className="block font-serif font-bold text-[#2A2118] mb-1">
                       % Ahorro Promocional en Cofres / Packs
                     </label>
                     <div className="flex items-center gap-2">
@@ -632,17 +632,17 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           updatePricingRules({ packDefaultSavingPercent: Number(e.target.value) });
                           triggerSaveNotification();
                         }}
-                        className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] font-mono font-bold text-sm text-[#543d2b]"
+                        className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] font-mono font-bold text-sm text-[#2A2118]"
                       />
-                      <span className="font-mono font-bold text-sm text-[#8c6f50]">%</span>
+                      <span className="font-mono font-bold text-sm text-[#7A6A55]">%</span>
                     </div>
                     <p className="text-[10px] text-[#7a6a58] mt-1">
                       Muestra &ldquo;Ahorra {state.pricingRules.packDefaultSavingPercent}% en Packs&rdquo; y calcula el precio anterior tachado.
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-white border border-[#ded2be]">
-                    <label className="block font-serif font-bold text-[#543d2b] mb-1">
+                  <div className="p-3.5 rounded-2xl bg-white border border-[#EADFC2]">
+                    <label className="block font-serif font-bold text-[#2A2118] mb-1">
                       % Sobreprecio Tachado en Empanadas Destacadas
                     </label>
                     <div className="flex items-center gap-2">
@@ -656,9 +656,9 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           updatePricingRules({ strikethroughMarkupPercent: Number(e.target.value) });
                           triggerSaveNotification();
                         }}
-                        className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] font-mono font-bold text-sm text-[#543d2b]"
+                        className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] font-mono font-bold text-sm text-[#2A2118]"
                       />
-                      <span className="font-mono font-bold text-sm text-[#8c6f50]">%</span>
+                      <span className="font-mono font-bold text-sm text-[#7A6A55]">%</span>
                     </div>
                     <p className="text-[10px] text-[#7a6a58] mt-1">
                       Calcula automáticamente el precio tachado si el producto no tiene uno manual.
@@ -668,19 +668,19 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
               </div>
 
               {/* 2. Impuestos Ecuador (IVA), Tarifas de Envío, Empaque & Propinas */}
-              <div className="p-5 rounded-3xl bg-[#faf7f2] border border-[#ded2be] space-y-4">
-                <div className="flex items-center justify-between border-b border-[#ded2be] pb-3">
+              <div className="p-5 rounded-3xl bg-[#FFFBF0] border border-[#EADFC2] space-y-4">
+                <div className="flex items-center justify-between border-b border-[#EADFC2] pb-3">
                   <div className="flex items-center gap-2">
-                    <DollarSign className="w-4 h-4 text-[#8c6f50]" />
-                    <h4 className="text-base font-serif font-bold text-[#543d2b]">
+                    <DollarSign className="w-4 h-4 text-[#7A6A55]" />
+                    <h4 className="text-base font-serif font-bold text-[#2A2118]">
                       2. Impuestos SRI (IVA %), Tarifas de Envío, Empaque Térmico & Propinas
                     </h4>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="p-3.5 rounded-2xl bg-white border border-[#ded2be]">
-                    <label className="block font-serif font-bold text-[#543d2b] mb-1">
+                  <div className="p-3.5 rounded-2xl bg-white border border-[#EADFC2]">
+                    <label className="block font-serif font-bold text-[#2A2118] mb-1">
                       % IVA Ecuador (SRI)
                     </label>
                     <div className="flex items-center gap-2">
@@ -694,9 +694,9 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           updatePricingRules({ taxPercent: Number(e.target.value) });
                           triggerSaveNotification();
                         }}
-                        className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] font-mono font-bold text-sm text-[#543d2b]"
+                        className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] font-mono font-bold text-sm text-[#2A2118]"
                       />
-                      <span className="font-mono font-bold text-sm text-[#8c6f50]">%</span>
+                      <span className="font-mono font-bold text-sm text-[#7A6A55]">%</span>
                     </div>
                     <label className="flex items-center gap-2 mt-2.5 cursor-pointer">
                       <input
@@ -706,16 +706,16 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           updatePricingRules({ taxIncludedInPrices: e.target.checked });
                           triggerSaveNotification();
                         }}
-                        className="w-4 h-4 accent-[#8c6f50]"
+                        className="w-4 h-4 accent-[#7A6A55]"
                       />
-                      <span className="text-[11px] font-serif text-[#543d2b]">
+                      <span className="text-[11px] font-serif text-[#2A2118]">
                         IVA ya incluido en precios de carta
                       </span>
                     </label>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-white border border-[#ded2be]">
-                    <label className="block font-serif font-bold text-[#543d2b] mb-1">
+                  <div className="p-3.5 rounded-2xl bg-white border border-[#EADFC2]">
+                    <label className="block font-serif font-bold text-[#2A2118] mb-1">
                       Costo de Envío a Domicilio ($ USD)
                     </label>
                     <input
@@ -727,15 +727,15 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                         updatePricingRules({ deliveryFee: Number(e.target.value) });
                         triggerSaveNotification();
                       }}
-                      className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] font-mono font-bold text-sm text-[#543d2b]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] font-mono font-bold text-sm text-[#2A2118]"
                     />
                     <p className="text-[10px] text-[#7a6a58] mt-1">
                       Se cobra cuando el pedido no supera el monto de envío gratis.
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-white border border-[#ded2be]">
-                    <label className="block font-serif font-bold text-[#543d2b] mb-1">
+                  <div className="p-3.5 rounded-2xl bg-white border border-[#EADFC2]">
+                    <label className="block font-serif font-bold text-[#2A2118] mb-1">
                       Envío Gratis Desde ($ USD)
                     </label>
                     <input
@@ -747,15 +747,15 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                         updatePricingRules({ freeShippingThreshold: Number(e.target.value) });
                         triggerSaveNotification();
                       }}
-                      className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] font-mono font-bold text-sm text-[#543d2b]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] font-mono font-bold text-sm text-[#2A2118]"
                     />
                     <p className="text-[10px] text-[#7a6a58] mt-1">
                       Meta de la barra de envío gratis en el carrito y cabecera.
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-white border border-[#ded2be]">
-                    <label className="block font-serif font-bold text-[#543d2b] mb-1">
+                  <div className="p-3.5 rounded-2xl bg-white border border-[#EADFC2]">
+                    <label className="block font-serif font-bold text-[#2A2118] mb-1">
                       Cargo por Cofre / Empaque Térmico ($ USD)
                     </label>
                     <input
@@ -767,7 +767,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                         updatePricingRules({ packagingFee: Number(e.target.value) });
                         triggerSaveNotification();
                       }}
-                      className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] font-mono font-bold text-sm text-[#543d2b]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] font-mono font-bold text-sm text-[#2A2118]"
                     />
                     <p className="text-[10px] text-[#7a6a58] mt-1">
                       Deja en $0.00 para empaque sin costo adicional.
@@ -776,9 +776,9 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                 </div>
 
                 {/* Opciones de Propina % */}
-                <div className="p-4 rounded-2xl bg-white border border-[#ded2be] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div className="p-4 rounded-2xl bg-white border border-[#EADFC2] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                   <div>
-                    <span className="font-serif font-bold text-xs text-[#543d2b] block">
+                    <span className="font-serif font-bold text-xs text-[#2A2118] block">
                       Botones de Porcentaje de Propina Voluntaria en el Checkout (%)
                     </span>
                     <span className="text-[11px] text-[#7a6a58]">
@@ -787,7 +787,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                   </div>
                   <div className="flex items-center gap-2">
                     {(state.pricingRules.tipPercentages || [0, 5, 10, 15]).map((tipVal, idx) => (
-                      <div key={idx} className="flex items-center gap-1 bg-[#faf7f2] px-2.5 py-1.5 rounded-xl border border-[#ded2be]">
+                      <div key={idx} className="flex items-center gap-1 bg-[#FFFBF0] px-2.5 py-1.5 rounded-xl border border-[#EADFC2]">
                         <input
                           type="number"
                           min="0"
@@ -799,9 +799,9 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             updatePricingRules({ tipPercentages: nextTips });
                             triggerSaveNotification();
                           }}
-                          className="w-12 text-center font-mono font-bold text-xs text-[#543d2b] bg-transparent focus:outline-none"
+                          className="w-12 text-center font-mono font-bold text-xs text-[#2A2118] bg-transparent focus:outline-none"
                         />
-                        <span className="text-xs font-mono text-[#8c6f50]">%</span>
+                        <span className="text-xs font-mono text-[#7A6A55]">%</span>
                       </div>
                     ))}
                   </div>
@@ -809,10 +809,10 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
               </div>
 
               {/* 3. Ajuste Masivo de Precios en 1 Clic */}
-              <div className="p-5 rounded-3xl bg-[#faf7f2] border border-[#ded2be] space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#ded2be] pb-3">
+              <div className="p-5 rounded-3xl bg-[#FFFBF0] border border-[#EADFC2] space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#EADFC2] pb-3">
                   <div>
-                    <h4 className="text-base font-serif font-bold text-[#543d2b]">
+                    <h4 className="text-base font-serif font-bold text-[#2A2118]">
                       3. Ajuste Masivo de Todos los Precios por Porcentaje (1 Clic)
                     </h4>
                     <p className="text-xs text-[#7a6a58]">
@@ -840,14 +840,14 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                     </button>
                   ))}
 
-                  <div className="flex items-center gap-2 ml-auto bg-white p-1.5 rounded-xl border border-[#ded2be]">
+                  <div className="flex items-center gap-2 ml-auto bg-white p-1.5 rounded-xl border border-[#EADFC2]">
                     <span className="text-xs font-serif text-[#6b5844] pl-2">Personalizado %:</span>
                     <input
                       type="number"
                       step="1"
                       value={customMassPercent}
                       onChange={(e) => setCustomMassPercent(Number(e.target.value))}
-                      className="w-16 px-2 py-1 rounded-lg bg-[#faf7f2] border border-[#ded2be] font-mono font-bold text-xs text-center"
+                      className="w-16 px-2 py-1 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] font-mono font-bold text-xs text-center"
                     />
                     <button
                       type="button"
@@ -867,15 +867,15 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
 
                 {/* Tabla Rápida de Precios y % Descuento Individual por Producto */}
                 <div className="pt-2 space-y-2">
-                  <div className="font-serif font-bold text-xs text-[#543d2b]">
+                  <div className="font-serif font-bold text-xs text-[#2A2118]">
                     Edición Rápida de Precios, Precios Tachados y % Descuento Individual ({state.dishes.length} Empanadas):
                   </div>
-                  <div className="max-h-72 overflow-y-auto rounded-2xl border border-[#ded2be] bg-white divide-y divide-[#f0e7d8]">
+                  <div className="max-h-72 overflow-y-auto rounded-2xl border border-[#EADFC2] bg-white divide-y divide-[#FFF4D1]">
                     {state.dishes.map((dish) => (
-                      <div key={dish.id} className="p-2.5 px-3.5 flex flex-wrap items-center justify-between gap-3 hover:bg-[#faf7f2]">
+                      <div key={dish.id} className="p-2.5 px-3.5 flex flex-wrap items-center justify-between gap-3 hover:bg-[#FFFBF0]">
                         <div className="min-w-[180px] flex-1">
-                          <span className="font-serif font-bold text-xs text-[#543d2b] block">{dish.name}</span>
-                          <span className="text-[10px] text-[#8c6f50] uppercase">{dish.category}</span>
+                          <span className="font-serif font-bold text-xs text-[#2A2118] block">{dish.name}</span>
+                          <span className="text-[10px] text-[#7A6A55] uppercase">{dish.category}</span>
                         </div>
                         <div className="flex items-center gap-3">
                           <label className="flex items-center gap-1 text-[11px] text-[#6b5844]">
@@ -888,7 +888,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                                 saveDish({ ...dish, price: Number(e.target.value) });
                                 triggerSaveNotification();
                               }}
-                              className="w-18 px-2 py-1 rounded-lg bg-[#faf7f2] border border-[#ded2be] font-mono font-bold text-xs text-[#543d2b]"
+                              className="w-18 px-2 py-1 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] font-mono font-bold text-xs text-[#2A2118]"
                             />
                           </label>
                           <label className="flex items-center gap-1 text-[11px] text-[#6b5844]">
@@ -903,7 +903,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                                 saveDish({ ...dish, originalPrice: val });
                                 triggerSaveNotification();
                               }}
-                              className="w-18 px-2 py-1 rounded-lg bg-[#faf7f2] border border-[#ded2be] font-mono text-xs text-[#543d2b]"
+                              className="w-18 px-2 py-1 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] font-mono text-xs text-[#2A2118]"
                             />
                           </label>
                           <label className="flex items-center gap-1 text-[11px] text-[#6b5844]">
@@ -919,7 +919,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                                 saveDish({ ...dish, discountPercent: val });
                                 triggerSaveNotification();
                               }}
-                              className="w-14 px-2 py-1 rounded-lg bg-[#faf7f2] border border-[#ded2be] font-mono font-bold text-xs text-rose-700"
+                              className="w-14 px-2 py-1 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] font-mono font-bold text-xs text-rose-700"
                             />
                           </label>
                         </div>
@@ -935,12 +935,12 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
           {activeTab === 'promos' && (
             <div className="space-y-6 max-w-4xl mx-auto">
               {/* 1. Cupones de Descuento en Porcentaje (%) */}
-              <div className="p-5 rounded-3xl bg-[#faf7f2] border border-[#ded2be] space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#ded2be] pb-3">
+              <div className="p-5 rounded-3xl bg-[#FFFBF0] border border-[#EADFC2] space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EADFC2] pb-3">
                   <div className="flex items-center gap-2">
-                    <Ticket className="w-5 h-5 text-[#8c6f50]" />
+                    <Ticket className="w-5 h-5 text-[#7A6A55]" />
                     <div>
-                      <h4 className="text-base font-serif font-bold text-[#543d2b]">
+                      <h4 className="text-base font-serif font-bold text-[#2A2118]">
                         1. Códigos de Cupón & Descuentos por Porcentaje (%)
                       </h4>
                       <p className="text-xs text-[#7a6a58]">
@@ -974,11 +974,11 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                       key={coupon.id}
                       className={`p-4 rounded-2xl border space-y-3 transition-all ${
                         coupon.active
-                          ? 'bg-white border-[#ded2be] shadow-xs'
+                          ? 'bg-white border-[#EADFC2] shadow-xs'
                           : 'bg-stone-100/70 border-stone-300 opacity-75'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2 border-b border-[#f0e7d8] pb-2">
+                      <div className="flex items-center justify-between gap-2 border-b border-[#FFF4D1] pb-2">
                         <div className="flex items-center gap-2">
                           <input
                             type="text"
@@ -987,7 +987,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                               saveCoupon({ ...coupon, code: e.target.value.toUpperCase() });
                               triggerSaveNotification();
                             }}
-                            className="px-2.5 py-1 rounded-lg bg-[#241a13] text-amber-300 font-mono font-bold text-xs uppercase w-36"
+                            className="px-2.5 py-1 rounded-lg bg-[#0F0C09] text-amber-300 font-mono font-bold text-xs uppercase w-36"
                           />
                           <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-mono font-bold text-xs">
                             -{coupon.discountPercent}% OFF
@@ -1036,9 +1036,9 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                                 saveCoupon({ ...coupon, discountPercent: Number(e.target.value) });
                                 triggerSaveNotification();
                               }}
-                              className="w-full px-2.5 py-1.5 rounded-lg bg-[#faf7f2] border border-[#ded2be] font-mono font-bold text-xs text-[#543d2b]"
+                              className="w-full px-2.5 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] font-mono font-bold text-xs text-[#2A2118]"
                             />
-                            <span className="font-mono font-bold text-xs text-[#8c6f50]">%</span>
+                            <span className="font-mono font-bold text-xs text-[#7A6A55]">%</span>
                           </div>
                         </div>
 
@@ -1055,7 +1055,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                               saveCoupon({ ...coupon, minOrderAmount: Number(e.target.value) });
                               triggerSaveNotification();
                             }}
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-[#faf7f2] border border-[#ded2be] font-mono text-xs text-[#543d2b]"
+                            className="w-full px-2.5 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] font-mono text-xs text-[#2A2118]"
                           />
                         </div>
                       </div>
@@ -1071,7 +1071,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             saveCoupon({ ...coupon, description: e.target.value });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-[#faf7f2] border border-[#ded2be] text-xs text-[#543d2b]"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] text-xs text-[#2A2118]"
                         />
                       </div>
                     </div>
@@ -1080,10 +1080,10 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
               </div>
 
               {/* 2. Tarjetas y Banners de Promociones */}
-              <div className="p-5 rounded-3xl bg-[#faf7f2] border border-[#ded2be] space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#ded2be] pb-3">
+              <div className="p-5 rounded-3xl bg-[#FFFBF0] border border-[#EADFC2] space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EADFC2] pb-3">
                   <div>
-                    <h4 className="text-base font-serif font-bold text-[#543d2b]">
+                    <h4 className="text-base font-serif font-bold text-[#2A2118]">
                       2. Tarjetas de Promociones & Ofertas Especiales ({state.promoCards?.length || 0})
                     </h4>
                     <p className="text-xs text-[#7a6a58]">
@@ -1118,9 +1118,9 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {(state.promoCards || []).map((promo) => (
-                    <div key={promo.id} className="p-4 rounded-2xl bg-white border border-[#ded2be] space-y-3">
-                      <div className="flex items-center justify-between gap-2 border-b border-[#f0e7d8] pb-2">
-                        <span className="font-serif font-bold text-sm text-[#543d2b] truncate">{promo.title}</span>
+                    <div key={promo.id} className="p-4 rounded-2xl bg-white border border-[#EADFC2] space-y-3">
+                      <div className="flex items-center justify-between gap-2 border-b border-[#FFF4D1] pb-2">
+                        <span className="font-serif font-bold text-sm text-[#2A2118] truncate">{promo.title}</span>
                         <div className="flex items-center gap-1.5">
                           <label
                             style={{ backgroundColor: state.theme.primaryColor }}
@@ -1169,7 +1169,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                               savePromoCard({ ...promo, badge: e.target.value });
                               triggerSaveNotification();
                             }}
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-[#faf7f2] border border-[#ded2be] text-xs"
+                            className="w-full px-2.5 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] text-xs"
                           />
                         </div>
                         <div>
@@ -1181,7 +1181,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                               savePromoCard({ ...promo, discountBadge: e.target.value });
                               triggerSaveNotification();
                             }}
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-[#faf7f2] border border-[#ded2be] font-mono font-bold text-xs text-emerald-700"
+                            className="w-full px-2.5 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] font-mono font-bold text-xs text-emerald-700"
                           />
                         </div>
                       </div>
@@ -1195,7 +1195,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             savePromoCard({ ...promo, title: e.target.value });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-[#faf7f2] border border-[#ded2be] font-serif font-bold text-xs"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] font-serif font-bold text-xs"
                         />
                       </div>
 
@@ -1208,7 +1208,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             savePromoCard({ ...promo, description: e.target.value });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-[#faf7f2] border border-[#ded2be] text-xs"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] text-xs"
                         />
                       </div>
 
@@ -1222,7 +1222,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                               savePromoCard({ ...promo, codeOrPrice: e.target.value });
                               triggerSaveNotification();
                             }}
-                            className="w-full px-2 py-1.5 rounded-lg bg-[#faf7f2] border border-[#ded2be] font-mono font-bold text-xs"
+                            className="w-full px-2 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] font-mono font-bold text-xs"
                           />
                         </div>
                         <div>
@@ -1234,7 +1234,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                               savePromoCard({ ...promo, originalPriceText: e.target.value || undefined });
                               triggerSaveNotification();
                             }}
-                            className="w-full px-2 py-1.5 rounded-lg bg-[#faf7f2] border border-[#ded2be] font-mono text-xs"
+                            className="w-full px-2 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] font-mono text-xs"
                           />
                         </div>
                         <div>
@@ -1246,7 +1246,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                               savePromoCard({ ...promo, ctaText: e.target.value });
                               triggerSaveNotification();
                             }}
-                            className="w-full px-2 py-1.5 rounded-lg bg-[#faf7f2] border border-[#ded2be] text-xs"
+                            className="w-full px-2 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] text-xs"
                           />
                         </div>
                       </div>
@@ -1256,9 +1256,9 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
               </div>
 
               {/* 3. Encabezados y Textos de Todas las Secciones de la Tienda */}
-              <div className="p-5 rounded-3xl bg-[#faf7f2] border border-[#ded2be] space-y-4">
-                <div className="border-b border-[#ded2be] pb-3">
-                  <h4 className="text-base font-serif font-bold text-[#543d2b]">
+              <div className="p-5 rounded-3xl bg-[#FFFBF0] border border-[#EADFC2] space-y-4">
+                <div className="border-b border-[#EADFC2] pb-3">
+                  <h4 className="text-base font-serif font-bold text-[#2A2118]">
                     3. Títulos, Subtítulos & Textos de las Secciones de la Web
                   </h4>
                   <p className="text-xs text-[#7a6a58]">
@@ -1268,9 +1268,9 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {Object.entries(state.sectionHeaders || {}).map(([secKey, header]) => (
-                    <div key={secKey} className="p-4 rounded-2xl bg-white border border-[#ded2be] space-y-2.5">
-                      <div className="flex items-center justify-between border-b border-[#f0e7d8] pb-1.5">
-                        <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-[#faf7f2] text-[#8c6f50] font-bold">
+                    <div key={secKey} className="p-4 rounded-2xl bg-white border border-[#EADFC2] space-y-2.5">
+                      <div className="flex items-center justify-between border-b border-[#FFF4D1] pb-1.5">
+                        <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-[#FFFBF0] text-[#7A6A55] font-bold">
                           Sección: {secKey}
                         </span>
                       </div>
@@ -1284,7 +1284,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                               updateSectionHeader(secKey, { badge: e.target.value });
                               triggerSaveNotification();
                             }}
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-[#faf7f2] border border-[#ded2be] text-xs"
+                            className="w-full px-2.5 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] text-xs"
                           />
                         </div>
                         <div>
@@ -1296,7 +1296,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                               updateSectionHeader(secKey, { subtitle: e.target.value });
                               triggerSaveNotification();
                             }}
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-[#faf7f2] border border-[#ded2be] text-xs"
+                            className="w-full px-2.5 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] text-xs"
                           />
                         </div>
                       </div>
@@ -1309,7 +1309,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             updateSectionHeader(secKey, { title: e.target.value });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-[#faf7f2] border border-[#ded2be] font-serif font-bold text-xs"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] font-serif font-bold text-xs"
                         />
                       </div>
                       <div>
@@ -1321,7 +1321,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             updateSectionHeader(secKey, { description: e.target.value });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-[#faf7f2] border border-[#ded2be] text-xs"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] text-xs"
                         />
                       </div>
                     </div>
@@ -1335,7 +1335,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
           {activeTab === 'sections' && (
             <div className="space-y-6 max-w-4xl mx-auto">
               {/* Header with Explanatory Box & Primary Action */}
-              <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-[#faf7f2] via-[#f7f2e8] to-[#f2ebd9] border border-[#ded2be] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-[#FFFBF0] via-[#FFFBF0] to-[#FFF4D1] border border-[#EADFC2] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div className="space-y-1 max-w-xl">
                   <span 
                     style={{ color: state.theme.primaryColor }}
@@ -1373,7 +1373,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                         triggerSaveNotification();
                       }
                     }}
-                    className="p-2.5 rounded-full bg-white border border-[#ded2be] text-[#7a6a58] hover:text-[#543d2b] transition-colors"
+                    className="p-2.5 rounded-full bg-white border border-[#EADFC2] text-[#7a6a58] hover:text-[#2A2118] transition-colors"
                     title="Restablecer valores originales de fábrica"
                   >
                     <RotateCcw className="w-4 h-4" />
@@ -1386,7 +1386,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <h4 className="font-serif font-bold text-sm text-[#543d2b]">
+                    <h4 className="font-serif font-bold text-sm text-[#2A2118]">
                       Secciones Visibles en la Página ({activeSections.length})
                     </h4>
                   </div>
@@ -1404,7 +1404,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                     return (
                       <div
                         key={sec.id}
-                        className="p-3.5 sm:p-4 rounded-2xl bg-white border border-[#ded2be] shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 hover:border-[#8c6f50] transition-colors"
+                        className="p-3.5 sm:p-4 rounded-2xl bg-white border border-[#EADFC2] shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 hover:border-[#7A6A55] transition-colors"
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           {/* Reorder Up/Down */}
@@ -1416,7 +1416,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                                 soundFx.playBoxDrop();
                               }}
                               disabled={index === 0}
-                              className="p-1 rounded bg-[#faf7f2] hover:bg-[#ede4d5] text-[#543d2b] disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
+                              className="p-1 rounded bg-[#FFFBF0] hover:bg-[#FFF4D1] text-[#2A2118] disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
                               title="Subir de posición"
                             >
                               <ArrowUp className="w-3 h-3" />
@@ -1428,7 +1428,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                                 soundFx.playBoxDrop();
                               }}
                               disabled={index === state.sectionsOrder.length - 1}
-                              className="p-1 rounded bg-[#faf7f2] hover:bg-[#ede4d5] text-[#543d2b] disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
+                              className="p-1 rounded bg-[#FFFBF0] hover:bg-[#FFF4D1] text-[#2A2118] disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
                               title="Bajar de posición"
                             >
                               <ArrowDown className="w-3 h-3" />
@@ -1446,7 +1446,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                               <span className={`px-2 py-0.5 rounded text-[9px] font-mono uppercase tracking-wider ${
                                 isCustom
                                   ? 'bg-amber-100 text-amber-900 border border-amber-300 font-bold'
-                                  : 'bg-[#f5efe6] text-[#6b5844] border border-[#ded2be]'
+                                  : 'bg-[#FFFBF0] text-[#6b5844] border border-[#EADFC2]'
                               }`}>
                                 {isCustom ? '★ Creada por ti' : 'Sección Base'}
                               </span>
@@ -1467,7 +1467,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                                   setEditingCustomSection({ ...customItem });
                                   setIsCustomSectionModalOpen(true);
                                 }}
-                                className="px-3 py-1.5 rounded-full bg-[#faf7f2] hover:bg-[#ede4d5] text-[#543d2b] border border-[#ded2be] text-xs font-serif flex items-center gap-1"
+                                className="px-3 py-1.5 rounded-full bg-[#FFFBF0] hover:bg-[#FFF4D1] text-[#2A2118] border border-[#EADFC2] text-xs font-serif flex items-center gap-1"
                                 title="Editar contenido de la sección"
                               >
                                 <Edit2 className="w-3 h-3" />
@@ -1511,11 +1511,11 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
               </div>
 
               {/* LIST 2: SECCIONES QUITADAS / OCULTADAS (DISPONIBLES PARA VOLVER A AGREGAR) */}
-              <div className="p-5 rounded-3xl bg-[#faf7f2] border border-[#ded2be] space-y-3">
+              <div className="p-5 rounded-3xl bg-[#FFFBF0] border border-[#EADFC2] space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-stone-400" />
-                    <h4 className="font-serif font-bold text-sm text-[#543d2b]">
+                    <h4 className="font-serif font-bold text-sm text-[#2A2118]">
                       Secciones Quitadas de la Web ({inactiveSections.length})
                     </h4>
                   </div>
@@ -1525,7 +1525,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                 </div>
 
                 {inactiveSections.length === 0 ? (
-                  <div className="p-4 rounded-2xl bg-white border border-[#ded2be]/70 text-center text-xs text-[#7a6a58]">
+                  <div className="p-4 rounded-2xl bg-white border border-[#EADFC2]/70 text-center text-xs text-[#7a6a58]">
                     Todas las secciones están visibles en este momento. Si desea quitar alguna, use el botón <strong>"Quitar de la Web"</strong> arriba.
                   </div>
                 ) : (
@@ -1569,7 +1569,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
           {/* TAB: GALLERY & PHOTO BANNERS */}
           {activeTab === 'gallery' && (
             <div className="space-y-6 max-w-4xl mx-auto">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#f0e7d8] pb-4">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#FFF4D1] pb-4">
                 <div>
                   <span
                     style={{ color: state.theme.primaryColor }}
@@ -1577,7 +1577,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                   >
                     Centro de Imágenes & Banners Promocionales
                   </span>
-                  <h3 className="text-2xl font-serif text-[#543d2b]">
+                  <h3 className="text-2xl font-serif text-[#2A2118]">
                     Galería Fotográfica & Banners de la Web ({(state.galleryItems || []).length} bloques)
                   </h3>
                   <p className="text-xs text-[#7a6a58]">
@@ -1612,11 +1612,11 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                 {(state.galleryItems || []).map((item) => (
                   <div
                     key={item.id}
-                    className="p-4 rounded-2xl bg-[#faf7f2] border border-[#ded2be] space-y-3 flex flex-col justify-between"
+                    className="p-4 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] space-y-3 flex flex-col justify-between"
                   >
                     <div className="space-y-3">
                       {/* Image Preview & Upload Bar */}
-                      <div className="relative h-40 rounded-xl overflow-hidden bg-[#211711] border border-[#ded2be] flex items-center justify-center">
+                      <div className="relative h-40 rounded-xl overflow-hidden bg-[#211711] border border-[#EADFC2] flex items-center justify-center">
                         {item.image ? (
                           <img
                             src={item.image}
@@ -1625,10 +1625,10 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <div className="text-center p-4 text-[#f5e3b8]">
+                          <div className="text-center p-4 text-[#FFF4D1]">
                             <Camera className="w-7 h-7 mx-auto mb-1 text-amber-300" />
                             <span className="text-xs font-serif block">{item.title}</span>
-                            <span className="text-[10px] text-[#c5a880]">Ilustración activa · Sube tu foto real aquí</span>
+                            <span className="text-[10px] text-[#FFCD00]">Ilustración activa · Sube tu foto real aquí</span>
                           </div>
                         )}
 
@@ -1679,7 +1679,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                               saveGalleryItem({ ...item, title: e.target.value });
                               triggerSaveNotification();
                             }}
-                            className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                            className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                           />
                         </div>
                         <div>
@@ -1690,7 +1690,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                               saveGalleryItem({ ...item, category: e.target.value as any });
                               triggerSaveNotification();
                             }}
-                            className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                            className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                           >
                             <option value="productos">Empanadas & Cofres</option>
                             <option value="obrador">Horno & Ingredientes</option>
@@ -1709,7 +1709,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             saveGalleryItem({ ...item, subtitle: e.target.value });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                         />
                       </div>
 
@@ -1722,12 +1722,12 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             saveGalleryItem({ ...item, description: e.target.value });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                         />
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-[#ded2be]">
+                    <div className="flex items-center justify-between pt-2 border-t border-[#EADFC2]">
                       <label className="flex items-center gap-1.5 cursor-pointer text-[11px] font-serif">
                         <input
                           type="checkbox"
@@ -1736,7 +1736,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             saveGalleryItem({ ...item, featuredWide: e.target.checked });
                             triggerSaveNotification();
                           }}
-                          className="w-3.5 h-3.5 accent-[#8c6f50]"
+                          className="w-3.5 h-3.5 accent-[#7A6A55]"
                         />
                         <span>Banner Ancho Destacado</span>
                       </label>
@@ -1764,7 +1764,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
           {/* TAB: BRANCHES & GOOGLE MAPS LOCATIONS */}
           {activeTab === 'branches' && (
             <div className="space-y-6 max-w-4xl mx-auto">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[#f0e7d8] pb-4">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[#FFF4D1] pb-4">
                 <div>
                   <span 
                     style={{ color: state.theme.primaryColor }}
@@ -1799,9 +1799,9 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                 {(state.branches || []).map((branch, index) => (
                   <div
                     key={branch.id}
-                    className="p-5 sm:p-6 rounded-3xl bg-[#faf7f2] border border-[#ded2be] space-y-4 relative"
+                    className="p-5 sm:p-6 rounded-3xl bg-[#FFFBF0] border border-[#EADFC2] space-y-4 relative"
                   >
-                    <div className="flex items-center justify-between pb-3 border-b border-[#ded2be]">
+                    <div className="flex items-center justify-between pb-3 border-b border-[#EADFC2]">
                       <div className="flex items-center gap-2">
                         <span 
                           style={{ backgroundColor: state.theme.primaryColor }}
@@ -1809,7 +1809,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                         >
                           {index + 1}
                         </span>
-                        <span className="font-serif font-bold text-base text-[#543d2b]">{branch.name}</span>
+                        <span className="font-serif font-bold text-base text-[#2A2118]">{branch.name}</span>
                         {branch.isMain && (
                           <span className="text-[10px] bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-full font-bold">
                             ★ Casa Matriz
@@ -1836,7 +1836,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
-                        <label className="block font-serif font-bold text-[#543d2b] mb-1">Nombre de la Sucursal:</label>
+                        <label className="block font-serif font-bold text-[#2A2118] mb-1">Nombre de la Sucursal:</label>
                         <input
                           type="text"
                           value={branch.name}
@@ -1844,12 +1844,12 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             saveBranch({ ...branch, name: e.target.value });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b]"
+                          className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118]"
                         />
                       </div>
 
                       <div>
-                        <label className="block font-serif font-bold text-[#543d2b] mb-1">Insignia / Etiqueta:</label>
+                        <label className="block font-serif font-bold text-[#2A2118] mb-1">Insignia / Etiqueta:</label>
                         <input
                           type="text"
                           value={branch.badge}
@@ -1857,13 +1857,13 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             saveBranch({ ...branch, badge: e.target.value });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b]"
+                          className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118]"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block font-serif font-bold text-[#543d2b] mb-1">
+                      <label className="block font-serif font-bold text-[#2A2118] mb-1">
                         📍 Dirección Exacta para Google Maps (¡Se actualiza el mapa al instante!):
                       </label>
                       <input
@@ -1873,13 +1873,13 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           saveBranch({ ...branch, address: e.target.value });
                           triggerSaveNotification();
                         }}
-                        className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b] font-medium"
+                        className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118] font-medium"
                       />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
-                        <label className="block font-serif font-bold text-[#543d2b] mb-1">Teléfono de la Sucursal:</label>
+                        <label className="block font-serif font-bold text-[#2A2118] mb-1">Teléfono de la Sucursal:</label>
                         <input
                           type="text"
                           value={branch.phone}
@@ -1887,12 +1887,12 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             saveBranch({ ...branch, phone: e.target.value });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b]"
+                          className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118]"
                         />
                       </div>
 
                       <div>
-                        <label className="block font-serif font-bold text-[#543d2b] mb-1">Horario de Apertura:</label>
+                        <label className="block font-serif font-bold text-[#2A2118] mb-1">Horario de Apertura:</label>
                         <input
                           type="text"
                           value={branch.schedule}
@@ -1900,14 +1900,14 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             saveBranch({ ...branch, schedule: e.target.value });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b]"
+                          className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118]"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
-                        <label className="block font-serif font-bold text-[#543d2b] mb-1">Metro / Transporte Cercano:</label>
+                        <label className="block font-serif font-bold text-[#2A2118] mb-1">Metro / Transporte Cercano:</label>
                         <input
                           type="text"
                           value={branch.metro}
@@ -1915,12 +1915,12 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             saveBranch({ ...branch, metro: e.target.value });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b]"
+                          className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118]"
                         />
                       </div>
 
                       <div>
-                        <label className="block font-serif font-bold text-[#543d2b] mb-1">Parking & Acceso en Coche:</label>
+                        <label className="block font-serif font-bold text-[#2A2118] mb-1">Parking & Acceso en Coche:</label>
                         <input
                           type="text"
                           value={branch.parking}
@@ -1928,28 +1928,28 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             saveBranch({ ...branch, parking: e.target.value });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b]"
+                          className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118]"
                         />
                       </div>
                     </div>
 
                     {/* Branch Photo Upload */}
-                    <div className="p-3.5 rounded-2xl bg-white border border-[#ded2be] flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div className="p-3.5 rounded-2xl bg-white border border-[#EADFC2] flex flex-col sm:flex-row items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
                         {branch.image ? (
                           <img
                             src={branch.image}
                             alt={branch.name}
                             referrerPolicy="no-referrer"
-                            className="w-20 h-14 rounded-xl object-cover border border-[#ded2be]"
+                            className="w-20 h-14 rounded-xl object-cover border border-[#EADFC2]"
                           />
                         ) : (
-                          <div className="w-20 h-14 rounded-xl bg-[#241a13] text-amber-300 flex items-center justify-center">
+                          <div className="w-20 h-14 rounded-xl bg-[#0F0C09] text-amber-300 flex items-center justify-center">
                             <Camera className="w-5 h-5" />
                           </div>
                         )}
                         <div>
-                          <span className="font-serif font-bold text-xs text-[#543d2b] block">
+                          <span className="font-serif font-bold text-xs text-[#2A2118] block">
                             Fotografía de la Sucursal ({branch.name})
                           </span>
                           <span className="text-[11px] text-[#7a6a58]">
@@ -2005,11 +2005,11 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
           {/* TAB: COLORES & TEMA VISUAL */}
           {activeTab === 'colors' && (
             <div className="space-y-8 max-w-4xl mx-auto">
-              <div className="border-b border-[#f0e7d8] pb-3">
-                <span className="text-[10px] font-serif uppercase tracking-[0.25em] text-[#8c6f50] font-bold block mb-1">
+              <div className="border-b border-[#FFF4D1] pb-3">
+                <span className="text-[10px] font-serif uppercase tracking-[0.25em] text-[#7A6A55] font-bold block mb-1">
                   Personalización Cromática Completa
                 </span>
-                <h3 className="text-2xl font-serif text-[#543d2b]">
+                <h3 className="text-2xl font-serif text-[#2A2118]">
                   Paletas de Color & Diseño Visual
                 </h3>
                 <p className="text-xs text-[#7a6a58]">
@@ -2019,8 +2019,8 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
 
               {/* 1. Presets */}
               <div className="space-y-3">
-                <div className="font-serif font-bold text-sm text-[#543d2b] flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#8c6f50]" />
+                <div className="font-serif font-bold text-sm text-[#2A2118] flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-[#7A6A55]" />
                   <span>Paletas Armónicas de Alta Gastronomía (1 Clic):</span>
                 </div>
 
@@ -2036,16 +2036,16 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                         }}
                         className={`p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
                           isSelected
-                            ? 'bg-white border-[#8c6f50] shadow-md ring-2 ring-[#8c6f50]/20 scale-[1.02]'
-                            : 'bg-[#faf7f2] border-[#ded2be] hover:bg-white hover:border-[#b89b72]'
+                            ? 'bg-white border-[#7A6A55] shadow-md ring-2 ring-[#7A6A55]/20 scale-[1.02]'
+                            : 'bg-[#FFFBF0] border-[#EADFC2] hover:bg-white hover:border-[#b89b72]'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-3">
-                          <span className="font-serif font-bold text-sm text-[#543d2b]">
+                          <span className="font-serif font-bold text-sm text-[#2A2118]">
                             {preset.name}
                           </span>
                           {isSelected && (
-                            <span className="w-4 h-4 rounded-full bg-[#8c6f50] text-white flex items-center justify-center text-[10px]">
+                            <span className="w-4 h-4 rounded-full bg-[#7A6A55] text-white flex items-center justify-center text-[10px]">
                               ✓
                             </span>
                           )}
@@ -2081,17 +2081,17 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
               </div>
 
               {/* 2. Manual Custom Color Pickers */}
-              <div className="p-5 rounded-3xl bg-[#faf7f2] border border-[#ded2be] space-y-4">
-                <div className="font-serif font-bold text-sm text-[#543d2b] flex items-center justify-between">
+              <div className="p-5 rounded-3xl bg-[#FFFBF0] border border-[#EADFC2] space-y-4">
+                <div className="font-serif font-bold text-sm text-[#2A2118] flex items-center justify-between">
                   <span>Ajuste Fino de Colores Hexadecimales:</span>
                   <span className="text-[10px] text-[#7a6a58] font-mono">Modo Experto</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {/* Primary Color */}
-                  <div className="p-3 bg-white rounded-2xl border border-[#ded2be] flex items-center justify-between gap-3">
+                  <div className="p-3 bg-white rounded-2xl border border-[#EADFC2] flex items-center justify-between gap-3">
                     <div>
-                      <label className="block font-serif font-bold text-xs text-[#543d2b]">Color Primario (Botones/Insignias)</label>
+                      <label className="block font-serif font-bold text-xs text-[#2A2118]">Color Primario (Botones/Insignias)</label>
                       <span className="text-[10px] font-mono text-[#7a6a58]">{state.theme.primaryColor}</span>
                     </div>
                     <input
@@ -2106,9 +2106,9 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                   </div>
 
                   {/* Heading Text Color */}
-                  <div className="p-3 bg-white rounded-2xl border border-[#ded2be] flex items-center justify-between gap-3">
+                  <div className="p-3 bg-white rounded-2xl border border-[#EADFC2] flex items-center justify-between gap-3">
                     <div>
-                      <label className="block font-serif font-bold text-xs text-[#543d2b]">Color de Titulares</label>
+                      <label className="block font-serif font-bold text-xs text-[#2A2118]">Color de Titulares</label>
                       <span className="text-[10px] font-mono text-[#7a6a58]">{state.theme.textHeadingColor}</span>
                     </div>
                     <input
@@ -2123,9 +2123,9 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                   </div>
 
                   {/* Body BG Color */}
-                  <div className="p-3 bg-white rounded-2xl border border-[#ded2be] flex items-center justify-between gap-3">
+                  <div className="p-3 bg-white rounded-2xl border border-[#EADFC2] flex items-center justify-between gap-3">
                     <div>
-                      <label className="block font-serif font-bold text-xs text-[#543d2b]">Fondo Principal de Página</label>
+                      <label className="block font-serif font-bold text-xs text-[#2A2118]">Fondo Principal de Página</label>
                       <span className="text-[10px] font-mono text-[#7a6a58]">{state.theme.bodyBgColor}</span>
                     </div>
                     <input
@@ -2140,9 +2140,9 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                   </div>
 
                   {/* Accent Gold Color */}
-                  <div className="p-3 bg-white rounded-2xl border border-[#ded2be] flex items-center justify-between gap-3">
+                  <div className="p-3 bg-white rounded-2xl border border-[#EADFC2] flex items-center justify-between gap-3">
                     <div>
-                      <label className="block font-serif font-bold text-xs text-[#543d2b]">Acento Dorado / Detalles</label>
+                      <label className="block font-serif font-bold text-xs text-[#2A2118]">Acento Dorado / Detalles</label>
                       <span className="text-[10px] font-mono text-[#7a6a58]">{state.theme.accentGoldColor}</span>
                     </div>
                     <input
@@ -2157,9 +2157,9 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                   </div>
 
                   {/* Footer BG Color */}
-                  <div className="p-3 bg-white rounded-2xl border border-[#ded2be] flex items-center justify-between gap-3">
+                  <div className="p-3 bg-white rounded-2xl border border-[#EADFC2] flex items-center justify-between gap-3">
                     <div>
-                      <label className="block font-serif font-bold text-xs text-[#543d2b]">Fondo del Pie de Página</label>
+                      <label className="block font-serif font-bold text-xs text-[#2A2118]">Fondo del Pie de Página</label>
                       <span className="text-[10px] font-mono text-[#7a6a58]">{state.theme.footerBgColor}</span>
                     </div>
                     <input
@@ -2180,8 +2180,8 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
           {/* TAB: GENERAL RESTAURANT INFO */}
           {activeTab === 'general' && (
             <div className="space-y-6 max-w-4xl mx-auto">
-              <div className="border-b border-[#f0e7d8] pb-3">
-                <h3 className="text-xl font-serif text-[#543d2b]">
+              <div className="border-b border-[#FFF4D1] pb-3">
+                <h3 className="text-xl font-serif text-[#2A2118]">
                   Información Institucional & Contacto
                 </h3>
                 <p className="text-xs text-[#7a6a58]">
@@ -2191,89 +2191,89 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-serif text-[#543d2b] mb-1 font-bold">Nombre Corto:</label>
+                  <label className="block font-serif text-[#2A2118] mb-1 font-bold">Nombre Corto:</label>
                   <input
                     type="text"
                     value={state.restaurantInfo.name}
                     onChange={(e) => updateRestaurantInfo({ name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b] focus:outline-none focus:border-[#8c6f50]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118] focus:outline-none focus:border-[#7A6A55]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-serif text-[#543d2b] mb-1 font-bold">Nombre Completo de la Maison:</label>
+                  <label className="block font-serif text-[#2A2118] mb-1 font-bold">Nombre Completo de la Maison:</label>
                   <input
                     type="text"
                     value={state.restaurantInfo.fullName}
                     onChange={(e) => updateRestaurantInfo({ fullName: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b] focus:outline-none focus:border-[#8c6f50]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118] focus:outline-none focus:border-[#7A6A55]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-serif text-[#543d2b] mb-1 font-bold">Subtítulo Heráldico:</label>
+                  <label className="block font-serif text-[#2A2118] mb-1 font-bold">Subtítulo Heráldico:</label>
                   <input
                     type="text"
                     value={state.restaurantInfo.subtitle}
                     onChange={(e) => updateRestaurantInfo({ subtitle: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b] focus:outline-none focus:border-[#8c6f50]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118] focus:outline-none focus:border-[#7A6A55]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-serif text-[#543d2b] mb-1 font-bold">Dirección Física (Casa Matriz):</label>
+                  <label className="block font-serif text-[#2A2118] mb-1 font-bold">Dirección Física (Casa Matriz):</label>
                   <input
                     type="text"
                     value={state.restaurantInfo.address}
                     onChange={(e) => updateRestaurantInfo({ address: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b] focus:outline-none focus:border-[#8c6f50]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118] focus:outline-none focus:border-[#7A6A55]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-serif text-[#543d2b] mb-1 font-bold">Teléfono de Reservas:</label>
+                  <label className="block font-serif text-[#2A2118] mb-1 font-bold">Teléfono de Reservas:</label>
                   <input
                     type="text"
                     value={state.restaurantInfo.phone}
                     onChange={(e) => updateRestaurantInfo({ phone: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-serif text-[#543d2b] mb-1 font-bold">WhatsApp de Comandas:</label>
+                  <label className="block font-serif text-[#2A2118] mb-1 font-bold">WhatsApp de Comandas:</label>
                   <input
                     type="text"
                     value={state.restaurantInfo.whatsapp}
                     onChange={(e) => updateRestaurantInfo({ whatsapp: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-serif text-[#543d2b] mb-1 font-bold">Correo Electrónico:</label>
+                  <label className="block font-serif text-[#2A2118] mb-1 font-bold">Correo Electrónico:</label>
                   <input
                     type="email"
                     value={state.restaurantInfo.email}
                     onChange={(e) => updateRestaurantInfo({ email: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-serif text-[#543d2b] mb-1 font-bold">Horario Continuo:</label>
+                  <label className="block font-serif text-[#2A2118] mb-1 font-bold">Horario Continuo:</label>
                   <input
                     type="text"
                     value={state.restaurantInfo.scheduleContinuous}
                     onChange={(e) => updateRestaurantInfo({ scheduleContinuous: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                   />
                 </div>
               </div>
 
               {/* Announcements & Promos */}
-              <div className="p-4 rounded-2xl bg-[#faf7f2] border border-[#ded2be] space-y-3">
-                <div className="font-serif text-[#543d2b] font-bold text-sm">
+              <div className="p-4 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] space-y-3">
+                <div className="font-serif text-[#2A2118] font-bold text-sm">
                   Barra Superior de Anuncios & Cupones
                 </div>
 
@@ -2283,7 +2283,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                     type="text"
                     value={state.restaurantInfo.announcementText}
                     onChange={(e) => updateRestaurantInfo({ announcementText: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b]"
+                    className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118]"
                   />
                 </div>
 
@@ -2294,7 +2294,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                       type="text"
                       value={state.restaurantInfo.couponCode}
                       onChange={(e) => updateRestaurantInfo({ couponCode: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b] font-mono"
+                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118] font-mono"
                     />
                   </div>
                   <div>
@@ -2303,7 +2303,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                       type="number"
                       value={state.restaurantInfo.couponDiscountPercent}
                       onChange={(e) => updateRestaurantInfo({ couponDiscountPercent: Number(e.target.value) })}
-                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
                   <div>
@@ -2312,20 +2312,20 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                       type="number"
                       value={state.restaurantInfo.freeShippingThreshold}
                       onChange={(e) => updateRestaurantInfo({ freeShippingThreshold: Number(e.target.value) })}
-                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Deuna! & Bank Account Configuration */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#faf7f2] border-2 border-[#0f265c]/20 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ded2be] pb-2.5">
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#FFFBF0] border-2 border-[#0f265c]/20 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EADFC2] pb-2.5">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-lg bg-[#ffdd00] text-[#0f265c] font-serif font-extrabold text-xs">
+                    <span className="px-2.5 py-1 rounded-lg bg-[#FFCD00] text-[#0f265c] font-serif font-extrabold text-xs">
                       Deuna!
                     </span>
-                    <span className="font-serif text-[#543d2b] font-bold text-sm">
+                    <span className="font-serif text-[#2A2118] font-bold text-sm">
                       Configuración de Cobros Deuna! (Banco Pichincha), QR Oficial & Cuentas
                     </span>
                   </div>
@@ -2335,9 +2335,9 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                 </div>
 
                 {/* Custom QR Image Upload */}
-                <div className="p-3.5 rounded-xl bg-white border border-[#ded2be] flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="p-3.5 rounded-xl bg-white border border-[#EADFC2] flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div className="space-y-1 text-xs">
-                    <span className="font-serif font-bold text-[#543d2b] block">
+                    <span className="font-serif font-bold text-[#2A2118] block">
                       Imagen de tu Código QR Real de Deuna! (Opcional)
                     </span>
                     <p className="text-[#7a6a58] text-[11px]">
@@ -2346,7 +2346,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <label className="px-3.5 py-2 rounded-xl bg-[#0f265c] hover:bg-[#19387a] text-white font-serif font-bold text-xs cursor-pointer transition-all flex items-center gap-1.5">
-                      <Upload className="w-3.5 h-3.5 text-[#ffdd00]" />
+                      <Upload className="w-3.5 h-3.5 text-[#FFCD00]" />
                       <span>Subir QR Deuna!</span>
                       <input
                         type="file"
@@ -2388,7 +2388,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                       type="text"
                       value={state.deunaConfig.deunaPhone}
                       onChange={(e) => updateDeunaConfig({ deunaPhone: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b] font-mono"
+                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118] font-mono"
                     />
                   </div>
                   <div>
@@ -2397,7 +2397,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                       type="text"
                       value={state.deunaConfig.deunaAlias}
                       onChange={(e) => updateDeunaConfig({ deunaAlias: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b] font-mono"
+                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118] font-mono"
                     />
                   </div>
                   <div>
@@ -2406,7 +2406,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                       type="text"
                       value={state.deunaConfig.merchantName}
                       onChange={(e) => updateDeunaConfig({ merchantName: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
                   <div>
@@ -2415,7 +2415,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                       type="text"
                       value={state.deunaConfig.ruc}
                       onChange={(e) => updateDeunaConfig({ ruc: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b] font-mono"
+                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118] font-mono"
                     />
                   </div>
                   <div>
@@ -2430,7 +2430,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           accountType: (parts[1] || 'Cuenta Corriente').trim(),
                         });
                       }}
-                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
                   <div>
@@ -2439,7 +2439,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                       type="text"
                       value={state.deunaConfig.accountNumber}
                       onChange={(e) => updateDeunaConfig({ accountNumber: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b] font-mono"
+                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118] font-mono"
                     />
                   </div>
                   <div className="sm:col-span-2">
@@ -2448,7 +2448,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                       type="text"
                       value={state.deunaConfig.secondaryAccountNumber}
                       onChange={(e) => updateDeunaConfig({ secondaryAccountNumber: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b] font-mono"
+                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118] font-mono"
                     />
                   </div>
                 </div>
@@ -2459,8 +2459,8 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
           {/* TAB: HERO CONFIG */}
           {activeTab === 'hero' && (
             <div className="space-y-6 max-w-4xl mx-auto">
-              <div className="border-b border-[#f0e7d8] pb-3">
-                <h3 className="text-xl font-serif text-[#543d2b]">
+              <div className="border-b border-[#FFF4D1] pb-3">
+                <h3 className="text-xl font-serif text-[#2A2118]">
                   Textos de la Portada Principal (Hero)
                 </h3>
                 <p className="text-xs text-[#7a6a58]">
@@ -2471,82 +2471,82 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block font-serif text-[#543d2b] mb-1 font-bold">Insignia Superior:</label>
+                    <label className="block font-serif text-[#2A2118] mb-1 font-bold">Insignia Superior:</label>
                     <input
                       type="text"
                       value={state.hero.badgeText}
                       onChange={(e) => updateHero({ badgeText: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
                   <div>
-                    <label className="block font-serif text-[#543d2b] mb-1 font-bold">Texto de Valoración / Guía:</label>
+                    <label className="block font-serif text-[#2A2118] mb-1 font-bold">Texto de Valoración / Guía:</label>
                     <input
                       type="text"
                       value={state.hero.ratingText}
                       onChange={(e) => updateHero({ ratingText: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block font-serif text-[#543d2b] mb-1 font-bold">Prefijo del Titular:</label>
+                    <label className="block font-serif text-[#2A2118] mb-1 font-bold">Prefijo del Titular:</label>
                     <input
                       type="text"
                       value={state.hero.headlinePre}
                       onChange={(e) => updateHero({ headlinePre: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
                   <div>
-                    <label className="block font-serif text-[#543d2b] mb-1 font-bold">Titular Destacado (en Cursiva):</label>
+                    <label className="block font-serif text-[#2A2118] mb-1 font-bold">Titular Destacado (en Cursiva):</label>
                     <input
                       type="text"
                       value={state.hero.headlineHighlight}
                       onChange={(e) => updateHero({ headlineHighlight: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-serif text-[#543d2b] mb-1 font-bold">Párrafo Descriptivo:</label>
+                  <label className="block font-serif text-[#2A2118] mb-1 font-bold">Párrafo Descriptivo:</label>
                   <textarea
                     rows={3}
                     value={state.hero.description}
                     onChange={(e) => updateHero({ description: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-serif text-[#543d2b] mb-1 font-bold">Tiempo Estimado de Entrega:</label>
+                  <label className="block font-serif text-[#2A2118] mb-1 font-bold">Tiempo Estimado de Entrega:</label>
                   <input
                     type="text"
                     value={state.hero.deliveryTimeEstimate}
                     onChange={(e) => updateHero({ deliveryTimeEstimate: e.target.value })}
-                    className="w-full max-w-xs px-3.5 py-2.5 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                    className="w-full max-w-xs px-3.5 py-2.5 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                   />
                 </div>
 
                 {/* Hero Banner Custom Image Upload */}
-                <div className="p-4 rounded-2xl bg-[#faf7f2] border border-[#ded2be] flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="p-4 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     {state.hero.bannerImage ? (
                       <img
                         src={state.hero.bannerImage}
                         alt="Hero Banner"
-                        className="w-24 h-16 rounded-xl object-cover border border-[#ded2be]"
+                        className="w-24 h-16 rounded-xl object-cover border border-[#EADFC2]"
                       />
                     ) : (
-                      <div className="w-24 h-16 rounded-xl bg-[#241a13] text-amber-300 flex items-center justify-center">
+                      <div className="w-24 h-16 rounded-xl bg-[#0F0C09] text-amber-300 flex items-center justify-center">
                         <Camera className="w-6 h-6" />
                       </div>
                     )}
                     <div>
-                      <span className="font-serif font-bold text-sm text-[#543d2b] block">
+                      <span className="font-serif font-bold text-sm text-[#2A2118] block">
                         Imagen Destacada de la Portada (Hero)
                       </span>
                       <span className="text-[11px] text-[#7a6a58]">
@@ -2600,9 +2600,9 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
           {/* TAB: DISHES CRUD */}
           {activeTab === 'dishes' && (
             <div className="space-y-6 max-w-4xl mx-auto">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[#f0e7d8] pb-4">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[#FFF4D1] pb-4">
                 <div>
-                  <h3 className="text-xl font-serif text-[#543d2b]">
+                  <h3 className="text-xl font-serif text-[#2A2118]">
                     Carta de Creaciones ({state.dishes.length} sabores activos)
                   </h3>
                   <p className="text-xs text-[#7a6a58]">
@@ -2625,20 +2625,20 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                 {state.dishes.map((dish) => (
                   <div
                     key={dish.id}
-                    className="p-4 rounded-2xl bg-[#faf7f2] border border-[#ded2be] flex items-start justify-between gap-3"
+                    className="p-4 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] flex items-start justify-between gap-3"
                   >
                     <ProductVisual
                       item={dish}
                       kind="dish"
                       compact
-                      className="w-16 h-12 rounded-xl border border-[#ded2be] shrink-0"
+                      className="w-16 h-12 rounded-xl border border-[#EADFC2] shrink-0"
                     />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="font-serif font-bold text-sm text-[#543d2b] truncate">
+                        <span className="font-serif font-bold text-sm text-[#2A2118] truncate">
                           {dish.name}
                         </span>
-                        <span className="text-[10px] font-mono bg-white px-2 py-0.5 rounded border border-[#ded2be] text-[#8c6f50]">
+                        <span className="text-[10px] font-mono bg-white px-2 py-0.5 rounded border border-[#EADFC2] text-[#7A6A55]">
                           {dish.sealStamp}
                         </span>
                       </div>
@@ -2646,7 +2646,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                         {dish.description}
                       </p>
                       <div className="flex items-center gap-3 text-xs">
-                        <span className="font-serif font-bold text-[#8c6f50] text-sm tabular-nums">
+                        <span className="font-serif font-bold text-[#7A6A55] text-sm tabular-nums">
                           ${dish.price.toFixed(2)} USD
                         </span>
                         <span className="text-[10px] text-[#7a6a58] uppercase font-serif">
@@ -2662,7 +2662,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
 
                     <div className="flex items-center gap-1.5 shrink-0">
                       <label
-                        className="p-2 rounded-xl bg-white border border-[#ded2be] text-[#8c6f50] hover:bg-[#ede4d5] transition-colors cursor-pointer"
+                        className="p-2 rounded-xl bg-white border border-[#EADFC2] text-[#7A6A55] hover:bg-[#FFF4D1] transition-colors cursor-pointer"
                         title="Subir foto de esta empanada desde tu dispositivo"
                       >
                         <Camera className="w-3.5 h-3.5" />
@@ -2690,7 +2690,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           setEditingDish({ ...dish });
                           setIsDishModalOpen(true);
                         }}
-                        className="p-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b] hover:bg-[#ede4d5] transition-colors"
+                        className="p-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118] hover:bg-[#FFF4D1] transition-colors"
                         title="Editar"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
@@ -2703,7 +2703,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             triggerSaveNotification();
                           }
                         }}
-                        className="p-2 rounded-xl bg-white border border-[#ded2be] text-red-600 hover:bg-red-50 transition-colors"
+                        className="p-2 rounded-xl bg-white border border-[#EADFC2] text-red-600 hover:bg-red-50 transition-colors"
                         title="Eliminar"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -2718,9 +2718,9 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
           {/* TAB: PACKS & COFFRETS */}
           {activeTab === 'packs' && (
             <div className="space-y-6 max-w-4xl mx-auto">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#f0e7d8] pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#FFF4D1] pb-3">
                 <div>
-                  <h3 className="text-xl font-serif text-[#543d2b]">
+                  <h3 className="text-xl font-serif text-[#2A2118]">
                     Cofres & Packs de Degustación (100% Editables)
                   </h3>
                   <p className="text-xs text-[#7a6a58]">
@@ -2755,18 +2755,18 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                 {state.packs.map((pack) => (
                   <div
                     key={pack.id}
-                    className="p-5 rounded-2xl bg-[#faf7f2] border border-[#ded2be] space-y-3"
+                    className="p-5 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] space-y-3"
                   >
-                    <div className="flex items-center gap-3 pb-2 border-b border-[#ded2be]">
+                    <div className="flex items-center gap-3 pb-2 border-b border-[#EADFC2]">
                       <ProductVisual
                         item={pack}
                         kind="pack"
                         compact
-                        className="w-20 h-14 rounded-xl border border-[#ded2be] shrink-0"
+                        className="w-20 h-14 rounded-xl border border-[#EADFC2] shrink-0"
                       />
                       <div className="flex-1 min-w-0">
-                        <span className="font-serif font-bold text-base text-[#543d2b] block truncate">{pack.name}</span>
-                        <span className="text-xs text-[#8c6f50] font-bold font-mono">
+                        <span className="font-serif font-bold text-base text-[#2A2118] block truncate">{pack.name}</span>
+                        <span className="text-xs text-[#7A6A55] font-bold font-mono">
                           {pack.empanadasCount} Piezas · ${pack.price.toFixed(2)} USD
                         </span>
                       </div>
@@ -2800,7 +2800,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           deletePack(pack.id);
                           triggerSaveNotification();
                         }}
-                        className="p-2 rounded-xl bg-white border border-[#ded2be] text-rose-600 hover:bg-rose-50 cursor-pointer"
+                        className="p-2 rounded-xl bg-white border border-[#EADFC2] text-rose-600 hover:bg-rose-50 cursor-pointer"
                         title="Eliminar Pack"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -2817,7 +2817,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             savePack({ ...pack, name: e.target.value });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                         />
                       </div>
                       <div>
@@ -2829,7 +2829,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             savePack({ ...pack, bestFor: e.target.value });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                         />
                       </div>
                     </div>
@@ -2843,7 +2843,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           savePack({ ...pack, description: e.target.value });
                           triggerSaveNotification();
                         }}
-                        className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                        className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                       />
                     </div>
 
@@ -2858,7 +2858,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             savePack({ ...pack, price: Number(e.target.value) });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#ded2be] font-mono font-bold text-[#543d2b]"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#EADFC2] font-mono font-bold text-[#2A2118]"
                         />
                       </div>
                       <div>
@@ -2875,7 +2875,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#ded2be] font-mono text-[#543d2b]"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#EADFC2] font-mono text-[#2A2118]"
                         />
                       </div>
                       <div>
@@ -2893,7 +2893,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#ded2be] font-mono font-bold text-emerald-700"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#EADFC2] font-mono font-bold text-emerald-700"
                         />
                       </div>
                       <div>
@@ -2906,7 +2906,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             savePack({ ...pack, empanadasCount: Number(e.target.value) });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#ded2be] font-mono text-[#543d2b]"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#EADFC2] font-mono text-[#2A2118]"
                         />
                       </div>
                     </div>
@@ -2921,7 +2921,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             savePack({ ...pack, saucesCount: Number(e.target.value) });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                         />
                       </div>
                       <div>
@@ -2933,7 +2933,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             savePack({ ...pack, tag: e.target.value || undefined });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                         />
                       </div>
                     </div>
@@ -2946,9 +2946,9 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
           {/* TAB: SAUCES */}
           {activeTab === 'sauces' && (
             <div className="space-y-6 max-w-4xl mx-auto">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#f0e7d8] pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#FFF4D1] pb-3">
                 <div>
-                  <h3 className="text-xl font-serif text-[#543d2b]">
+                  <h3 className="text-xl font-serif text-[#2A2118]">
                     Ajíes de Piedra & Salsas de Autor (100% Editables)
                   </h3>
                   <p className="text-xs text-[#7a6a58]">
@@ -2979,18 +2979,18 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                 {state.sauces.map((sauce) => (
                   <div
                     key={sauce.id}
-                    className="p-4 rounded-2xl bg-[#faf7f2] border border-[#ded2be] space-y-3"
+                    className="p-4 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] space-y-3"
                   >
-                    <div className="flex items-center justify-between gap-3 pb-2 border-b border-[#ded2be]">
+                    <div className="flex items-center justify-between gap-3 pb-2 border-b border-[#EADFC2]">
                       <ProductVisual
                         item={sauce}
                         kind="sauce"
                         compact
-                        className="w-16 h-12 rounded-xl border border-[#ded2be] shrink-0"
+                        className="w-16 h-12 rounded-xl border border-[#EADFC2] shrink-0"
                       />
                       <div className="flex-1 min-w-0">
-                        <span className="font-serif font-bold text-sm text-[#543d2b] block truncate">{sauce.name}</span>
-                        <span className="text-[11px] text-[#8c6f50] font-mono">${sauce.price.toFixed(2)} USD</span>
+                        <span className="font-serif font-bold text-sm text-[#2A2118] block truncate">{sauce.name}</span>
+                        <span className="text-[11px] text-[#7A6A55] font-mono">${sauce.price.toFixed(2)} USD</span>
                       </div>
                       <label
                         style={{ backgroundColor: state.theme.primaryColor }}
@@ -3022,7 +3022,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           deleteSauce(sauce.id);
                           triggerSaveNotification();
                         }}
-                        className="p-2 rounded-xl bg-white border border-[#ded2be] text-rose-600 hover:bg-rose-50 cursor-pointer"
+                        className="p-2 rounded-xl bg-white border border-[#EADFC2] text-rose-600 hover:bg-rose-50 cursor-pointer"
                         title="Eliminar Ají / Salsa"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -3038,7 +3038,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           saveSauce({ ...sauce, name: e.target.value });
                           triggerSaveNotification();
                         }}
-                        className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                        className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                       />
                     </div>
 
@@ -3051,7 +3051,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           saveSauce({ ...sauce, description: e.target.value });
                           triggerSaveNotification();
                         }}
-                        className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                        className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                       />
                     </div>
 
@@ -3066,7 +3066,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             saveSauce({ ...sauce, price: Number(e.target.value) });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                         />
                       </div>
                       <div>
@@ -3080,7 +3080,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                             saveSauce({ ...sauce, spiciness: Number(e.target.value) as any });
                             triggerSaveNotification();
                           }}
-                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                         />
                       </div>
                     </div>
@@ -3093,8 +3093,8 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
           {/* TAB: FAQS */}
           {activeTab === 'faqs' && (
             <div className="space-y-6 max-w-4xl mx-auto">
-              <div className="border-b border-[#f0e7d8] pb-3">
-                <h3 className="text-xl font-serif text-[#543d2b]">
+              <div className="border-b border-[#FFF4D1] pb-3">
+                <h3 className="text-xl font-serif text-[#2A2118]">
                   Preguntas Frecuentes (FAQ)
                 </h3>
                 <p className="text-xs text-[#7a6a58]">
@@ -3103,8 +3103,8 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
               </div>
 
               {/* Add FAQ Form */}
-              <form onSubmit={handleAddFaqSubmit} className="p-4 rounded-2xl bg-[#faf7f2] border border-[#ded2be] space-y-3">
-                <div className="font-serif font-bold text-sm text-[#543d2b]">
+              <form onSubmit={handleAddFaqSubmit} className="p-4 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] space-y-3">
+                <div className="font-serif font-bold text-sm text-[#2A2118]">
                   + Añadir Nueva Pregunta Frecuente
                 </div>
                 <div>
@@ -3114,7 +3114,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                     placeholder="Pregunta (ej: ¿Cómo calentar las empanadas?)"
                     value={newFaqQ}
                     onChange={(e) => setNewFaqQ(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118]"
                   />
                 </div>
                 <div>
@@ -3124,7 +3124,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                     placeholder="Respuesta explicativa..."
                     value={newFaqA}
                     onChange={(e) => setNewFaqA(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118]"
                   />
                 </div>
                 <button
@@ -3141,7 +3141,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                 {state.faqs.map((faq, index) => (
                   <div
                     key={index}
-                    className="p-4 rounded-2xl bg-white border border-[#ded2be] space-y-2 relative"
+                    className="p-4 rounded-2xl bg-white border border-[#EADFC2] space-y-2 relative"
                   >
                     <button
                       onClick={() => {
@@ -3157,7 +3157,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                     </button>
 
                     <div>
-                      <label className="block text-[10px] uppercase font-serif text-[#8c6f50] font-bold">
+                      <label className="block text-[10px] uppercase font-serif text-[#7A6A55] font-bold">
                         Pregunta #{index + 1}:
                       </label>
                       <input
@@ -3167,12 +3167,12 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           saveFaq(index, { ...faq, q: e.target.value });
                           triggerSaveNotification();
                         }}
-                        className="w-full px-3 py-1.5 rounded-lg bg-[#faf7f2] border border-[#ded2be] text-[#543d2b] font-serif font-bold text-sm"
+                        className="w-full px-3 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118] font-serif font-bold text-sm"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] uppercase font-serif text-[#8c6f50] font-bold">
+                      <label className="block text-[10px] uppercase font-serif text-[#7A6A55] font-bold">
                         Respuesta:
                       </label>
                       <textarea
@@ -3182,7 +3182,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           saveFaq(index, { ...faq, a: e.target.value });
                           triggerSaveNotification();
                         }}
-                        className="w-full px-3 py-1.5 rounded-lg bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                        className="w-full px-3 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                       />
                     </div>
                   </div>
@@ -3194,8 +3194,8 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
           {/* TAB: CRAFT STORY */}
           {activeTab === 'craft' && (
             <div className="space-y-6 max-w-4xl mx-auto">
-              <div className="border-b border-[#f0e7d8] pb-3">
-                <h3 className="text-xl font-serif text-[#543d2b]">
+              <div className="border-b border-[#FFF4D1] pb-3">
+                <h3 className="text-xl font-serif text-[#2A2118]">
                   Los 4 Pilares Artesanales de la Maison
                 </h3>
                 <p className="text-xs text-[#7a6a58]">
@@ -3207,22 +3207,22 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                 {state.craftSecrets.map((secret, idx) => (
                   <div
                     key={idx}
-                    className="p-4 rounded-2xl bg-[#faf7f2] border border-[#ded2be] space-y-3"
+                    className="p-4 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] space-y-3"
                   >
-                    <div className="flex items-center justify-between gap-3 pb-2 border-b border-[#ded2be]">
+                    <div className="flex items-center justify-between gap-3 pb-2 border-b border-[#EADFC2]">
                       <div className="flex items-center gap-3">
                         {secret.image ? (
                           <img
                             src={secret.image}
                             alt={secret.title}
-                            className="w-16 h-12 rounded-xl object-cover border border-[#ded2be]"
+                            className="w-16 h-12 rounded-xl object-cover border border-[#EADFC2]"
                           />
                         ) : (
-                          <div className="w-16 h-12 rounded-xl bg-[#241a13] text-amber-300 flex items-center justify-center font-serif font-bold">
+                          <div className="w-16 h-12 rounded-xl bg-[#0F0C09] text-amber-300 flex items-center justify-center font-serif font-bold">
                             0{idx + 1}
                           </div>
                         )}
-                        <span className="font-serif font-bold text-sm text-[#543d2b]">
+                        <span className="font-serif font-bold text-sm text-[#2A2118]">
                           Pilar #{idx + 1}: {secret.title}
                         </span>
                       </div>
@@ -3276,7 +3276,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           saveCraftSecret(idx, { ...secret, title: e.target.value });
                           triggerSaveNotification();
                         }}
-                        className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                        className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                       />
                     </div>
 
@@ -3289,7 +3289,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                           saveCraftSecret(idx, { ...secret, desc: e.target.value });
                           triggerSaveNotification();
                         }}
-                        className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                        className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                       />
                     </div>
                   </div>
@@ -3301,8 +3301,8 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
           {/* TAB: LIVE OVEN */}
           {activeTab === 'oven' && (
             <div className="space-y-6 max-w-4xl mx-auto">
-              <div className="border-b border-[#f0e7d8] pb-3">
-                <h3 className="text-xl font-serif text-[#543d2b]">
+              <div className="border-b border-[#FFF4D1] pb-3">
+                <h3 className="text-xl font-serif text-[#2A2118]">
                   Control del Obrador en Directo
                 </h3>
                 <p className="text-xs text-[#7a6a58]">
@@ -3310,10 +3310,10 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#faf7f2] border border-[#ded2be] space-y-4">
+              <div className="p-5 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="font-serif font-bold text-sm text-[#543d2b] block">Mostrar Tira en Directo</span>
+                    <span className="font-serif font-bold text-sm text-[#2A2118] block">Mostrar Tira en Directo</span>
                     <span className="text-xs text-[#7a6a58]">Activa el contador en vivo en la parte superior</span>
                   </div>
                   <input
@@ -3323,13 +3323,13 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                       updateOven({ enabled: e.target.checked });
                       triggerSaveNotification();
                     }}
-                    className="w-5 h-5 accent-[#8c6f50] cursor-pointer"
+                    className="w-5 h-5 accent-[#7A6A55] cursor-pointer"
                   />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#ded2be]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#EADFC2]">
                   <div>
-                    <label className="block font-serif text-[#543d2b] mb-1">Temperatura del Horno (°C):</label>
+                    <label className="block font-serif text-[#2A2118] mb-1">Temperatura del Horno (°C):</label>
                     <input
                       type="number"
                       value={state.oven.temperature}
@@ -3337,12 +3337,12 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                         updateOven({ temperature: Number(e.target.value) });
                         triggerSaveNotification();
                       }}
-                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-serif text-[#543d2b] mb-1">Tanda Inicial del Día:</label>
+                    <label className="block font-serif text-[#2A2118] mb-1">Tanda Inicial del Día:</label>
                     <input
                       type="number"
                       value={state.oven.initialBatch}
@@ -3350,7 +3350,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                         updateOven({ initialBatch: Number(e.target.value) });
                         triggerSaveNotification();
                       }}
-                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
                 </div>
@@ -3361,8 +3361,8 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
           {/* TAB: SECURITY & BACKUP */}
           {activeTab === 'security' && (
             <div className="space-y-6 max-w-4xl mx-auto">
-              <div className="border-b border-[#f0e7d8] pb-3">
-                <h3 className="text-xl font-serif text-[#543d2b]">
+              <div className="border-b border-[#FFF4D1] pb-3">
+                <h3 className="text-xl font-serif text-[#2A2118]">
                   Seguridad, Códigos PIN y Copias de Seguridad
                 </h3>
                 <p className="text-xs text-[#7a6a58]">
@@ -3371,8 +3371,8 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
               </div>
 
               {/* Change PIN Form */}
-              <form onSubmit={handleSaveNewPin} className="p-5 rounded-2xl bg-[#faf7f2] border border-[#ded2be] space-y-3">
-                <div className="font-serif font-bold text-sm text-[#543d2b]">
+              <form onSubmit={handleSaveNewPin} className="p-5 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] space-y-3">
+                <div className="font-serif font-bold text-sm text-[#2A2118]">
                   Cambiar Código PIN de Administrador
                 </div>
                 <div>
@@ -3383,7 +3383,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                     placeholder="Escriba el nuevo PIN..."
                     value={newPinInput}
                     onChange={(e) => setNewPinInput(e.target.value)}
-                    className="w-full max-w-xs px-3.5 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b]"
+                    className="w-full max-w-xs px-3.5 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118]"
                   />
                 </div>
                 <button
@@ -3401,21 +3401,21 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
               </form>
 
               {/* Backup & Restore */}
-              <div className="p-5 rounded-2xl bg-white border border-[#ded2be] space-y-4">
-                <div className="font-serif font-bold text-sm text-[#543d2b]">
+              <div className="p-5 rounded-2xl bg-white border border-[#EADFC2] space-y-4">
+                <div className="font-serif font-bold text-sm text-[#2A2118]">
                   Copias de Seguridad (Backup)
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     onClick={handleExport}
-                    className="px-4 py-2.5 bg-[#faf7f2] hover:bg-[#f2ebd9] border border-[#ded2be] rounded-xl text-xs font-serif font-bold text-[#543d2b] flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-4 py-2.5 bg-[#FFFBF0] hover:bg-[#FFF4D1] border border-[#EADFC2] rounded-xl text-xs font-serif font-bold text-[#2A2118] flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    <Download className="w-4 h-4 text-[#8c6f50]" />
+                    <Download className="w-4 h-4 text-[#7A6A55]" />
                     <span>Exportar Configuración (JSON)</span>
                   </button>
 
-                  <label className="px-4 py-2.5 bg-[#faf7f2] hover:bg-[#f2ebd9] border border-[#ded2be] rounded-xl text-xs font-serif font-bold text-[#543d2b] flex items-center gap-1.5 transition-colors cursor-pointer">
-                    <Upload className="w-4 h-4 text-[#8c6f50]" />
+                  <label className="px-4 py-2.5 bg-[#FFFBF0] hover:bg-[#FFF4D1] border border-[#EADFC2] rounded-xl text-xs font-serif font-bold text-[#2A2118] flex items-center gap-1.5 transition-colors cursor-pointer">
+                    <Upload className="w-4 h-4 text-[#7A6A55]" />
                     <span>Importar Configuración (JSON)</span>
                     <input
                       type="file"
@@ -3457,15 +3457,15 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
           <div data-lenis-prevent="true" className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm animate-in fade-in duration-200">
             <div
               data-lenis-prevent="true"
-              className="w-full max-w-2xl bg-white border border-[#ded2be] rounded-3xl p-6 sm:p-8 shadow-2xl text-[#543d2b] max-h-[88vh] overflow-y-auto space-y-5"
+              className="w-full max-w-2xl bg-white border border-[#EADFC2] rounded-3xl p-6 sm:p-8 shadow-2xl text-[#2A2118] max-h-[88vh] overflow-y-auto space-y-5"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between pb-3 border-b border-[#f0e7d8]">
+              <div className="flex items-center justify-between pb-3 border-b border-[#FFF4D1]">
                 <div>
-                  <span className="text-[10px] font-serif uppercase tracking-widest text-[#8c6f50] font-bold block">
+                  <span className="text-[10px] font-serif uppercase tracking-widest text-[#7A6A55] font-bold block">
                     Page Builder SATUCO
                   </span>
-                  <h4 className="text-xl font-serif font-bold text-[#543d2b]">
+                  <h4 className="text-xl font-serif font-bold text-[#2A2118]">
                     {editingCustomSection.id ? `Editar: ${editingCustomSection.title}` : 'Crear Nueva Sección para la Web'}
                   </h4>
                 </div>
@@ -3474,15 +3474,15 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                     setIsCustomSectionModalOpen(false);
                     setEditingCustomSection(null);
                   }}
-                  className="p-1.5 rounded-full text-[#8a7966] hover:text-[#543d2b]"
+                  className="p-1.5 rounded-full text-[#8a7966] hover:text-[#2A2118]"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Instant Templates Selector */}
-              <div className="p-3.5 rounded-2xl bg-[#faf7f2] border border-[#ded2be] space-y-2">
-                <span className="font-serif font-bold text-xs text-[#543d2b] block">
+              <div className="p-3.5 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] space-y-2">
+                <span className="font-serif font-bold text-xs text-[#2A2118] block">
                   ✦ Elegir Plantilla Rápida (Se autorellena con un clic):
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -3499,11 +3499,11 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                       onClick={() => handleApplyTemplate(tpl.id as CustomSectionLayout)}
                       className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                         editingCustomSection.layout === tpl.id
-                          ? 'bg-white border-[#8c6f50] shadow-xs ring-1 ring-[#8c6f50]/20'
-                          : 'bg-white/60 border-[#ded2be] hover:bg-white'
+                          ? 'bg-white border-[#7A6A55] shadow-xs ring-1 ring-[#7A6A55]/20'
+                          : 'bg-white/60 border-[#EADFC2] hover:bg-white'
                       }`}
                     >
-                      <div className="font-serif font-bold text-xs text-[#543d2b]">{tpl.label}</div>
+                      <div className="font-serif font-bold text-xs text-[#2A2118]">{tpl.label}</div>
                       <div className="text-[10px] text-[#7a6a58]">{tpl.desc}</div>
                     </button>
                   ))}
@@ -3512,21 +3512,21 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
 
               <form onSubmit={handleSaveCustomSection} className="space-y-4 text-xs font-sans">
                 {/* Direct Photo Upload Dropzone for Custom Section */}
-                <div className="p-3.5 rounded-2xl bg-[#faf7f2] border border-[#ded2be] flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="p-3.5 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] flex flex-col sm:flex-row items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     {editingCustomSection.image ? (
                       <img
                         src={editingCustomSection.image}
                         alt="Vista previa"
-                        className="w-20 h-14 rounded-xl object-cover border border-[#ded2be]"
+                        className="w-20 h-14 rounded-xl object-cover border border-[#EADFC2]"
                       />
                     ) : (
-                      <div className="w-20 h-14 rounded-xl bg-[#241a13] text-amber-300 flex items-center justify-center">
+                      <div className="w-20 h-14 rounded-xl bg-[#0F0C09] text-amber-300 flex items-center justify-center">
                         <ImageIcon className="w-5 h-5" />
                       </div>
                     )}
                     <div>
-                      <span className="font-serif font-bold text-xs text-[#543d2b] block">
+                      <span className="font-serif font-bold text-xs text-[#2A2118] block">
                         Fotografía Principal de esta Sección (Opcional)
                       </span>
                       <span className="text-[11px] text-[#7a6a58]">
@@ -3571,70 +3571,70 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block font-serif text-[#543d2b] mb-1 font-bold">Título de la Sección *</label>
+                    <label className="block font-serif text-[#2A2118] mb-1 font-bold">Título de la Sección *</label>
                     <input
                       type="text"
                       required
                       placeholder="Ej: Nuevas Catas de Trufa de Invierno"
                       value={editingCustomSection.title || ''}
                       onChange={(e) => setEditingCustomSection({ ...editingCustomSection, title: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3.5 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-serif text-[#543d2b] mb-1 font-bold">Insignia / Eyebrow (Opcional):</label>
+                    <label className="block font-serif text-[#2A2118] mb-1 font-bold">Insignia / Eyebrow (Opcional):</label>
                     <input
                       type="text"
                       placeholder="Ej: Colección Especial 2026"
                       value={editingCustomSection.badge || ''}
                       onChange={(e) => setEditingCustomSection({ ...editingCustomSection, badge: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3.5 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-serif text-[#543d2b] mb-1 font-bold">Descripción o Mensaje Principal *</label>
+                  <label className="block font-serif text-[#2A2118] mb-1 font-bold">Descripción o Mensaje Principal *</label>
                   <textarea
                     rows={3}
                     required
                     placeholder="Describa el contenido o propuesta para sus clientes..."
                     value={editingCustomSection.description || ''}
                     onChange={(e) => setEditingCustomSection({ ...editingCustomSection, description: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block font-serif text-[#543d2b] mb-1 font-bold">Texto del Botón:</label>
+                    <label className="block font-serif text-[#2A2118] mb-1 font-bold">Texto del Botón:</label>
                     <input
                       type="text"
                       placeholder="Ej: Ver Carta / Reservar"
                       value={editingCustomSection.buttonText || ''}
                       onChange={(e) => setEditingCustomSection({ ...editingCustomSection, buttonText: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3.5 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
                   <div>
-                    <label className="block font-serif text-[#543d2b] mb-1 font-bold">Enlace o Ancla:</label>
+                    <label className="block font-serif text-[#2A2118] mb-1 font-bold">Enlace o Ancla:</label>
                     <input
                       type="text"
                       placeholder="Ej: #sabores o https://..."
                       value={editingCustomSection.buttonLink || ''}
                       onChange={(e) => setEditingCustomSection({ ...editingCustomSection, buttonLink: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3.5 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
                   <div>
-                    <label className="block font-serif text-[#543d2b] mb-1 font-bold">Emoji / Ilustración:</label>
+                    <label className="block font-serif text-[#2A2118] mb-1 font-bold">Emoji / Ilustración:</label>
                     <input
                       type="text"
                       placeholder="Ej: 🥟, 🍷, ✨"
                       value={editingCustomSection.highlightEmoji || ''}
                       onChange={(e) => setEditingCustomSection({ ...editingCustomSection, highlightEmoji: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3.5 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
                 </div>
@@ -3642,31 +3642,31 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                 {editingCustomSection.layout === 'text_quote' && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                     <div>
-                      <label className="block font-serif text-[#543d2b] mb-1 font-bold">Autor de la Cita:</label>
+                      <label className="block font-serif text-[#2A2118] mb-1 font-bold">Autor de la Cita:</label>
                       <input
                         type="text"
                         placeholder="Ej: Chef Jean-Luc"
                         value={editingCustomSection.quoteAuthor || ''}
                         onChange={(e) => setEditingCustomSection({ ...editingCustomSection, quoteAuthor: e.target.value })}
-                        className="w-full px-3.5 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                        className="w-full px-3.5 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                       />
                     </div>
                     <div>
-                      <label className="block font-serif text-[#543d2b] mb-1 font-bold">Cargo / Distinción:</label>
+                      <label className="block font-serif text-[#2A2118] mb-1 font-bold">Cargo / Distinción:</label>
                       <input
                         type="text"
                         placeholder="Ej: Dirección Culinaria"
                         value={editingCustomSection.quoteRole || ''}
                         onChange={(e) => setEditingCustomSection({ ...editingCustomSection, quoteRole: e.target.value })}
-                        className="w-full px-3.5 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                        className="w-full px-3.5 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                       />
                     </div>
                   </div>
                 )}
 
                 {editingCustomSection.layout === 'grid_cards' && (
-                  <div className="p-4 rounded-2xl bg-[#faf7f2] border border-[#ded2be] space-y-3">
-                    <div className="font-serif font-bold text-xs text-[#543d2b]">
+                  <div className="p-4 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] space-y-3">
+                    <div className="font-serif font-bold text-xs text-[#2A2118]">
                       Tarjetas de Ventajas / Beneficios
                     </div>
 
@@ -3676,14 +3676,14 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                         placeholder="Icono (✦, 📦)"
                         value={cardIconInput}
                         onChange={(e) => setCardIconInput(e.target.value)}
-                        className="w-20 px-2 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                        className="w-20 px-2 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                       />
                       <input
                         type="text"
                         placeholder="Título de la ventaja"
                         value={cardTitleInput}
                         onChange={(e) => setCardTitleInput(e.target.value)}
-                        className="flex-1 px-3 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                        className="flex-1 px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                       />
                     </div>
                     <div className="flex gap-2">
@@ -3692,12 +3692,12 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                         placeholder="Descripción breve..."
                         value={cardDescInput}
                         onChange={(e) => setCardDescInput(e.target.value)}
-                        className="flex-1 px-3 py-1.5 rounded-lg bg-white border border-[#ded2be] text-[#543d2b]"
+                        className="flex-1 px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2] text-[#2A2118]"
                       />
                       <button
                         type="button"
                         onClick={handleAddCardToCustomSection}
-                        className="px-3 py-1.5 bg-[#8c6f50] text-white rounded-lg text-xs font-serif font-bold cursor-pointer"
+                        className="px-3 py-1.5 bg-[#7A6A55] text-white rounded-lg text-xs font-serif font-bold cursor-pointer"
                       >
                         + Añadir
                       </button>
@@ -3706,7 +3706,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                     {editingCustomSection.cards && editingCustomSection.cards.length > 0 && (
                       <div className="space-y-1.5 pt-2">
                         {editingCustomSection.cards.map((c) => (
-                          <div key={c.id} className="p-2 rounded-xl bg-white border border-[#ded2be] flex items-center justify-between text-xs">
+                          <div key={c.id} className="p-2 rounded-xl bg-white border border-[#EADFC2] flex items-center justify-between text-xs">
                             <span className="font-bold">{c.icon} {c.title}: <span className="font-normal text-[#7a6a58]">{c.description}</span></span>
                             <button
                               type="button"
@@ -3722,14 +3722,14 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                   </div>
                 )}
 
-                <div className="pt-4 border-t border-[#f0e7d8] flex justify-end gap-3">
+                <div className="pt-4 border-t border-[#FFF4D1] flex justify-end gap-3">
                   <button
                     type="button"
                     onClick={() => {
                       setIsCustomSectionModalOpen(false);
                       setEditingCustomSection(null);
                     }}
-                    className="px-4 py-2 font-serif text-[#7a6a58] hover:text-[#543d2b]"
+                    className="px-4 py-2 font-serif text-[#7a6a58] hover:text-[#2A2118]"
                   >
                     Cancelar
                   </button>
@@ -3751,11 +3751,11 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
           <div data-lenis-prevent="true" className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm animate-in fade-in duration-200">
             <div
               data-lenis-prevent="true"
-              className="w-full max-w-lg bg-white border border-[#ded2be] rounded-3xl p-6 sm:p-8 shadow-2xl text-[#543d2b] max-h-[85vh] overflow-y-auto space-y-4"
+              className="w-full max-w-lg bg-white border border-[#EADFC2] rounded-3xl p-6 sm:p-8 shadow-2xl text-[#2A2118] max-h-[85vh] overflow-y-auto space-y-4"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between pb-3 border-b border-[#f0e7d8]">
-                <h4 className="text-xl font-serif font-bold text-[#543d2b]">
+              <div className="flex items-center justify-between pb-3 border-b border-[#FFF4D1]">
+                <h4 className="text-xl font-serif font-bold text-[#2A2118]">
                   {editingDish.name ? `Editar: ${editingDish.name}` : 'Nueva Empanada de Autor'}
                 </h4>
                 <button
@@ -3763,7 +3763,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                     setIsDishModalOpen(false);
                     setEditingDish(null);
                   }}
-                  className="p-1.5 rounded-full text-[#8a7966] hover:text-[#543d2b]"
+                  className="p-1.5 rounded-full text-[#8a7966] hover:text-[#2A2118]"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -3772,34 +3772,34 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
               <form onSubmit={handleSaveDishForm} className="space-y-4 text-xs font-sans">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-serif text-[#543d2b] mb-1 font-bold">Nombre del Sabor *</label>
+                    <label className="block font-serif text-[#2A2118] mb-1 font-bold">Nombre del Sabor *</label>
                     <input
                       type="text"
                       required
                       placeholder="Ej: Lomo Fino Andino / Hornado Pastuso"
                       value={editingDish.name}
                       onChange={(e) => setEditingDish({ ...editingDish, name: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-serif text-[#543d2b] mb-1 font-bold">Precio Unitario ($ USD) *</label>
+                    <label className="block font-serif text-[#2A2118] mb-1 font-bold">Precio Unitario ($ USD) *</label>
                     <input
                       type="number"
                       step="0.1"
                       required
                       value={editingDish.price}
                       onChange={(e) => setEditingDish({ ...editingDish, price: Number(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
                 </div>
 
                 {/* Dish Image Upload + URL Input */}
-                <div className="p-3.5 rounded-2xl bg-[#faf7f2] border border-[#ded2be] space-y-2.5">
+                <div className="p-3.5 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] space-y-2.5">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-serif text-[#543d2b] font-bold">
+                    <span className="font-serif text-[#2A2118] font-bold">
                       Fotografía de la Empanada (Subir Archivo o pegar URL):
                     </span>
                     <label
@@ -3831,17 +3831,17 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                     placeholder="O pega un enlace https://..."
                     value={editingDish.image || ''}
                     onChange={(e) => setEditingDish({ ...editingDish, image: e.target.value || undefined })}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#ded2be] text-[#543d2b]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#EADFC2] text-[#2A2118]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-serif text-[#543d2b] mb-1 font-bold">Categoría:</label>
+                    <label className="block font-serif text-[#2A2118] mb-1 font-bold">Categoría:</label>
                     <select
                       value={editingDish.category}
                       onChange={(e) => setEditingDish({ ...editingDish, category: e.target.value as EmpanadaCategoryId })}
-                      className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                     >
                       <option value="clasicas">Tradición de la Sierra & Costa</option>
                       <option value="gourmet">Especialidades del Ecuador</option>
@@ -3851,49 +3851,49 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                   </div>
 
                   <div>
-                    <label className="block font-serif text-[#543d2b] mb-1 font-bold">Sello Grabado en Masa (Lacre):</label>
+                    <label className="block font-serif text-[#2A2118] mb-1 font-bold">Sello Grabado en Masa (Lacre):</label>
                     <input
                       type="text"
                       placeholder="Ej: LOMO ANDINO, HORNADO"
                       value={editingDish.sealStamp || ''}
                       onChange={(e) => setEditingDish({ ...editingDish, sealStamp: e.target.value.toUpperCase() })}
-                      className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b] font-mono uppercase"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118] font-mono uppercase"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-serif text-[#543d2b] mb-1 font-bold">Descripción del Relleno & Cocción:</label>
+                  <label className="block font-serif text-[#2A2118] mb-1 font-bold">Descripción del Relleno & Cocción:</label>
                   <textarea
                     rows={3}
                     required
                     placeholder="Describa los cortes nobles, tiempos de guiso y afinados..."
                     value={editingDish.description}
                     onChange={(e) => setEditingDish({ ...editingDish, description: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-serif text-[#543d2b] mb-1 font-bold">Tipo de Repulgue / Cierre:</label>
+                    <label className="block font-serif text-[#2A2118] mb-1 font-bold">Tipo de Repulgue / Cierre:</label>
                     <input
                       type="text"
                       placeholder="Ej: Trenzado de 13 pliegues"
                       value={editingDish.repulgue || ''}
                       onChange={(e) => setEditingDish({ ...editingDish, repulgue: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-serif text-[#543d2b] mb-1 font-bold">Emulsión Recomendada:</label>
+                    <label className="block font-serif text-[#2A2118] mb-1 font-bold">Emulsión Recomendada:</label>
                     <input
                       type="text"
                       placeholder="Ej: Emulsión de Trufa Negra"
                       value={editingDish.pairingSauce || ''}
                       onChange={(e) => setEditingDish({ ...editingDish, pairingSauce: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-[#faf7f2] border border-[#ded2be] text-[#543d2b]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]"
                     />
                   </div>
                 </div>
@@ -3904,7 +3904,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                       type="checkbox"
                       checked={!!editingDish.isBestseller}
                       onChange={(e) => setEditingDish({ ...editingDish, isBestseller: e.target.checked })}
-                      className="w-4 h-4 accent-[#8c6f50]"
+                      className="w-4 h-4 accent-[#7A6A55]"
                     />
                     <span className="font-serif">★ Gran Reserva / Bestseller</span>
                   </label>
@@ -3914,7 +3914,7 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                       type="checkbox"
                       checked={!!editingDish.isVegetarian}
                       onChange={(e) => setEditingDish({ ...editingDish, isVegetarian: e.target.checked })}
-                      className="w-4 h-4 accent-[#8c6f50]"
+                      className="w-4 h-4 accent-[#7A6A55]"
                     />
                     <span className="font-serif">🌱 Vegetariana</span>
                   </label>
@@ -3924,20 +3924,20 @@ export default function AdminEditorModal({ isOpen, onClose, initialTab = 'sectio
                       type="checkbox"
                       checked={!!editingDish.isSpicy}
                       onChange={(e) => setEditingDish({ ...editingDish, isSpicy: e.target.checked })}
-                      className="w-4 h-4 accent-[#8c6f50]"
+                      className="w-4 h-4 accent-[#7A6A55]"
                     />
                     <span className="font-serif">🌶️ Picante Noble</span>
                   </label>
                 </div>
 
-                <div className="pt-4 border-t border-[#f0e7d8] flex justify-end gap-3">
+                <div className="pt-4 border-t border-[#FFF4D1] flex justify-end gap-3">
                   <button
                     type="button"
                     onClick={() => {
                       setIsDishModalOpen(false);
                       setEditingDish(null);
                     }}
-                    className="px-4 py-2 font-serif text-[#7a6a58] hover:text-[#543d2b]"
+                    className="px-4 py-2 font-serif text-[#7a6a58] hover:text-[#2A2118]"
                   >
                     Cancelar
                   </button>

@@ -18,7 +18,7 @@ export default function MarqueeTicker() {
   return (
     <div 
       style={{ backgroundColor: state.theme.primaryColor }}
-      className="relative py-3.5 text-[#fbf9f5] overflow-hidden select-none border-y border-black/10 shadow-xs transition-colors duration-300"
+      className="relative py-3.5 text-[#FFFBF0] overflow-hidden select-none border-y border-black/10 shadow-xs transition-colors duration-300"
     >
       {/* Side fades */}
       <div 
@@ -31,7 +31,7 @@ export default function MarqueeTicker() {
       />
 
       <motion.div
-        className="flex gap-10 whitespace-nowrap text-[11px] font-serif tracking-[0.25em] uppercase text-[#fbf9f5]"
+        className="flex gap-10 whitespace-nowrap text-[11px] font-serif tracking-[0.25em] uppercase text-[#FFFBF0]"
         animate={{ x: [0, -1000] }}
         transition={{
           repeat: Infinity,
