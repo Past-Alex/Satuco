@@ -68,7 +68,7 @@ export default function Navbar({
 
   const goTo = (anchor: string) => {
     setMenuOpen(false);
-    document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById(anchor)?.scrollIntoView({ behavior: 'auto' });
   };
 
   return (
@@ -96,7 +96,7 @@ export default function Navbar({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 store-nav h-[72px] sm:h-20 flex items-center justify-between gap-1 sm:gap-4">
         <button
           type="button"
-          onClick={() => { setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+          onClick={() => { setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'auto' }); }}
           aria-label={`${restaurantInfo.name}, ir al inicio`}
           className="min-w-0 cursor-pointer"
         >
@@ -164,7 +164,7 @@ export default function Navbar({
           >
             <ShoppingBag className="w-5 h-5" />
             <span className="hidden sm:inline">Carrito ·</span>
-            <span className="tabular-nums">{cartCount}</span>
+            <span key={cartCount} className="cart-count tabular-nums">{cartCount}</span>
           </button>
 
           <button type="button" onClick={() => { setSearchOpen(false); setMenuOpen((open) => !open); }} aria-label="Menú principal" aria-expanded={menuOpen} className={`${iconButton} lg:hidden`}>

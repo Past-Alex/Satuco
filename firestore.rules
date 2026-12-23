@@ -29,13 +29,18 @@ rules_version = '2';
 //   - customerAddress: string 5-250 (required for delivery, immutable)
 //   - preferredTime: string 1-100 (required, immutable)
 //   - subtotal, deliveryFee, tipAmount, total: number (required, immutable)
-//   - paymentMethod: 'deuna' | 'transferencia' | 'efectivo' (required, immutable)
+//   - paymentMethod: 'deuna' | 'transferencia' | 'efectivo' (required, immutable),
+//     or 'tarjeta' | 'paypal', which only the payment server can create
 //   - paymentReference, couponCode, notes: string (optional, immutable)
 //   - paymentStatus: 'por_verificar' | 'contra_entrega' | 'pagado' | 'rechazado'
 //   - status: 'recibido' | 'en_horno' | 'en_camino' | 'listo' | 'entregado'
 //   - createdAt: timestamp == server time (required, immutable)
 //   - updatedAt: timestamp == server time (admin updates only)
-//   Amounts come from the browser: staff must check them before delivering.
+//   Amounts come from the browser: staff must check them before delivering,
+//   except for 'tarjeta' and 'paypal', worked out and checked by the server.
+//
+// Collection: payments          Document ID: attempt (15 letters or digits)
+//   Online payment attempts. Only the payment server (functions/) uses it.
 //
 // Collection: reviews           Document ID: same as field id
 // Collection: catering_requests Document ID: auto
@@ -133,7 +138,7 @@ service cloud.firestore {
         inRange(data.deliveryFee, 0, 100) &&
         inRange(data.tipAmount, 0, 2000) &&
         data.total is number && data.total > 0 && data.total <= 15000 &&
-        data.paymentMethod in ['deuna', 'transferencia', 'efectivo'] &&
+        data.paymentMethod in ['deuna', 'transferencia', 'efectivo', 'tarjeta', 'paypal'] &&
         validOptionalString(data, 'paymentReference', 60) &&
         validOptionalString(data, 'couponCode', 40) &&
         validOptionalString(data, 'notes', 300) &&
@@ -146,7 +151,7 @@ service cloud.firestore {
     function isUnpaidNewOrder(data) {
       return data.status == 'recibido' &&
         ((data.paymentMethod == 'efectivo' && data.paymentStatus == 'contra_entrega') ||
-         (data.paymentMethod != 'efectivo' && data.paymentStatus == 'por_verificar')) &&
+         (data.paymentMethod in ['deuna', 'transferencia'] && data.paymentStatus == 'por_verificar')) &&
         data.createdAt == request.time &&
         !('updatedAt' in data);
     }
@@ -222,6 +227,10 @@ service cloud.firestore {
           .hasOnly(['status', 'paymentStatus', 'updatedAt']) &&
         request.resource.data.updatedAt == request.time;
       allow delete: if false;
+    }
+
+    match /payments/{attempt} {
+      allow read, write: if false;
     }
 
     match /reviews/{reviewId} {

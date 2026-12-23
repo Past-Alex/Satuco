@@ -7,3 +7,5 @@ coverage/
 .env*
 !.env.example
 !.env.emulators
+functions/lib/
+.secret.local

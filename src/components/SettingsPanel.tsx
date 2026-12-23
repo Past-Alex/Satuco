@@ -5,14 +5,17 @@ import { EMPANADA_CATEGORIES } from '../data/restaurantData';
 import { BranchLocation, CouponRuleItem, Dish, EmpanadaPack, PricingAndPercentagesConfig, SauceItem } from '../types/restaurant';
 import { changeById, isReadableBrand } from '../utils/config';
 import { dishPhoto, dishShortName } from '../utils/dishes';
+import { enabledMethods } from '../utils/payments';
 import DishPhoto from './DishPhoto';
+import OrdersPanel from './OrdersPanel';
 import Photo from './Photo';
 import { CheckField, NumberField, PhotoButton, TextField, textButton } from './edit';
 import { Dialog, fieldClass, labelClass, outlineButton, primaryButton } from './ui';
 
-export type SettingsTab = 'productos' | 'cofres' | 'salsas' | 'precios' | 'cupones' | 'locales' | 'contacto' | 'pago' | 'color' | 'copia';
+export type SettingsTab = 'pedidos' | 'productos' | 'cofres' | 'salsas' | 'precios' | 'cupones' | 'locales' | 'contacto' | 'pago' | 'color' | 'copia';
 
 const TABS: { id: SettingsTab; label: string }[] = [
+  { id: 'pedidos', label: 'Pedidos' },
   { id: 'productos', label: 'Empanadas' },
   { id: 'cofres', label: 'Cofres' },
   { id: 'salsas', label: 'Salsas' },
@@ -20,7 +23,7 @@ const TABS: { id: SettingsTab; label: string }[] = [
   { id: 'cupones', label: 'Cupones' },
   { id: 'locales', label: 'Locales' },
   { id: 'contacto', label: 'Contacto' },
-  { id: 'pago', label: 'Datos de pago' },
+  { id: 'pago', label: 'Formas de pago' },
   { id: 'color', label: 'Color' },
   { id: 'copia', label: 'Copia de seguridad' },
 ];
@@ -38,6 +41,7 @@ interface SettingsPanelProps {
 export default function SettingsPanel({ initialTab, onClose }: SettingsPanelProps) {
   const [tab, setTab] = useState(initialTab);
   const content: Record<SettingsTab, () => ReactNode> = {
+    pedidos: () => <OrdersPanel />,
     productos: () => <Dishes />,
     cofres: () => <Packs />,
     salsas: () => <Sauces />,
@@ -52,20 +56,20 @@ export default function SettingsPanel({ initialTab, onClose }: SettingsPanelProp
 
   return (
     <Dialog
-      title="Ajustes"
+      title={tab === 'pedidos' ? 'Pedidos' : 'Ajustes'}
       onClose={onClose}
       wide
       keepOnOutsideClick
       footer={
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-muted">Se guarda solo, en el borrador. Tus clientes lo verán cuando publiques.</p>
+          <p className="text-sm text-muted">{tab === 'pedidos' ? 'La lista se actualiza sola. Los cambios se guardan al momento.' : 'Se guarda solo, en el borrador. Tus clientes lo verán cuando publiques.'}</p>
           <button type="button" onClick={onClose} className={`${primaryButton} w-full sm:w-auto`}>Listo</button>
         </div>
       }
     >
       <div className="md:grid md:grid-cols-[190px_1fr] md:gap-8">
         <label className={`${labelClass} md:hidden mb-6`}>
-          Qué quieres cambiar
+          Qué quieres ver o cambiar
           <select value={tab} onChange={(e) => setTab(e.target.value as SettingsTab)} className={fieldClass}>
             {TABS.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
           </select>
@@ -326,6 +330,17 @@ function Pricing() {
           />
           <NumberField label="Costo de empaque en dólares" max={100} value={pricing.packagingFee} onCommit={(packagingFee) => change({ packagingFee })} />
         </div>
+        <div className="mt-4">
+          <TextField
+            label="Zonas de entrega"
+            maxLength={200}
+            value={state.restaurantInfo.deliveryZones}
+            help="Por ejemplo: Quito, Cumbayá y Tumbaco. El cliente las ve al escribir su dirección, al pie de la página y en los Términos."
+            onCommit={(deliveryZones) =>
+              edit((config) => ({ restaurantInfo: { ...config.restaurantInfo, deliveryZones: deliveryZones.replace(/[\s.]+$/, '') } }))
+            }
+          />
+        </div>
       </section>
       <section>
         <h3 className="mb-3 font-sans text-base font-bold">Descuentos</h3>
@@ -477,8 +492,29 @@ function Payment() {
   const { state, edit } = useCustomization();
   const deuna = state.deunaConfig;
   const change = (data: Partial<AppCustomizationState['deunaConfig']>) => edit((config) => ({ deunaConfig: { ...config.deunaConfig, ...data } }));
+  const enabled = enabledMethods(deuna);
+  // At least one way to pay has to stay on
+  const option = (label: string, method: (typeof enabled)[number], field: 'cardEnabled' | 'paypalEnabled' | 'deunaEnabled' | 'transferEnabled' | 'cashEnabled') => (
+    <CheckField
+      label={label}
+      checked={enabled.includes(method)}
+      disabled={enabled.length === 1 && enabled[0] === method}
+      onChange={(checked) => change({ [field]: checked })}
+    />
+  );
   return (
     <div className="space-y-8">
+      <section>
+        <h3 className="mb-2 font-sans text-base font-bold">Qué formas de pago aceptas</h3>
+        {option('Tarjeta de crédito o débito (PayPhone)', 'tarjeta', 'cardEnabled')}
+        {option('PayPal', 'paypal', 'paypalEnabled')}
+        {option('Deuna!', 'deuna', 'deunaEnabled')}
+        {option('Transferencia', 'transferencia', 'transferEnabled')}
+        {option('Al recibir el pedido', 'efectivo', 'cashEnabled')}
+        <p className="mt-2 text-sm text-muted">
+          Activa Tarjeta y PayPal solo cuando esas cuentas estén conectadas a la web. Los pedidos pagados así ya llegan como «Pagado».
+        </p>
+      </section>
       <p className="p-4 rounded-2xl bg-mist text-base">Revisa estos datos con cuidado: tus clientes enviarán su dinero aquí.</p>
       <section>
         <h3 className="mb-3 font-sans text-base font-bold">Deuna!</h3>

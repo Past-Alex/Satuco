@@ -70,6 +70,8 @@ export interface RestaurantInfoConfig {
   couponCode: string;
   couponDiscountPercent: number;
   freeShippingThreshold: number;
+  /** Where orders are delivered, as the owner writes it; empty to not mention it */
+  deliveryZones: string;
 }
 
 export interface OvenConfig {
@@ -91,6 +93,13 @@ export interface DeunaConfig {
   secondaryAccountNumber: string;
   customQrImageUrl?: string;
   paymentInstructions: string;
+  /** Online payments need their keys on the server, so they start off */
+  cardEnabled?: boolean;
+  paypalEnabled?: boolean;
+  /** On unless turned off */
+  deunaEnabled?: boolean;
+  transferEnabled?: boolean;
+  cashEnabled?: boolean;
 }
 
 export const DEFAULT_PRICING_RULES: PricingAndPercentagesConfig = {
@@ -348,6 +357,7 @@ export const INITIAL_STATE: AppCustomizationState = {
     couponCode: 'SATUCO10',
     couponDiscountPercent: 10,
     freeShippingThreshold: 20,
+    deliveryZones: 'Quito, Cumbayá y Guayaquil',
   },
   pricingRules: DEFAULT_PRICING_RULES,
   promoCards: DEFAULT_PROMO_CARDS,

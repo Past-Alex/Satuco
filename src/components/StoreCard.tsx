@@ -7,10 +7,10 @@ import { DishDescription, DishListProps, DishName, HeartButton, LinePrice, quant
 import Photo from './Photo';
 import { QuantityControl } from './ui';
 
-const card = 'flex flex-col min-w-0 h-full rounded-2xl overflow-hidden border border-line bg-white transition-shadow hover:shadow-md';
+const card = 'store-card flex flex-col min-w-0 h-full rounded-2xl overflow-hidden border border-line bg-white hover:shadow-md';
 const body = 'flex-1 flex flex-col p-3 sm:p-4';
 const bottom = 'mt-auto pt-3 flex flex-wrap items-center justify-between gap-2';
-const add = 'w-11 h-11 inline-flex items-center justify-center bg-brand hover:bg-brand-hover rounded-full cursor-pointer';
+const add = 'store-add w-11 h-11 inline-flex items-center justify-center bg-brand hover:bg-brand-hover rounded-full cursor-pointer';
 
 export function StoreCard({ dish, cartItems, onSelectDish, onSetDishQuantity, wishlistIds, onToggleWishlist }: DishListProps & { dish: Dish }) {
   const { editing } = useCustomization();

@@ -52,3 +52,9 @@ test('unfinished work is not published', () => {
   const sectionsOrder = [...INITIAL_STATE.sectionsOrder, { id: 'custom-1', name: 'Banner', type: 'custom' as const, enabled: true }];
   assert.match(findProblems({ ...INITIAL_STATE, customSections: [section], sectionsOrder })[0], /vacía/);
 });
+
+test('delivery zones: older configs get the default, an emptied one stays empty', () => {
+  const { deliveryZones: _, ...older } = INITIAL_STATE.restaurantInfo;
+  assert.equal(mergeConfig(INITIAL_STATE, { restaurantInfo: older }).restaurantInfo.deliveryZones, INITIAL_STATE.restaurantInfo.deliveryZones);
+  assert.equal(mergeConfig(INITIAL_STATE, { restaurantInfo: { ...older, deliveryZones: '' } }).restaurantInfo.deliveryZones, '');
+});

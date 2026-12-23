@@ -10,6 +10,10 @@ import {
   deleteDoc,
   onSnapshot,
   collection,
+  query,
+  orderBy,
+  limit,
+  updateDoc,
   addDoc,
   serverTimestamp,
   connectFirestoreEmulator,
@@ -40,7 +44,7 @@ export const firebaseConfig = {
 };
 
 // `VITE_USE_FIREBASE_EMULATORS=true` keeps local tests away from the real store.
-const useEmulators =
+export const useEmulators =
   import.meta.env.DEV && import.meta.env.VITE_USE_FIREBASE_EMULATORS === "true";
 
 // Initialize Firebase
@@ -220,6 +224,34 @@ export async function saveOrderToFirebase(order: DeliveryOrder): Promise<void> {
     detail: buildOrderDetail(order).slice(0, 6000),
     createdAt: serverTimestamp(),
   });
+}
+
+/** An order as it is stored: the products are already written as text. */
+export type StoredOrder = Omit<DeliveryOrder, "items" | "packItems" | "sauceItems" | "bakingStylePreference" | "createdAt"> & {
+  detail: string;
+  date: Date | null;
+};
+
+/** Latest orders, live. Only for admins. */
+export function watchOrders(onOrders: (orders: StoredOrder[]) => void, onError: () => void): () => void {
+  return onSnapshot(
+    query(collection(db, "orders"), orderBy("createdAt", "desc"), limit(50)),
+    (snapshot) =>
+      onOrders(
+        snapshot.docs.map((entry) => {
+          const { createdAt, updatedAt, ...order } = entry.data();
+          return { ...order, date: createdAt?.toDate?.() ?? null } as StoredOrder;
+        })
+      ),
+    (err) => {
+      console.error("No se pudieron leer los pedidos:", err);
+      onError();
+    }
+  );
+}
+
+export function updateOrder(orderId: string, data: Partial<Pick<DeliveryOrder, "status" | "paymentStatus">>): Promise<void> {
+  return updateDoc(doc(db, "orders", orderId), { ...data, updatedAt: serverTimestamp() });
 }
 
 /**

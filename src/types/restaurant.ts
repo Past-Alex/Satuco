@@ -91,7 +91,7 @@ export interface DeliveryOrder {
   deliveryFee: number;
   tipAmount: number;
   total: number;
-  paymentMethod: 'deuna' | 'transferencia' | 'efectivo';
+  paymentMethod: 'tarjeta' | 'paypal' | 'deuna' | 'transferencia' | 'efectivo';
   paymentStatus: 'por_verificar' | 'contra_entrega' | 'pagado' | 'rechazado';
   paymentReference?: string;
   couponCode?: string;

@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Eye, Monitor, Pencil, Settings, Smartphone, Undo2 } from 'lucide-react';
+import { ClipboardList, Eye, Monitor, Pencil, Settings, Smartphone, Undo2 } from 'lucide-react';
 import { useCustomization } from '../context/CustomizationContext';
 import { ConfirmDialog } from './edit';
 import { Dialog, outlineButton, primaryButton } from './ui';
 
 interface EditorBarProps {
   onOpenSettings: () => void;
+  onOpenOrders: () => void;
   onMessage: (message: string) => void;
 }
 
@@ -14,7 +15,7 @@ const barButton =
 const smallButton = 'min-h-9 px-1 text-sm underline underline-offset-4 whitespace-nowrap cursor-pointer';
 
 /** Always at the bottom for the admin: state of the draft, undo, preview and publish. */
-export default function EditorBar({ onOpenSettings, onMessage }: EditorBarProps) {
+export default function EditorBar({ onOpenSettings, onOpenOrders, onMessage }: EditorBarProps) {
   const { draftStatus, hasChanges, canUndo, preview, setPreview, undo, publish, discardDraft, reloadDraft, saveDraftNow, logoutAdmin } =
     useCustomization();
   const [mobile, setMobile] = useState(false);
@@ -92,6 +93,7 @@ export default function EditorBar({ onOpenSettings, onMessage }: EditorBarProps)
             ) : (
               <>
                 <button type="button" disabled={!ready || !canUndo} onClick={undo} className={barButton}><Undo2 className="w-4 h-4 hidden sm:block" />Deshacer</button>
+                <button type="button" onClick={onOpenOrders} className={`${barButton} hidden sm:inline-flex`}><ClipboardList className="w-4 h-4 hidden sm:block" />Pedidos</button>
                 <button type="button" disabled={!ready} onClick={onOpenSettings} className={barButton}><Settings className="w-4 h-4 hidden sm:block" />Ajustes</button>
                 <button type="button" disabled={!ready} onClick={() => setPreview(true)} className={barButton}><Eye className="w-4 h-4 hidden sm:block" />Vista previa</button>
               </>

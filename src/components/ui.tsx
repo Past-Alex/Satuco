@@ -5,9 +5,9 @@ import { SectionHeaderCopy } from '../types/restaurant';
 import { EditableText } from './edit';
 
 export const primaryButton =
-  'min-h-12 px-6 py-2 rounded-full bg-brand hover:bg-brand-hover text-ink text-base font-bold inline-flex items-center justify-center gap-2 text-center transition-colors cursor-pointer disabled:bg-line disabled:text-muted disabled:cursor-not-allowed';
+  'min-h-12 px-6 py-2 rounded-full bg-brand hover:bg-brand-hover text-ink text-base font-bold inline-flex items-center justify-center gap-2 text-center wrap-normal transition-colors cursor-pointer disabled:bg-line disabled:text-muted disabled:cursor-not-allowed';
 export const outlineButton =
-  'min-h-12 px-6 py-2 rounded-full border border-ink bg-white hover:bg-mist text-ink text-base font-semibold inline-flex items-center justify-center gap-2 text-center transition-colors cursor-pointer';
+  'min-h-12 px-6 py-2 rounded-full border border-ink bg-white hover:bg-mist text-ink text-base font-semibold inline-flex items-center justify-center gap-2 text-center wrap-normal transition-colors cursor-pointer';
 export const fieldClass =
   'mt-1 min-w-0 max-w-full w-full h-12 px-4 rounded-xl border border-[#8F867A] bg-white text-base text-ink placeholder:text-muted focus:outline-2 focus:outline-ink';
 export const labelClass = 'block text-sm font-semibold text-ink';
@@ -96,6 +96,7 @@ export function Dialog({ title, onClose, children, footer, side = false, wide = 
   return (
     <dialog
       ref={ref}
+      data-side={side || undefined}
       aria-labelledby={titleId}
       onCancel={(e) => {
         if (e.target !== ref.current) return; // file pickers also send "cancel"
@@ -145,7 +146,7 @@ export function QuantityControl({ name, quantity, onChange, full = false }: Quan
         disabled={full}
         onClick={() => onChange(1)}
         aria-label={`Añadir ${name}`}
-        className="h-11 px-5 rounded-full bg-brand hover:bg-brand-hover text-ink text-sm font-bold transition-colors cursor-pointer disabled:bg-line disabled:text-muted disabled:cursor-not-allowed"
+        className="h-11 px-5 shrink-0 wrap-normal rounded-full bg-brand hover:bg-brand-hover text-ink text-sm font-bold transition-colors cursor-pointer disabled:bg-line disabled:text-muted disabled:cursor-not-allowed"
       >
         Añadir
       </button>
@@ -187,20 +188,22 @@ interface ChoicesProps<T extends string> {
   value: T;
   options: { id: T; label: string }[];
   onChange: (value: T) => void;
+  /** Many options: use as many rows as needed */
+  wrap?: boolean;
 }
 
-export function Choices<T extends string>({ label, value, options, onChange }: ChoicesProps<T>) {
+export function Choices<T extends string>({ label, value, options, onChange, wrap = false }: ChoicesProps<T>) {
   return (
     <div role="group" aria-label={label}>
       <p className={labelClass}>{label}</p>
-      <div className="mt-2 grid gap-2" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
+      <div className="mt-2 grid gap-2" style={{ gridTemplateColumns: wrap ? 'repeat(auto-fit, minmax(8.5rem, 1fr))' : `repeat(${options.length}, minmax(min-content, 1fr))` }}>
         {options.map((option) => (
           <button
             key={option.id}
             type="button"
             aria-pressed={value === option.id}
             onClick={() => onChange(option.id)}
-            className={`min-h-12 px-2 py-2 rounded-xl border text-sm font-semibold cursor-pointer transition-colors ${
+            className={`min-h-12 px-2 py-2 rounded-xl border text-sm font-semibold wrap-normal cursor-pointer transition-colors ${
               value === option.id ? 'bg-ink border-ink text-white' : 'bg-white border-[#8F867A] hover:bg-mist'
             }`}
           >

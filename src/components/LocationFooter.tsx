@@ -63,6 +63,9 @@ export default function LocationFooter({ onOpenAdmin }: LocationFooterProps) {
             <p className="mt-3 text-base leading-relaxed text-white/85">
               Entrega en {deliveryTime}. Envío gratis desde ${pricingRules.freeShippingThreshold}.
             </p>
+            {restaurantInfo.deliveryZones && (
+              <p className="mt-2 text-base leading-relaxed text-white/85 break-words">Entregamos en {restaurantInfo.deliveryZones}.</p>
+            )}
             <p className="mt-2 text-base leading-relaxed text-white/85">{restaurantInfo.scheduleContinuous}</p>
           </div>
         </div>
@@ -90,16 +93,16 @@ export default function LocationFooter({ onOpenAdmin }: LocationFooterProps) {
                   Usamos tu nombre, teléfono y dirección solo para coordinar la preparación, facturación y entrega de tu pedido.
                 </p>
                 <p>
-                  Los pagos con Deuna! o transferencia se hacen desde la app de tu banco. Esta web no solicita ni almacena datos de
-                  tarjetas.
+                  Los pagos con Deuna! o transferencia se hacen desde la app de tu banco; los pagos con tarjeta o PayPal, en la
+                  página de PayPhone o PayPal. Esta web no recibe ni guarda los datos de tu tarjeta.
                 </p>
               </>
             ) : (
               <>
                 <p>Horneamos las empanadas y los cofres al confirmar tu pedido.</p>
                 <p>
-                  El tiempo de entrega estimado ({deliveryTime}) aplica dentro de nuestras zonas de cobertura en Quito, Cumbayá y
-                  Guayaquil. El envío es gratis en compras desde ${pricingRules.freeShippingThreshold}.
+                  El tiempo de entrega estimado ({deliveryTime}) aplica dentro de nuestras zonas de cobertura
+                  {restaurantInfo.deliveryZones && `: ${restaurantInfo.deliveryZones}`}. El envío es gratis en compras desde ${pricingRules.freeShippingThreshold}.
                 </p>
                 <p>Los cupones se aplican sobre el subtotal antes de finalizar la compra.</p>
               </>

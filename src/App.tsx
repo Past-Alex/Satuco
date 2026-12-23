@@ -17,6 +17,7 @@ import ReviewsSectionView from './components/ReviewsSection';
 import FaqSectionView from './components/FaqSection';
 import LocationFooter from './components/LocationFooter';
 import BuyBar from './components/BuyBar';
+import RepeatOrder from './components/RepeatOrder';
 import { SectionFrame } from './components/SectionEditing';
 import type { SettingsTab } from './components/SettingsPanel';
 import Toast from './components/Toast';
@@ -27,6 +28,8 @@ import { soundFx } from './utils/audioEffects';
 import { buildOrderInquiryLink } from './utils/orderMessage';
 import { buildAssortedBox, dishLineTotal } from './utils/pricing';
 import { dishShortName } from './utils/dishes';
+import { CheckoutSession, loadCheckout, paymentToCheck } from './utils/checkoutSession';
+import { SavedOrder, loadSavedOrder, restoreOrder, storeSavedOrder, summarizeOrder } from './utils/repeatOrder';
 
 const CartDrawer = lazy(() => import('./components/CartDrawer'));
 const EditorBar = lazy(() => import('./components/EditorBar'));
@@ -35,6 +38,7 @@ const SettingsPanel = lazy(() => import('./components/SettingsPanel'));
 const BoxBuilderDialog = lazy(() => import('./components/BoxBuilderDialog'));
 const AddressModal = lazy(() => import('./components/AddressModal'));
 const WishlistModal = lazy(() => import('./components/WishlistModal'));
+const PaymentReturn = lazy(() => import('./components/PaymentReturn'));
 const DishDetailModal = lazy(() => import('./components/DishDetailModal'));
 const BakingGuideSection = memo(BakingGuideSectionView);
 const PhotoGallerySection = memo(PhotoGallerySectionView);
@@ -80,6 +84,12 @@ function AppContent() {
       return '';
     }
   });
+  const [savedOrder, setSavedOrder] = useState(loadSavedOrder);
+
+  // Back from the payment page, or it was left halfway
+  const [checkout] = useState(loadCheckout);
+  const [returned, setReturned] = useState(() => (IS_MOBILE_PREVIEW ? null : paymentToCheck(window.location, checkout)));
+  const [resume, setResume] = useState<CheckoutSession | null>(null);
   const [requestedCoupon, setRequestedCoupon] = useState<{ code: string } | null>(null);
 
   const totalCartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0) +
@@ -93,6 +103,50 @@ function AppContent() {
 
   const freeShippingThreshold = state.pricingRules.freeShippingThreshold ?? state.restaurantInfo.freeShippingThreshold ?? 20;
   const showBuyBar = totalCartCount > 0 && !isCartOpen;
+
+  // Last purchase of this device, offered while the cart is empty
+  const lastCart = savedOrder && !isAdmin && totalCartCount === 0 ? restoreOrder(savedOrder, state) : null;
+  const canRepeat = lastCart !== null && lastCart.items.length + lastCart.packItems.length + lastCart.sauceItems.length > 0;
+
+  const handleRepeatOrder = () => {
+    if (!lastCart) return;
+    setCartItems(lastCart.items);
+    setPackItems(lastCart.packItems);
+    setSauceItems(lastCart.sauceItems);
+    setIsCartOpen(true);
+  };
+
+  const rememberOrder = (summary: SavedOrder | null, orderId: string) => {
+    if (summary) {
+      setSavedOrder(summary);
+      storeSavedOrder(summary);
+    }
+    setLastConfirmedOrderId(orderId);
+    try {
+      localStorage.setItem('satuco_last_order', orderId);
+    } catch {}
+  };
+
+  const closePaymentReturn = () => {
+    window.history.replaceState(null, '', '/');
+    setReturned(null);
+  };
+
+  const handleResumePurchase = () => {
+    closePaymentReturn();
+    if (!checkout || isAdmin) return;
+    const cart = restoreOrder(checkout.cart, state);
+    setCartItems(cart.items);
+    setPackItems(cart.packItems);
+    setSauceItems(cart.sauceItems);
+    setResume(checkout);
+    setIsCartOpen(true);
+  };
+
+  const handleForgetOrder = () => {
+    storeSavedOrder(null);
+    setSavedOrder(null);
+  };
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -125,14 +179,14 @@ function AppContent() {
 
   const handleTrackOrder = () => {
     const el = document.getElementById('seguimiento');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (el) el.scrollIntoView({ behavior: 'auto' });
     else window.open(buildOrderInquiryLink(state.restaurantInfo.whatsapp, lastConfirmedOrderId), '_blank', 'noopener');
   };
 
   const handleScrollToCatalog = () => {
     // The owner may have removed the menu
     const target = ['sabores', 'packs', 'favoritos', 'promos'].map((id) => document.getElementById(id)).find(Boolean);
-    target?.scrollIntoView({ behavior: 'smooth' });
+    target?.scrollIntoView({ behavior: 'auto' });
   };
 
   const handleOpenAdminTrigger = () => {
@@ -309,7 +363,18 @@ function AppContent() {
           // Grey and white take turns, starting with grey after the cover
           const position = visibleSections.slice(0, index).filter((s) => s.id !== 'hero').length;
           const content = <div className={position % 2 === 0 ? 'bg-mist' : 'bg-white'}>{renderSection(section.id)}</div>;
-          if (!editing) return <Fragment key={section.id}>{content}</Fragment>;
+          if (!editing) {
+            // Right after the cover, or at the top when there is none
+            const repeatHere = index === Math.max(0, visibleSections.findIndex((s) => s.id === 'hero'));
+            const repeat = repeatHere && canRepeat && <RepeatOrder cart={lastCart} onRepeat={handleRepeatOrder} onForget={handleForgetOrder} />;
+            return (
+              <Fragment key={section.id}>
+                {section.id !== 'hero' && repeat}
+                {content}
+                {section.id === 'hero' && repeat}
+              </Fragment>
+            );
+          }
           return (
             <SectionFrame
               key={section.id}
@@ -328,7 +393,7 @@ function AppContent() {
       <LocationFooter onOpenAdmin={handleOpenAdminTrigger} />
 
       <Suspense fallback={null}>
-        {isAdmin && !IS_MOBILE_PREVIEW && <EditorBar onOpenSettings={() => setSettingsTab('productos')} onMessage={showToast} />}
+        {isAdmin && !IS_MOBILE_PREVIEW && <EditorBar onOpenSettings={() => setSettingsTab('productos')} onOpenOrders={() => setSettingsTab('pedidos')} onMessage={showToast} />}
       </Suspense>
 
       {showBuyBar && (
@@ -390,13 +455,27 @@ function AppContent() {
             onRemovePackItem={handleRemovePackItem}
             onSetSauceQuantity={handleSetSauceQuantity}
             onClearCart={handleClearCart}
+            onAddDish={(dish) => handleAddToCart(dish)}
+            onRepeatOrder={canRepeat ? handleRepeatOrder : undefined}
+            repeatIncomplete={lastCart?.incomplete}
             requestedCoupon={requestedCoupon}
+            resume={resume}
             onOrderPlaced={(order) => {
-              setLastConfirmedOrderId(order.orderId);
-              try {
-                localStorage.setItem('satuco_last_order', order.orderId);
-              } catch {}
+              setResume(null);
+              rememberOrder(summarizeOrder(order), order.orderId);
             }}
+          />
+        )}
+      </Suspense>
+
+      <Suspense fallback={null}>
+        {returned && (
+          <PaymentReturn
+            payment={returned}
+            session={checkout}
+            onPaid={(orderId) => rememberOrder(checkout?.cart ?? null, orderId)}
+            onResume={handleResumePurchase}
+            onClose={closePaymentReturn}
           />
         )}
       </Suspense>

@@ -29,7 +29,7 @@ export default function Hero({ onExploreMenu }: HeroProps) {
         <Photo eager src={hero.bannerImage || DEFAULT_IMAGE} alt="Empanadas Satuco"
           className="absolute right-0 inset-y-0 -z-20 w-full sm:w-[52%] h-full object-cover sm:[clip-path:ellipse(98%_100%_at_100%_50%)]" />
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-black/85 via-black/55 to-black/10 sm:hidden" />
-        <div className="w-full sm:w-[49%] p-5 sm:p-7 lg:p-12 text-white sm:text-ink">
+        <div className="hero-copy w-full sm:w-[49%] p-5 sm:p-7 lg:p-12 text-white sm:text-ink">
           <p className="font-extrabold uppercase tracking-[.16em] text-xs">Hechas en Ecuador</p>
           <h1 className="mt-4 font-sans font-extrabold tracking-[-.055em] leading-[1.02] text-[clamp(2.1rem,5.7vw,4.75rem)] max-w-[8em] sm:max-w-[10em]">
             <EditableText label="Título de la portada" maxLength={70} value={title} onChange={(headlineHighlight) => editHero({ headlineHighlight })} />
@@ -39,7 +39,7 @@ export default function Hero({ onExploreMenu }: HeroProps) {
               <EditableText label="Texto de la portada" maxLength={200} value={text} onChange={(description) => editHero({ description })} />
             </p>
           )}
-          <button type="button" onClick={hasBoxes ? () => document.getElementById('packs')?.scrollIntoView({ behavior: 'smooth' }) : onExploreMenu}
+          <button type="button" onClick={hasBoxes ? () => document.getElementById('packs')?.scrollIntoView({ behavior: 'auto' }) : onExploreMenu}
             className="mt-6 min-h-12 px-6 rounded-full bg-brand text-ink sm:bg-ink sm:text-white font-bold inline-flex items-center gap-3 cursor-pointer hover:opacity-90">
             {hasBoxes ? 'Ver cajas' : 'Ver carta'} <ArrowRight className="w-5 h-5" />
           </button>

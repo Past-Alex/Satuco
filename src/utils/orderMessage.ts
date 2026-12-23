@@ -1,16 +1,29 @@
 import { DeliveryOrder } from '../types/restaurant';
 
 export const PAYMENT_METHOD_LABELS: Record<DeliveryOrder['paymentMethod'], string> = {
+  tarjeta: 'Tarjeta',
+  paypal: 'PayPal',
   deuna: 'Deuna!',
   transferencia: 'Transferencia bancaria',
   efectivo: 'Contra entrega',
 };
 
-export function paymentStatusLabel(order: DeliveryOrder): string {
-  return order.paymentStatus === 'contra_entrega'
-    ? 'Se paga al recibir el pedido'
-    : 'Pendiente de verificar';
-}
+export const ORDER_STATUS_LABELS: Record<DeliveryOrder['status'], string> = {
+  recibido: 'Recibido',
+  en_horno: 'En preparación',
+  listo: 'Listo',
+  en_camino: 'En camino',
+  entregado: 'Entregado',
+};
+
+export const PAYMENT_STATUS_LABELS: Record<DeliveryOrder['paymentStatus'], string> = {
+  pagado: 'Pagado',
+  por_verificar: 'Pendiente de verificar',
+  contra_entrega: 'Se paga al recibir el pedido',
+  rechazado: 'Pago rechazado',
+};
+
+export const paymentStatusLabel = (order: Pick<DeliveryOrder, 'paymentStatus'>) => PAYMENT_STATUS_LABELS[order.paymentStatus];
 
 const bakingLabel = (style?: string) =>
   style === 'para_hornear_en_casa' ? 'Para hornear' : 'Calientes';
@@ -39,8 +52,9 @@ export function buildOrderDetail(order: DeliveryOrder): string {
   return lines.join('\n');
 }
 
-/** `registered: false` warns the staff that the order is not in the database. */
-export function buildOrderMessage(order: DeliveryOrder, storeName: string, registered = true): string {
+/** `detail` replaces the list of products when only its text is known.
+ * `registered: false` warns the staff that the order is not in the database. */
+export function buildOrderMessage(order: DeliveryOrder & { detail?: string }, storeName: string, registered = true): string {
   const lines = [
     `*PEDIDO ${storeName.toUpperCase()} #${order.orderId}*`,
     ...(registered ? [] : ['⚠️ La web no pudo confirmar el registro de este pedido.']),
@@ -48,13 +62,13 @@ export function buildOrderMessage(order: DeliveryOrder, storeName: string, regis
     `📍 *Entrega:* ${order.orderType === 'delivery' ? order.customerAddress : 'Recogida en local'}`,
     `⏰ *Hora:* ${order.preferredTime}`,
     '',
-    buildOrderDetail(order),
+    order.detail ?? buildOrderDetail(order),
     '',
     `Subtotal: $${order.subtotal.toFixed(2)} · Envío: $${order.deliveryFee.toFixed(2)} · Propina: $${order.tipAmount.toFixed(2)}`,
     ...(order.couponCode ? [`Cupón: ${order.couponCode}`] : []),
     `💰 *TOTAL:* $${order.total.toFixed(2)} USD`,
     `💳 *Pago:* ${PAYMENT_METHOD_LABELS[order.paymentMethod]} (${paymentStatusLabel(order)})`,
-    ...(order.paymentReference ? [`🔢 *Nº de comprobante indicado:* ${order.paymentReference}`] : []),
+    ...(order.paymentReference ? [`🔢 *Nº de comprobante${order.paymentStatus === 'pagado' ? '' : ' indicado'}:* ${order.paymentReference}`] : []),
     ...(order.notes ? [`📝 ${order.notes}`] : []),
     ...(order.paymentStatus === 'por_verificar' ? ['', 'Adjunto la captura de mi pago.'] : []),
   ];
@@ -62,7 +76,7 @@ export function buildOrderMessage(order: DeliveryOrder, storeName: string, regis
 }
 
 export function buildOrderWhatsAppLink(
-  order: DeliveryOrder,
+  order: DeliveryOrder & { detail?: string },
   store: { name: string; whatsapp: string },
   registered = true
 ): string {

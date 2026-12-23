@@ -2,12 +2,39 @@
   "firestore": {
     "rules": "firestore.rules"
   },
+  "functions": {
+    "source": "functions",
+    "runtime": "nodejs22",
+    "ignore": [
+      "node_modules",
+      "src",
+      "test",
+      ".secret.local",
+      ".env.local",
+      ".env.demo-satuco",
+      "*.log"
+    ],
+    "predeploy": [
+      "npm --prefix functions run build"
+    ]
+  },
   "hosting": {
     "public": "dist",
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Referrer-Policy",
+            "value": "origin-when-cross-origin"
+          }
+        ]
+      }
     ],
     "rewrites": [
       {
@@ -25,8 +52,22 @@
     "firestore": {
       "port": 8080
     },
+    "functions": {
+      "port": 5001
+    },
     "ui": {
       "enabled": false
     }
+  },
+  "apphosting": {
+    "backendId": "satuco",
+    "rootDir": "/",
+    "ignore": [
+      "node_modules",
+      ".git",
+      "firebase-debug.log",
+      "firebase-debug.*.log",
+      "functions"
+    ]
   }
 }

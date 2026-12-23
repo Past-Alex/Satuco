@@ -23,7 +23,7 @@ const WITH_FORM = ['hero', 'favorites', 'reviews'];
 
 const frameId = (sectionId: string) => `editar-${sectionId}`;
 const showFrame = (sectionId: string) =>
-  setTimeout(() => document.getElementById(frameId(sectionId))?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  setTimeout(() => document.getElementById(frameId(sectionId))?.scrollIntoView({ behavior: 'auto', block: 'start' }), 80);
 
 interface SectionFrameProps {
   section: SectionOrderItem;

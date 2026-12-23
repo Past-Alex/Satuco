@@ -121,13 +121,55 @@ html:has(dialog[open]) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cart-shortcut {
-    animation: cart-enter 180ms ease-out;
+  .hero-copy h1 { animation: store-rise 420ms var(--ease-silk); }
+  .hero-copy button { animation: store-rise 380ms 65ms var(--ease-silk) backwards; }
+  .hero-copy button svg { transition: translate 180ms ease-out; }
+
+  .store-card {
+    animation: store-rise 260ms ease-out backwards;
+    transition: translate 180ms ease-out, box-shadow 180ms ease-out;
+  }
+  #sabores li:nth-child(2) .store-card { animation-delay: 35ms; }
+  #sabores li:nth-child(3) .store-card { animation-delay: 70ms; }
+  #sabores li:nth-child(4) .store-card { animation-delay: 105ms; }
+
+  .store-add { transition: scale 120ms ease-out; }
+  .store-add:active { scale: .88; }
+  .store-card [aria-pressed="true"] svg, .cart-count {
+    animation: store-pop 270ms ease-out;
+  }
+  .store-popover { animation: store-drop 160ms ease-out; }
+  .cart-shortcut, .store-toast, dialog[open] {
+    animation: store-rise 185ms ease-out;
+  }
+  dialog[open][data-side] { animation: cart-slide 230ms var(--ease-silk); }
+  dialog[open]::backdrop { animation: store-fade 170ms ease-out; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .store-card:hover { translate: 0 -3px; }
+    .store-add:hover { scale: 1.08; }
+    .hero-copy button:hover svg { translate: 4px 0; }
   }
 }
 
-@keyframes cart-enter {
-  from { opacity: 0; transform: translateY(20px); }
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-smooth { scroll-behavior: auto; }
+}
+
+@keyframes store-rise {
+  from { opacity: .35; transform: translateY(12px); }
+}
+@keyframes store-drop {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes store-pop {
+  40% { transform: scale(1.3); }
+}
+@keyframes cart-slide {
+  from { transform: translateX(100%); }
+}
+@keyframes store-fade {
+  from { opacity: 0; }
 }
 
 /* Keep navigation and search reachable above the viewport edge. */

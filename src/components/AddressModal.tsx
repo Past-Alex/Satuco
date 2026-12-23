@@ -1,4 +1,5 @@
 import { FormEvent, useState } from 'react';
+import { useCustomization } from '../context/CustomizationContext';
 import { Dialog, fieldClass, labelClass, primaryButton } from './ui';
 
 interface AddressModalProps {
@@ -8,6 +9,7 @@ interface AddressModalProps {
 }
 
 export default function AddressModal({ onClose, currentAddress, onSelectAddress }: AddressModalProps) {
+  const { deliveryZones } = useCustomization().state.restaurantInfo;
   const [address, setAddress] = useState(currentAddress);
 
   const handleSubmit = (e: FormEvent) => {
@@ -32,6 +34,7 @@ export default function AddressModal({ onClose, currentAddress, onSelectAddress 
             onChange={(e) => setAddress(e.target.value)}
             className={fieldClass}
           />
+          {deliveryZones && <span className="mt-2 block text-sm font-normal text-muted">Entregamos en {deliveryZones}.</span>}
         </label>
         <button type="submit" className={`${primaryButton} w-full`}>Guardar dirección</button>
       </form>
