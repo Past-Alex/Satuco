@@ -1,169 +1,65 @@
-import React from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { X, Heart, ShoppingBag, Trash2, ArrowRight } from 'lucide-react';
 import { Dish } from '../types/restaurant';
 import { useCustomization } from '../context/CustomizationContext';
-import ProductVisual from './ProductVisual';
+import { dishPhoto, dishShortName } from '../utils/dishes';
+import DishPhoto from './DishPhoto';
+import { Dialog, primaryButton } from './ui';
 
 interface WishlistModalProps {
-  isOpen: boolean;
   onClose: () => void;
   wishlistIds: string[];
   onToggleWishlist: (dishId: string) => void;
-  onAddToCart: (dish: Dish) => void;
   onAddAllToCart: (dishes: Dish[]) => void;
   onSelectDish: (dish: Dish) => void;
 }
 
-export default function WishlistModal({
-  isOpen,
-  onClose,
-  wishlistIds,
-  onToggleWishlist,
-  onAddToCart,
-  onAddAllToCart,
-  onSelectDish,
-}: WishlistModalProps) {
+export default function WishlistModal({ onClose, wishlistIds, onToggleWishlist, onAddAllToCart, onSelectDish }: WishlistModalProps) {
   const { state } = useCustomization();
-
-  if (!isOpen) return null;
-
-  const wishlistDishes = state.dishes.filter((dish) => wishlistIds.includes(dish.id));
+  const favorites = state.dishes.filter((dish) => wishlistIds.includes(dish.id));
 
   return (
-    <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-xs">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 15 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          className="relative w-full max-w-2xl bg-[#FFFBF0] rounded-3xl shadow-2xl border border-[#EADFC2] overflow-hidden flex flex-col max-h-[88vh]"
-        >
-          {/* Header */}
-          <div className="p-5 sm:p-6 border-b border-[#EADFC2] flex items-center justify-between bg-white/70">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-rose-50 text-rose-500 border border-rose-200 flex items-center justify-center shadow-xs">
-                <Heart className="w-5 h-5 fill-rose-500" />
-              </div>
-              <div>
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2A2118] flex items-center gap-2">
-                  <span>Mis Favoritos Guardados</span>
-                  <span className="text-xs bg-[#FFF4D1] text-[#7A6A55] font-sans px-2.5 py-0.5 rounded-full font-bold">
-                    {wishlistDishes.length} {wishlistDishes.length === 1 ? 'producto' : 'productos'}
-                  </span>
-                </h3>
-                <p className="text-xs text-[#7A6A55]">
-                  Tus creaciones gastronómicas preferidas listas para añadir a la comanda.
-                </p>
-              </div>
-            </div>
-
-            <button
-              onClick={onClose}
-              className="p-2 rounded-full hover:bg-[#FFF4D1] text-[#7A6A55] transition-colors cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-
-          {/* Body */}
-          <div className="p-4 sm:p-6 overflow-y-auto space-y-3 flex-1">
-            {wishlistDishes.length === 0 ? (
-              <div className="py-12 text-center space-y-4">
-                <div className="w-16 h-16 mx-auto rounded-full bg-[#FFF4D1] flex items-center justify-center text-[#7A6A55]">
-                  <Heart className="w-8 h-8 text-[#7A6A55]/40" />
-                </div>
-                <div>
-                  <h4 className="font-serif text-lg font-bold text-[#2A2118]">Aún no tienes favoritos</h4>
-                  <p className="text-xs text-[#7A6A55] max-w-sm mx-auto mt-1">
-                    Explora nuestra tienda y haz clic en el corazón de cualquier empanada para guardarla aquí.
-                  </p>
-                </div>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {wishlistDishes.map((dish) => (
-                  <div
-                    key={dish.id}
-                    className="p-3.5 bg-white rounded-2xl border border-[#EADFC2] hover:border-[#7A6A55]/50 transition-all flex flex-col justify-between group shadow-2xs"
-                  >
-                    <div className="flex items-start gap-3">
-                      <ProductVisual
-                        item={dish}
-                        kind="dish"
-                        compact
-                        className="w-16 h-14 rounded-xl border border-[#EADFC2] shrink-0"
-                      />
-                      <div className="flex-1 min-w-0">
-                        <span className="text-[10px] uppercase font-bold text-[#7A6A55] tracking-wider block truncate">
-                          {dish.highlightTag || dish.category}
-                        </span>
-                        <h4
-                          onClick={() => onSelectDish(dish)}
-                          className="font-serif text-sm font-bold text-[#2A2118] truncate group-hover:text-[#7A6A55] cursor-pointer transition-colors"
-                        >
-                          {dish.name}
-                        </h4>
-                        <div className="text-xs font-serif font-bold text-[#2A2118] mt-1">
-                          ${dish.price.toFixed(2)} USD
-                        </div>
-                      </div>
-                      <button
-                        onClick={() => onToggleWishlist(dish.id)}
-                        title="Quitar de favoritos"
-                        className="text-rose-400 hover:text-rose-600 p-1 rounded-full transition-colors cursor-pointer"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-
-                    <div className="mt-3 pt-2.5 border-t border-[#FFF4D1] flex items-center gap-2">
-                      <button
-                        onClick={() => onSelectDish(dish)}
-                        className="text-[11px] text-[#7A6A55] hover:underline font-serif"
-                      >
-                        Ver Ficha
-                      </button>
-                      <button
-                        onClick={() => onAddToCart(dish)}
-                        style={{ backgroundColor: state.theme.primaryColor }}
-                        className="ml-auto px-3 py-1.5 rounded-full text-white text-xs font-serif font-bold flex items-center gap-1.5 hover:opacity-90 transition-opacity cursor-pointer shadow-xs"
-                      >
-                        <ShoppingBag className="w-3.5 h-3.5" />
-                        <span>Añadir</span>
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Footer */}
-          {wishlistDishes.length > 0 && (
-            <div className="p-4 sm:p-5 border-t border-[#EADFC2] bg-white/70 flex flex-wrap items-center justify-between gap-3">
-              <button
-                onClick={onClose}
-                className="text-xs text-[#7A6A55] hover:text-[#2A2118] font-serif font-bold"
-              >
-                Seguir comprando
+    <Dialog
+      title="Mis favoritos"
+      onClose={onClose}
+      footer={
+        favorites.length > 0 && (
+          <button
+            type="button"
+            onClick={() => {
+              onAddAllToCart(favorites);
+              onClose();
+            }}
+            className={`${primaryButton} w-full`}
+          >
+            {favorites.length === 1 ? 'Añadir al carrito' : `Añadir una de cada (${favorites.length})`}
+          </button>
+        )
+      }
+    >
+      {favorites.length === 0 ? (
+        <p className="py-6 text-base text-muted">Aún no tienes favoritos. Toca el corazón de una empanada para guardarla aquí.</p>
+      ) : (
+        <ul className="divide-y divide-line">
+          {favorites.map((dish) => (
+            <li key={dish.id} className="py-3 first:pt-0 flex items-center gap-3">
+              <button type="button" onClick={() => onSelectDish(dish)} className="flex-1 min-w-0 flex items-center gap-3 text-left cursor-pointer">
+                <DishPhoto src={dishPhoto(dish, state.dishes)} alt="" className="w-16 h-16 shrink-0 rounded-xl" />
+                <span>
+                  <span className="block text-base font-bold leading-snug">{dishShortName(dish)}</span>
+                  <span className="text-sm text-muted tabular-nums">${dish.price.toFixed(2)}</span>
+                </span>
               </button>
               <button
-                onClick={() => {
-                  onAddAllToCart(wishlistDishes);
-                  onClose();
-                }}
-                style={{ backgroundColor: state.theme.primaryColor }}
-                className="px-5 py-2.5 rounded-full text-white text-xs font-serif font-bold flex items-center gap-2 shadow-sm hover:scale-102 transition-all cursor-pointer"
+                type="button"
+                onClick={() => onToggleWishlist(dish.id)}
+                aria-label={`Quitar ${dishShortName(dish)} de favoritos`}
+                className="min-h-11 px-2 text-sm font-semibold underline underline-offset-4 cursor-pointer"
               >
-                <ShoppingBag className="w-4 h-4" />
-                <span>Añadir Todos a la Cesta ({wishlistDishes.length})</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                Quitar
               </button>
-            </div>
-          )}
-        </motion.div>
-      </div>
-    </AnimatePresence>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Dialog>
   );
 }

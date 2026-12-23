@@ -1,0 +1,244 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: admins            Document ID: Firebase Auth UID
+//   Presence of the document grants panel access. Content is ignored.
+//   Created ONLY from the Firebase console; no client can write it.
+//
+// Collection: satuco_config     Document ID: "main"
+//   Public storefront content (menu, prices, texts). No secrets here.
+//   Writable by admins only.
+//
+// Collection: satuco_config     Document ID: "draft"
+//   Unpublished changes, same shape as "main" plus photoIds (photos the
+//   draft has used, to delete the leftovers). Admins only.
+//
+// Collection: satuco_images     Document ID: auto (20 letters or digits)
+//   One photo each: data (data URL, max 400000 chars), createdAt.
+//   Readable one by one by anyone; admins create and delete, never edit.
+//
+// Collection: orders            Document ID: same as field orderId
+//   Contains PII: readable by admins only. Guests can create, never read.
+//   - orderId: string, "SAT-" + 8 chars (required, immutable)
+//   - detail: string 1-6000 (required, immutable)
+//   - orderType: 'delivery' | 'pickup' (required, immutable)
+//   - customerName: string 2-100, customerPhone: string 7-25 (required, immutable)
+//   - customerAddress: string 5-250 (required for delivery, immutable)
+//   - preferredTime: string 1-100 (required, immutable)
+//   - subtotal, deliveryFee, tipAmount, total: number (required, immutable)
+//   - paymentMethod: 'deuna' | 'transferencia' | 'efectivo' (required, immutable)
+//   - paymentReference, couponCode, notes: string (optional, immutable)
+//   - paymentStatus: 'por_verificar' | 'contra_entrega' | 'pagado' | 'rechazado'
+//   - status: 'recibido' | 'en_horno' | 'en_camino' | 'listo' | 'entregado'
+//   - createdAt: timestamp == server time (required, immutable)
+//   - updatedAt: timestamp == server time (admin updates only)
+//   Amounts come from the browser: staff must check them before delivering.
+//
+// Collection: reviews           Document ID: same as field id
+// Collection: catering_requests Document ID: auto
+//   Guests can create; only admins can read or delete (moderation / PII).
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ----------------------- Helper functions -----------------------
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function validString(value, minLen, maxLen) {
+      return value is string && value.size() >= minLen && value.size() <= maxLen;
+    }
+
+    function validOptionalString(data, field, maxLen) {
+      return !(field in data) || validString(data[field], 0, maxLen);
+    }
+
+    function inRange(value, minVal, maxVal) {
+      return value is number && value >= minVal && value <= maxVal;
+    }
+
+    function validList(value, maxSize) {
+      return value is list && value.size() <= maxSize;
+    }
+
+    // ----------------------- Domain validators ----------------------
+    function isValidConfigWith(data, extraFields) {
+      let fields = ['restaurantInfo', 'pricingRules', 'promoCards', 'coupons',
+        'sectionHeaders', 'hero', 'theme', 'dishes', 'packs', 'sauces', 'faqs',
+        'craftSecrets', 'testimonials', 'oven', 'deunaConfig', 'sectionsOrder',
+        'customSections', 'branches', 'galleryItems'];
+      return data.keys().hasAll(fields) &&
+        data.keys().hasOnly(fields.concat(['updatedAt']).concat(extraFields)) &&
+        data.restaurantInfo is map && data.pricingRules is map &&
+        data.sectionHeaders is map && data.sectionHeaders.size() <= 100 && data.hero is map && data.theme is map &&
+        data.oven is map && data.deunaConfig is map &&
+        validList(data.promoCards, 100) && validList(data.coupons, 100) &&
+        validList(data.dishes, 300) && validList(data.packs, 100) &&
+        validList(data.sauces, 100) && validList(data.faqs, 100) &&
+        validList(data.craftSecrets, 50) && validList(data.testimonials, 300) &&
+        validList(data.sectionsOrder, 100) && validList(data.customSections, 100) &&
+        validList(data.branches, 50) && validList(data.galleryItems, 200) &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidConfig(data) {
+      return isValidConfigWith(data, []);
+    }
+
+    function isValidDraft(data) {
+      return isValidConfigWith(data, ['photoIds']) && validList(data.photoIds, 2000);
+    }
+
+    function isValidImage(data) {
+      return data.keys().hasAll(['data', 'createdAt']) &&
+        data.keys().hasOnly(['data', 'createdAt']) &&
+        validString(data.data, 30, 400000) &&
+        data.data.matches('^data:image/(webp|jpeg);base64,[A-Za-z0-9+/=]+$') &&
+        data.createdAt == request.time;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll(['orderId', 'detail', 'orderType', 'customerName',
+          'customerPhone', 'preferredTime', 'subtotal', 'deliveryFee', 'tipAmount',
+          'total', 'paymentMethod', 'paymentStatus', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['orderId', 'detail', 'orderType', 'customerName',
+          'customerPhone', 'customerAddress', 'preferredTime', 'subtotal',
+          'deliveryFee', 'tipAmount', 'total', 'paymentMethod', 'paymentReference',
+          'couponCode', 'notes', 'paymentStatus', 'status', 'createdAt', 'updatedAt']) &&
+        data.orderId is string && data.orderId.matches('^SAT-[A-Z0-9]{8}$') &&
+        validString(data.detail, 1, 6000) &&
+        data.orderType in ['delivery', 'pickup'] &&
+        validString(data.customerName, 2, 100) &&
+        validString(data.customerPhone, 7, 25) &&
+        data.customerPhone.matches('^[0-9+() -]+$') &&
+        (data.orderType == 'pickup' || 'customerAddress' in data) &&
+        (!('customerAddress' in data) || validString(data.customerAddress, 5, 250)) &&
+        validString(data.preferredTime, 1, 100) &&
+        data.subtotal is number && data.subtotal > 0 && data.subtotal <= 10000 &&
+        inRange(data.deliveryFee, 0, 100) &&
+        inRange(data.tipAmount, 0, 2000) &&
+        data.total is number && data.total > 0 && data.total <= 15000 &&
+        data.paymentMethod in ['deuna', 'transferencia', 'efectivo'] &&
+        validOptionalString(data, 'paymentReference', 60) &&
+        validOptionalString(data, 'couponCode', 40) &&
+        validOptionalString(data, 'notes', 300) &&
+        data.paymentStatus in ['por_verificar', 'contra_entrega', 'pagado', 'rechazado'] &&
+        data.status in ['recibido', 'en_horno', 'en_camino', 'listo', 'entregado'] &&
+        data.createdAt is timestamp;
+    }
+
+    // A customer can never declare an order as already paid.
+    function isUnpaidNewOrder(data) {
+      return data.status == 'recibido' &&
+        ((data.paymentMethod == 'efectivo' && data.paymentStatus == 'contra_entrega') ||
+         (data.paymentMethod != 'efectivo' && data.paymentStatus == 'por_verificar')) &&
+        data.createdAt == request.time &&
+        !('updatedAt' in data);
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['id', 'author', 'roleOrSource', 'avatarInitials',
+          'rating', 'quote', 'date', 'isCritic', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'author', 'roleOrSource', 'avatarInitials',
+          'rating', 'quote', 'dishRecommended', 'date', 'isCritic', 'createdAt']) &&
+        validString(data.id, 5, 60) &&
+        validString(data.author, 1, 80) &&
+        validString(data.roleOrSource, 1, 80) &&
+        validString(data.avatarInitials, 1, 4) &&
+        data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+        validString(data.quote, 1, 1000) &&
+        validOptionalString(data, 'dishRecommended', 120) &&
+        validString(data.date, 1, 40) &&
+        data.isCritic == false &&
+        data.createdAt == request.time;
+    }
+
+    function isValidCateringRequest(data) {
+      let fields = ['name', 'phone', 'date', 'guests', 'needSommelier',
+        'recommendedEmpanadas', 'estimatedPrice', 'status', 'createdAt'];
+      return data.keys().hasAll(fields) && data.keys().hasOnly(fields) &&
+        validString(data.name, 1, 120) &&
+        validString(data.phone, 5, 40) &&
+        validString(data.date, 0, 20) &&
+        data.guests is int && data.guests >= 1 && data.guests <= 1000 &&
+        data.needSommelier is bool &&
+        inRange(data.recommendedEmpanadas, 1, 10000) &&
+        inRange(data.estimatedPrice, 0, 100000) &&
+        data.status == 'pendiente' &&
+        data.createdAt == request.time;
+    }
+
+    // ----------------------------- Rules ----------------------------
+    match /admins/{userId} {
+      // Users can only check their own membership.
+      allow get: if isOwner(userId);
+      allow list, write: if false;
+    }
+
+    match /satuco_config/main {
+      // Public on purpose: visitors without an account need the menu and prices.
+      allow get: if true;
+      allow create, update: if isAdmin() && isValidConfig(request.resource.data);
+      allow list, delete: if false;
+    }
+
+    match /satuco_config/draft {
+      allow get, delete: if isAdmin();
+      allow create, update: if isAdmin() && isValidDraft(request.resource.data);
+      allow list: if false;
+    }
+
+    match /satuco_images/{imageId} {
+      // Public like the storefront they belong to.
+      allow get: if true;
+      allow create: if isAdmin() && imageId.matches('^[A-Za-z0-9]{20}$') &&
+        isValidImage(request.resource.data);
+      allow delete: if isAdmin();
+      allow list, update: if false;
+    }
+
+    match /orders/{orderId} {
+      allow create: if isValidOrder(request.resource.data) &&
+        request.resource.data.orderId == orderId &&
+        isUnpaidNewOrder(request.resource.data);
+      allow read: if isAdmin();
+      allow update: if isAdmin() && isValidOrder(request.resource.data) &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'paymentStatus', 'updatedAt']) &&
+        request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /reviews/{reviewId} {
+      allow create: if isValidReview(request.resource.data) &&
+        request.resource.data.id == reviewId;
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
+    match /catering_requests/{requestId} {
+      allow create: if isValidCateringRequest(request.resource.data);
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

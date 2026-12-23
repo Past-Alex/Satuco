@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ink: #1C1712;
+  --color-brand: #FFCD00;
+  --color-brand-hover: color-mix(in srgb, var(--color-brand) 93%, black);
+  --color-mist: #F7F5F1;
+  --color-line: #E8E4DC;
+  --color-muted: #625A50;
+}
+
 @layer base {
   :root {
     --font-serif: 'Baloo 2', 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -20,17 +29,17 @@
 
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #FFFBF0;
+    background-color: #FFFFFF;
     color: #16120E;
     letter-spacing: -0.01em;
-    overflow-x: hidden;
+    overflow-x: clip; /* hidden would stop the header from sticking */
     width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
@@ -121,197 +130,3 @@ html.lenis, html.lenis body {
 .lenis.lenis-scrolling iframe {
   pointer-events: none;
 }
-
-/* SATUCO · Las Empanadas — brand utilities (dark wood, yellow & black) */
-.satuco-wood {
-  background-color: #1E1610;
-  background-image:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 9px),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 23px),
-    radial-gradient(ellipse 140% 60% at 30% 0%, rgba(120, 78, 40, 0.35), transparent 70%),
-    linear-gradient(180deg, #2A1E15 0%, #1A130D 100%);
-}
-
-.satuco-stripe {
-  background-image: repeating-linear-gradient(-45deg, #FFCD00 0 14px, #16120E 14px 28px);
-}
-
-.satuco-title {
-  font-family: var(--font-brand);
-  letter-spacing: 0.01em;
-}
-
-@keyframes satuco-bob {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-12px) rotate(2deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .animate-\[satuco-bob_4s_ease-in-out_infinite\] { animation: none; }
-}
-
-/* ================================================================
-   SATUCO · fondo de madera oscura para TODO el contenido (estilo Castores)
-   Generado: solo selectores de clase (sin [class*=...]) para que el cambio
-   de clases durante el scroll no obligue a recalcular toda la página.
-   Las superficies claras (tarjetas) recuperan sus colores con revert-layer.
-   ================================================================ */
-@layer base {
-  .satuco-dark { color: #FFF6E0; }
-  .satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) { color: #1C1712; }
-}
-
-.satuco-dark .text-\[\#0F0C09\],
-.satuco-dark .text-\[\#16120E\],
-.satuco-dark .text-\[\#16120E\]\/45,
-.satuco-dark .text-\[\#16120E\]\/50,
-.satuco-dark .text-\[\#16120E\]\/60,
-.satuco-dark .text-\[\#16120E\]\/65,
-.satuco-dark .text-\[\#16120E\]\/70,
-.satuco-dark .text-\[\#16120E\]\/75,
-.satuco-dark .text-\[\#16120E\]\/80,
-.satuco-dark .text-\[\#16120E\]\/85,
-.satuco-dark .text-\[\#1C1712\],
-.satuco-dark .text-\[\#1C1712\]\/50,
-.satuco-dark .text-\[\#1C1712\]\/60,
-.satuco-dark .text-\[\#1C1712\]\/70,
-.satuco-dark .text-\[\#1C1712\]\/75,
-.satuco-dark .text-\[\#2A2118\],
-.satuco-dark .text-\[\#5c4a35\] { color: #FFF6E0; }
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#0F0C09\],
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#16120E\],
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#16120E\]\/45,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#16120E\]\/50,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#16120E\]\/60,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#16120E\]\/65,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#16120E\]\/70,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#16120E\]\/75,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#16120E\]\/80,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#16120E\]\/85,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#1C1712\],
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#1C1712\]\/50,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#1C1712\]\/60,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#1C1712\]\/70,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#1C1712\]\/75,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#2A2118\],
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#5c4a35\],
-.satuco-dark .text-\[\#0F0C09\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#16120E\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#16120E\]\/45:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#16120E\]\/50:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#16120E\]\/60:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#16120E\]\/65:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#16120E\]\/70:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#16120E\]\/75:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#16120E\]\/80:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#16120E\]\/85:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#1C1712\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#1C1712\]\/50:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#1C1712\]\/60:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#1C1712\]\/70:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#1C1712\]\/75:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#2A2118\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#5c4a35\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) { color: revert-layer; }
-
-.satuco-dark .text-\[\#6b5844\],
-.satuco-dark .text-\[\#7A6A55\],
-.satuco-dark .text-\[\#7A6A55\]\/40,
-.satuco-dark .text-\[\#7a6a58\],
-.satuco-dark .text-\[\#8a7966\],
-.satuco-dark .text-\[\#a89988\] { color: #D8CBB0; }
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#6b5844\],
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#7A6A55\],
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#7A6A55\]\/40,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#7a6a58\],
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#8a7966\],
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#a89988\],
-.satuco-dark .text-\[\#6b5844\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#7A6A55\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#7A6A55\]\/40:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#7a6a58\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#8a7966\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#a89988\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) { color: revert-layer; }
-
-.satuco-dark .text-\[\#9A6B00\],
-.satuco-dark .text-\[\#B98200\] { color: #FFCD00; }
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#9A6B00\],
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .text-\[\#B98200\],
-.satuco-dark .text-\[\#9A6B00\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .text-\[\#B98200\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) { color: revert-layer; }
-
-.satuco-dark .bg-\[\#0F0C09\],
-.satuco-dark .bg-\[\#16120E\],
-.satuco-dark .bg-\[\#1C1712\],
-.satuco-dark .bg-\[\#2A2118\] { box-shadow: 0 0 0 2px #FFCD00; }
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .bg-\[\#0F0C09\],
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .bg-\[\#16120E\],
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .bg-\[\#1C1712\],
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .bg-\[\#2A2118\],
-.satuco-dark .bg-\[\#0F0C09\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .bg-\[\#16120E\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .bg-\[\#1C1712\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .bg-\[\#2A2118\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) { box-shadow: revert-layer; }
-
-.satuco-dark .bg-\[\#FFF4D1\]\/60,
-.satuco-dark .bg-\[\#FFF4D1\]\/70,
-.satuco-dark .bg-\[\#FFFBF0\]\/10 { background-color: rgba(255, 205, 0, 0.08); }
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .bg-\[\#FFF4D1\]\/60,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .bg-\[\#FFF4D1\]\/70,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .bg-\[\#FFFBF0\]\/10,
-.satuco-dark .bg-\[\#FFF4D1\]\/60:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .bg-\[\#FFF4D1\]\/70:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .bg-\[\#FFFBF0\]\/10:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) { background-color: revert-layer; }
-
-.satuco-dark .border-\[\#1C1712\],
-.satuco-dark .border-\[\#1C1712\]\/10,
-.satuco-dark .border-\[\#1C1712\]\/12,
-.satuco-dark .border-\[\#1C1712\]\/15,
-.satuco-dark .border-\[\#1C1712\]\/20,
-.satuco-dark .border-\[\#1C1712\]\/25,
-.satuco-dark .border-\[\#1C1712\]\/8,
-.satuco-dark .border-\[\#EADFC2\],
-.satuco-dark .border-\[\#EADFC2\]\/60,
-.satuco-dark .border-\[\#EADFC2\]\/70,
-.satuco-dark .divide-\[\#FFF4D1\] { border-color: rgba(255, 205, 0, 0.22); }
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .border-\[\#1C1712\],
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .border-\[\#1C1712\]\/10,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .border-\[\#1C1712\]\/12,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .border-\[\#1C1712\]\/15,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .border-\[\#1C1712\]\/20,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .border-\[\#1C1712\]\/25,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .border-\[\#1C1712\]\/8,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .border-\[\#EADFC2\],
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .border-\[\#EADFC2\]\/60,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .border-\[\#EADFC2\]\/70,
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) .divide-\[\#FFF4D1\],
-.satuco-dark .border-\[\#1C1712\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .border-\[\#1C1712\]\/10:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .border-\[\#1C1712\]\/12:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .border-\[\#1C1712\]\/15:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .border-\[\#1C1712\]\/20:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .border-\[\#1C1712\]\/25:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .border-\[\#1C1712\]\/8:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .border-\[\#EADFC2\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .border-\[\#EADFC2\]\/60:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .border-\[\#EADFC2\]\/70:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95),
-.satuco-dark .divide-\[\#FFF4D1\]:is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) { border-color: revert-layer; }
-
-/* Títulos de sección sobre madera */
-.satuco-dark.satuco-dark h2 {
-  color: #FFCD00;
-  font-family: var(--font-brand);
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  text-shadow: 3px 3px 0 #000;
-}
-.satuco-dark.satuco-dark h2 * { color: inherit; }
-.satuco-dark.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) h2 {
-  color: revert-layer; font-family: revert-layer; font-weight: revert-layer;
-  letter-spacing: revert-layer; text-shadow: revert-layer;
-}
-.satuco-dark.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) h2 * { color: revert-layer; }
-
-/* Tarjetas claras sobre madera: marco amarillo y sombra */
-.satuco-dark :is(.bg-white,.bg-\[\#FFFBF0\]):is(.rounded-2xl,.rounded-3xl) {
-  box-shadow: 0 0 0 3px rgba(255, 205, 0, 0.55), 0 18px 34px -14px rgba(0, 0, 0, 0.7);
-}
-.satuco-dark :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-white\/70,.bg-white\/60,.bg-\[\#EADFC2\],.bg-\[\#FFCD00\],.bg-\[\#FFF4D1\],.bg-\[\#FFFFFF\],.bg-\[\#e2ebd8\],.bg-\[\#FFFBF0\],.bg-\[\#FFFBF0\]\/50,.bg-\[\#FFFBF0\]\/70,.bg-\[\#FFFBF0\]\/75,.bg-\[\#FFFBF0\]\/90,.bg-\[\#FFFBF0\]\/95) :is(.bg-white,.bg-\[\#FFFBF0\]):is(.rounded-2xl,.rounded-3xl) { box-shadow: revert-layer; }

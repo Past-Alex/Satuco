@@ -47,8 +47,8 @@ export const RESTAURANT_INFO = {
 export const EMPANADA_CATEGORIES = [
   { id: 'clasicas', name: 'Empanadas Tradicionales & Clásicas', shortName: 'Tradicionales', description: 'Cortes nobles de lomo fino andino, seco de chivo lojano, pollo de campo y encocado esmeraldeño' },
   { id: 'gourmet', name: 'Especialidades de la Casa', shortName: 'Especialidades', description: 'Hornado pastuso con agrio criollo, costilla ahumada en leña de guayabo y carne colorada con maní manabita' },
-  { id: 'quesos', name: 'Empanadas de Queso & Huerta', shortName: 'Quesos & Huerta', description: 'Queso de hoja de Cayambe, queso manaba chonero, choclo tierno y hongos silvestres del Cotopaxi' },
-  { id: 'dulces', name: 'Dulces de Autor & Cacao Arriba', shortName: 'Dulces & Cacao', description: 'Cacao Fino de Aroma Arriba Nacional 75%, maduro flameado e higos quiteños con queso tierno' },
+  { id: 'quesos', name: 'Empanadas de Queso & Huerta', shortName: 'Quesos', description: 'Queso de hoja de Cayambe, queso manaba chonero, choclo tierno y hongos silvestres del Cotopaxi' },
+  { id: 'dulces', name: 'Dulces de Autor & Cacao Arriba', shortName: 'Dulces', description: 'Cacao Fino de Aroma Arriba Nacional 75%, maduro flameado e higos quiteños con queso tierno' },
 ] as const;
 
 export const EMPANADA_PACKS: EmpanadaPack[] = [
@@ -150,6 +150,7 @@ export const DISHES: Dish[] = [
   {
     id: 'emp-1',
     name: 'Lomo Fino de Res de los Andes a Cuchillo & Reducción de Chicha',
+    shortName: 'Lomo fino',
     category: 'clasicas',
     description: 'Lomo fino de res madurado de haciendas de Machachi picado a cuchillo, refrito lento de cebolla paiteña, pimiento, comino molido, huevo criollo y reducción de chicha de jora.',
     story: 'El pilar de nuestra cocina quiteña: un guiso jugoso y aromático que rinde tributo a los sabores profundos de la Sierra.',
@@ -167,6 +168,7 @@ export const DISHES: Dish[] = [
   {
     id: 'emp-2',
     name: 'Seco de Chivo Lojano Confitado en Naranjilla & Panelita',
+    shortName: 'Seco de chivo',
     category: 'clasicas',
     description: 'Estofado tradicional de diez horas en jugo de naranjilla fresca, cerveza artesanal quiteña, raspadura de Pacto, achiote y hierbita.',
     story: 'Textura que se deshace en el paladar con el equilibrio exacto entre el cítrico de la naranjilla y el dulzor de la caña.',
@@ -184,6 +186,7 @@ export const DISHES: Dish[] = [
   {
     id: 'emp-3',
     name: 'Pollo de Campo al Refrito Criollo con Choclo Tierno & Cilantro',
+    shortName: 'Pollo y choclo',
     category: 'clasicas',
     description: 'Pechuga desmechada de pollo de campo cocinada en refrito blanco de cebolla larga, ajo asado, crema de leche de hacienda y granos de choclo tierno de Sangolquí.',
     price: 4.4,
@@ -199,6 +202,7 @@ export const DISHES: Dish[] = [
   {
     id: 'emp-4',
     name: 'Camarón Salvaje de Esmeraldas en Encocado Cremoso',
+    shortName: 'Encocado de camarón',
     category: 'clasicas',
     description: 'Camarones del Pacífico ecuatoriano salteados en primera leche de coco rallado a mano, pimiento verde, ajo machacado y chillangua fresca de Esmeraldas.',
     price: 4.9,
@@ -215,6 +219,7 @@ export const DISHES: Dish[] = [
   {
     id: 'emp-5',
     name: 'Hornado Pastuso de Carchi & Queso de Hoja con Agrio Criollo',
+    shortName: 'Hornado',
     category: 'gourmet',
     description: 'Pernil de cerdo horneado lentamente en leña con chicha y ajo, acompañado de queso de hoja fundente de Cayambe y reducción de agrio tradicional.',
     story: 'Homenaje a los hornos de leña de la Sierra norte, combinando la jugosidad del hornado con el hilo elástico del queso de hoja.',
@@ -232,6 +237,7 @@ export const DISHES: Dish[] = [
   {
     id: 'emp-6',
     name: 'Costilla Ahumada en Leña de Guayabo & Maduro Caramelizado',
+    shortName: 'Costilla ahumada',
     category: 'gourmet',
     description: 'Costilla desmechada asada 12 horas al humo de leña de guayabo, queso manaba maduro y dados de plátano maduro caramelizado en miel de panela.',
     price: 4.9,
@@ -247,6 +253,7 @@ export const DISHES: Dish[] = [
   {
     id: 'emp-7',
     name: 'Carne Colorada al Achiote de Santo Domingo & Maní Tostado',
+    shortName: 'Carne colorada',
     category: 'gourmet',
     description: 'Lomo de res macerado en achiote natural de Santo Domingo, comino, ajo, cebolla paiteña, toque de ají criollo y maní quebrado de Manabí.',
     price: 4.6,
@@ -264,6 +271,7 @@ export const DISHES: Dish[] = [
   {
     id: 'emp-8',
     name: 'Sinfonía de Queso de Hoja de Cayambe, Manaba & Cebolla en Panela',
+    shortName: 'Queso y cebolla',
     category: 'quesos',
     description: 'Fusión de queserías artesanales del Ecuador: Queso de Hoja de Cayambe, Queso Manaba Chonero, Queso Andino maduro de Zuleta y cebolla caramelizada en almíbar de panela.',
     price: 4.4,
@@ -280,6 +288,7 @@ export const DISHES: Dish[] = [
   {
     id: 'emp-9',
     name: 'Hongos Silvestres del Cotopaxi, Queso Andino & Miel de Abeja',
+    shortName: 'Hongos y queso',
     category: 'quesos',
     description: 'Hongos de pino recolectados en las faldas del Cotopaxi salteados con ajo tierno, queso cremoso de hacienda, nueces de nogal andino y miel de flores de montaña.',
     price: 4.7,
@@ -296,6 +305,7 @@ export const DISHES: Dish[] = [
   {
     id: 'emp-10',
     name: 'Choclo Tierno del Valle, Quesillo Fresco & Albahaca Serrana',
+    shortName: 'Choclo y quesillo',
     category: 'quesos',
     description: 'Granos dulces de choclo tierno de Los Chillos salteados en mantequilla de campo con quesillo fresco fundente, crema agria y hojas de albahaca.',
     price: 4.2,
@@ -313,6 +323,7 @@ export const DISHES: Dish[] = [
   {
     id: 'emp-11',
     name: 'Ganache de Cacao Arriba Nacional 75% con Maduro Flameado & Macadamia',
+    shortName: 'Cacao y maduro',
     category: 'dulces',
     description: 'Hojaldre caramelizado relleno de ganache templada de Cacao Fino de Aroma ecuatoriano 75% (Los Ríos), plátano maduro flameado en ron San Miguel y macadamia de Nanegalito.',
     price: 4.3,
@@ -327,6 +338,7 @@ export const DISHES: Dish[] = [
   {
     id: 'emp-12',
     name: 'Dulce de Higos Quiteños en Paila de Bronce & Queso Tierno de Hacienda',
+    shortName: 'Higos con queso',
     category: 'dulces',
     description: 'Clásico postre patrimonial de Quito: higos negros calados lentamente en miel de panela con especias dulces, corazón de queso blanco tierno y azúcar impalpable.',
     price: 4.0,

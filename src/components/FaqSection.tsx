@@ -1,117 +1,48 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { useCustomization } from '../context/CustomizationContext';
-import { soundFx } from '../utils/audioEffects';
+import { changeAt } from '../utils/config';
+import { AddButton, EditableText, RemoveButton } from './edit';
+import { Section } from './ui';
 
 export default function FaqSection() {
-  const { state } = useCustomization();
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const { state, editing, edit } = useCustomization();
+  const answered = state.faqs.filter((faq) => faq.q.trim() && faq.a.trim());
+  if (answered.length === 0 && !editing) return null;
 
-  const toggleFaq = (index: number) => {
-    soundFx.playBoxDrop();
-    setOpenIndex(openIndex === index ? null : index);
-  };
+  if (editing) {
+    return (
+      <Section id="faq" copyKey="faq" narrow>
+        <ul className="border-t border-line">
+          {state.faqs.map((faq, index) => (
+            <li key={index} className="py-4 border-b border-line">
+              <p className="text-base font-bold">
+                <EditableText label="Pregunta" maxLength={200} value={faq.q} onChange={(q) => edit((config) => ({ faqs: changeAt(config.faqs, index, { q }) }))} />
+              </p>
+              <p className="mt-2 text-base leading-relaxed text-muted">
+                <EditableText multiline label="Respuesta" maxLength={900} value={faq.a} onChange={(a) => edit((config) => ({ faqs: changeAt(config.faqs, index, { a }) }))} />
+              </p>
+              <RemoveButton name={faq.q || 'esta pregunta'} onClick={() => edit((config) => ({ faqs: config.faqs.filter((_, i) => i !== index) }))} />
+            </li>
+          ))}
+        </ul>
+        <AddButton onClick={() => edit((config) => ({ faqs: [...config.faqs, { q: '', a: '' }] }))}>Agregar pregunta</AddButton>
+      </Section>
+    );
+  }
 
   return (
-    <section id="faq" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-      <div className="text-center mb-10 sm:mb-14">
-        <span 
-          style={{ color: state.theme.accentGoldColor }}
-          className="text-[10px] font-bold uppercase tracking-[0.25em] block mb-1"
-        >
-          ✦ Información & Protocolos
-        </span>
-        <h2 
-          style={{ color: state.theme.textHeadingColor }}
-          className="text-2xl sm:text-4xl font-serif mb-3 font-normal"
-        >
-          Preguntas Frecuentes de la Maison
-        </h2>
-        <p className="text-xs sm:text-sm text-[#7a6a58] font-sans">
-          Detalles sobre nuestros envíos cuidados, conservación del hojaldre y salones privados.
-        </p>
+    <Section id="faq" copyKey="faq" narrow>
+      <div className="border-t border-line">
+        {answered.map((faq, index) => (
+          <details key={index} className="group border-b border-line">
+            <summary className="py-4 flex items-center justify-between gap-4 text-base font-bold cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              {faq.q}
+              <ChevronDown aria-hidden="true" className="w-5 h-5 shrink-0 transition-transform group-open:rotate-180" />
+            </summary>
+            <p className="pb-5 pr-9 text-base leading-relaxed text-muted whitespace-pre-line">{faq.a}</p>
+          </details>
+        ))}
       </div>
-
-      <div className="space-y-3 sm:space-y-3.5">
-        {state.faqs.map((faq, index) => {
-          const isOpen = openIndex === index;
-          return (
-            <div
-              key={index}
-              style={isOpen ? { borderColor: `${state.theme.primaryColor}55` } : undefined}
-              className={`rounded-2xl bg-white border transition-colors duration-300 overflow-hidden ${
-                isOpen ? 'shadow-md ring-1 ring-black/5' : 'border-[#EADFC2] shadow-2xs'
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => toggleFaq(index)}
-                className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-[#FFFBF0]/80 transition-colors select-none"
-                aria-expanded={isOpen}
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <span 
-                    style={{ color: state.theme.primaryColor }}
-                    className="font-serif text-xs sm:text-sm font-bold opacity-75 shrink-0"
-                  >
-                    0{index + 1}.
-                  </span>
-                  <span 
-                    style={{ color: state.theme.textHeadingColor }}
-                    className="text-sm sm:text-base font-serif font-normal"
-                  >
-                    {faq.q}
-                  </span>
-                </div>
-
-                <motion.div
-                  animate={{ rotate: isOpen ? 180 : 0 }}
-                  transition={{ duration: 0.35, ease: [0.25, 1, 0.5, 1] }}
-                  className="shrink-0 ml-2"
-                >
-                  <ChevronDown
-                    style={{ color: state.theme.primaryColor }}
-                    className="w-4 h-4 sm:w-4.5 sm:h-4.5"
-                  />
-                </motion.div>
-              </button>
-
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    key="content"
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{
-                      height: 'auto',
-                      opacity: 1,
-                      transition: {
-                        height: { duration: 0.38, ease: [0.25, 1, 0.5, 1] },
-                        opacity: { duration: 0.28, delay: 0.08 },
-                      },
-                    }}
-                    exit={{
-                      height: 0,
-                      opacity: 0,
-                      transition: {
-                        height: { duration: 0.3, ease: [0.25, 1, 0.5, 1] },
-                        opacity: { duration: 0.2 },
-                      },
-                    }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-2 text-xs sm:text-sm text-[#5c4f42] leading-relaxed border-t border-[#FFF4D1] bg-[#FFFBF0]/70 font-sans">
-                      <p className="pl-6 sm:pl-7 border-l-2 border-[#7A6A55]/30 py-0.5">
-                        {faq.a}
-                      </p>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          );
-        })}
-      </div>
-    </section>
+    </Section>
   );
 }

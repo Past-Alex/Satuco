@@ -1,218 +1,64 @@
-import { ArrowRight, Camera } from 'lucide-react';
-import { useCustomization } from '../context/CustomizationContext';
-import { Dish } from '../types/restaurant';
+import { ArrowRight } from 'lucide-react';
+import { HeroConfig, useCustomization } from '../context/CustomizationContext';
+import Photo from './Photo';
+import { EditableText, PhotoButton } from './edit';
 
 interface HeroProps {
-  onQuickOrder: (dish: Dish) => void;
   onExploreMenu: () => void;
-  onOpenAddressModal: () => void;
-  onOpenCatalog?: () => void;
-  onOpenPaymentGateway?: () => void;
-  onApplyCoupon?: (code: string) => void;
-  onOpenBoxBuilder?: () => void;
-  selectedAddress: string;
 }
 
-const DEFAULT_HERO_IMAGE = '/src/assets/images/satuco_hero_empanadas_1794015850822.jpg';
+const DEFAULT_IMAGE = '/src/assets/images/satuco_hero_empanadas_1794015850822.jpg';
+const DEFAULT_TITLE = 'Empanadas ecuatorianas, recién horneadas';
+const DEFAULT_TEXT =
+  'Hojaldre hecho a mano con ingredientes de la Sierra y la Costa. Pídelas calientes o listas para hornear en casa.';
 
-export default function Hero({
-  onExploreMenu,
-  onOpenCatalog,
-}: HeroProps) {
-  const { state, updateHero, updatePricingRules, updateRestaurantInfo, liveEditMode, isAdmin } = useCustomization();
+// Texts from the previous design, saved in stores that never customised them.
+const OLD_TITLES = ['Las Empanadas', 'una empanada extraordinaria.'];
+const OLD_TEXT = 'Hojaldre artesanal, ingredientes seleccionados y sabores inspirados en nuestra tierra.';
 
-  const pricing = state.pricingRules || {
-    taxPercent: 15,
-    taxIncludedInPrices: true,
-    pickupDiscountPercent: 5,
-    deliveryFee: 2.5,
-    freeShippingThreshold: state.restaurantInfo.freeShippingThreshold || 20,
-    packagingFee: 0,
-    qty3DiscountPercent: 6,
-    qty6DiscountPercent: 12,
-    packDefaultSavingPercent: 15,
-    strikethroughMarkupPercent: 12,
-    tipPercentages: [0, 5, 10, 15],
-  };
+export default function Hero({ onExploreMenu }: HeroProps) {
+  const { state, editing, edit } = useCustomization();
+  const { hero, pricingRules } = state;
+  const editHero = (change: Partial<HeroConfig>) => edit((config) => ({ hero: { ...config.hero, ...change } }));
 
-  const heroImage = state.hero.bannerImage || DEFAULT_HERO_IMAGE;
-
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    } else if (onOpenCatalog) {
-      onOpenCatalog();
-    } else {
-      onExploreMenu();
-    }
-  };
+  const title = (!OLD_TITLES.includes(hero.headlineHighlight) && hero.headlineHighlight?.trim()) || DEFAULT_TITLE;
+  const text = (!hero.description?.startsWith(OLD_TEXT) && hero.description?.trim()) || DEFAULT_TEXT;
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#16120E] text-white">
-      {/* Fotografía protagonista a sangre completa (estilo banner Castores) */}
-      <img
-        src={heroImage}
+    <section
+      id="inicio"
+      className="relative isolate overflow-hidden bg-ink text-white flex items-end md:items-center min-h-[580px] lg:min-h-[640px]"
+    >
+      <Photo
+        eager
+        src={hero.bannerImage || DEFAULT_IMAGE}
         alt="Empanadas Satuco recién horneadas"
-        referrerPolicy="no-referrer"
-        className="absolute inset-0 -z-20 w-full h-full object-cover"
+        className="absolute inset-0 -z-20 w-full h-full object-cover object-[62%_50%] md:object-center"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#16120E] via-[#16120E]/85 to-[#16120E]/30" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-[#16120E] to-transparent" />
+      {/* Darkens only the side with text, so any photo keeps it readable */}
+      <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#140E08]/95 via-[#140E08]/75 via-50% to-transparent to-85% md:bg-linear-to-r md:from-[#140E08]/90 md:via-[#140E08]/65 md:via-45% md:to-80%" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 lg:pt-24 pb-14 sm:pb-20">
-        {/* Controles rápidos de edición en vivo cuando el usuario activa el Modo Edición */}
-        {liveEditMode && (
-          <div className="mb-8 p-4 rounded-2xl bg-white border border-[#FFCD00] shadow-sm text-xs grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
-            <div>
-              <label className="block font-semibold text-[#1C1712] mb-1">Etiqueta Superior:</label>
-              <input
-                type="text"
-                value={state.hero.badgeText}
-                onChange={(e) => updateHero({ badgeText: e.target.value })}
-                className="w-full px-3 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#1C1712]/20 text-[#16120E]"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold text-[#1C1712] mb-1">Titular Principal:</label>
-              <input
-                type="text"
-                value={state.hero.headlineHighlight}
-                onChange={(e) => updateHero({ headlineHighlight: e.target.value })}
-                className="w-full px-3 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#1C1712]/20 text-[#16120E]"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold text-[#1C1712] mb-1">Cupón & % Dto:</label>
-              <div className="flex gap-1.5">
-                <input
-                  type="text"
-                  value={state.restaurantInfo.couponCode}
-                  onChange={(e) => updateRestaurantInfo({ couponCode: e.target.value.toUpperCase() })}
-                  className="w-2/3 px-2.5 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#1C1712]/20 font-mono"
-                />
-                <input
-                  type="number"
-                  value={state.restaurantInfo.couponDiscountPercent}
-                  onChange={(e) => updateRestaurantInfo({ couponDiscountPercent: Number(e.target.value) })}
-                  className="w-1/3 px-2 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#1C1712]/20"
-                />
-              </div>
-            </div>
-            <div>
-              <label className="block font-semibold text-[#1C1712] mb-1">Envío Gratis desde ($):</label>
-              <input
-                type="number"
-                value={pricing.freeShippingThreshold}
-                onChange={(e) => updatePricingRules({ freeShippingThreshold: Number(e.target.value) })}
-                className="w-full px-3 py-1.5 rounded-lg bg-[#FFFBF0] border border-[#1C1712]/20 text-[#16120E]"
-              />
-            </div>
-          </div>
-        )}
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Columna Izquierda */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-7">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFCD00] text-[#16120E] text-[11px] sm:text-xs font-extrabold tracking-[0.18em] uppercase">
-              {!state.hero.badgeText || state.hero.badgeText === 'ALTA EMPANADERÍA ECUATORIANA' ? 'Recién salidas del horno' : state.hero.badgeText}
-            </span>
-
-            <h1 className="leading-[0.95]">
-              <span
-                style={{ fontSize: 'clamp(3.2rem, 8vw, 6.5rem)' }}
-                className="satuco-title block text-[#FFCD00] drop-shadow-[4px_4px_0_#000]"
-              >
-                Satuco
-              </span>
-              <span
-                style={{ fontSize: 'clamp(1.6rem, 3.4vw, 2.6rem)' }}
-                className="block mt-2 font-sans font-extrabold uppercase tracking-tight text-white"
-              >
-                {!state.hero.headlineHighlight || state.hero.headlineHighlight === 'una empanada extraordinaria.' ? 'Las Empanadas' : state.hero.headlineHighlight}
-              </span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-white/80 leading-relaxed max-w-xl">
-              {state.hero.description ||
-                'Hojaldre artesanal, ingredientes seleccionados y sabores inspirados en nuestra tierra. Cada empanada es una experiencia recién salida del horno.'}
-            </p>
-
-            {/* Botones de Acción */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
-              <button
-                type="button"
-                onClick={() => scrollToSection('favoritos')}
-                className="px-7 py-4 rounded-full bg-[#FFCD00] hover:bg-white text-[#16120E] text-sm font-extrabold tracking-[0.1em] uppercase transition-colors flex items-center justify-center gap-2.5 cursor-pointer whitespace-nowrap shadow-[0_6px_0_#000]"
-              >
-                <span>Haz tu pedido</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => scrollToSection('categorias')}
-                className="px-7 py-4 rounded-full border-2 border-white/80 hover:border-[#FFCD00] hover:text-[#FFCD00] text-white text-sm font-extrabold tracking-[0.1em] uppercase transition-colors flex items-center justify-center cursor-pointer whitespace-nowrap"
-              >
-                <span>Ver sabores</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Columna Derecha: mascota Satuco */}
-          <div className="hidden lg:flex lg:col-span-5 justify-center">
-            <img
-              src="/brand/satuco-mascota.png"
-              alt="Mascota de Satuco Las Empanadas"
-              className="w-full max-w-[380px] drop-shadow-[0_20px_30px_rgba(0,0,0,0.6)] animate-[satuco-bob_4s_ease-in-out_infinite]"
-            />
-          </div>
-        </div>
-
-        {/* Tres Atributos de Marca (tarjetas tipo Castores) */}
-        <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-          {[
-            ['Elaboración artesanal', 'Masa hecha y cerrada a mano'],
-            ['Ingredientes seleccionados', 'Lo mejor de los Andes y la Costa'],
-            ['Horneado al momento', 'Crujientes y calientes en tu mesa'],
-          ].map(([title, desc]) => (
-            <div
-              key={title}
-              className="rounded-2xl border-2 border-[#FFCD00]/70 bg-[#16120E]/85 px-5 py-4"
-            >
-              <span className="block text-sm font-extrabold uppercase tracking-wide text-[#FFCD00]">{title}</span>
-              <span className="text-xs text-white/70">{desc}</span>
-            </div>
-          ))}
-        </div>
-
-              {/* Botón discreto para cambiar fotografía cuando el administrador edita */}
-              {(liveEditMode || isAdmin) && (
-                <label
-                  className="absolute top-4 right-4 z-10 px-3.5 py-2 rounded-full bg-[#16120E]/80 hover:bg-[#16120E] text-white text-xs font-medium flex items-center gap-1.5 cursor-pointer backdrop-blur-sm transition-colors"
-                  title="Cambiar fotografía principal del Hero"
-                >
-                  <Camera className="w-3.5 h-3.5 text-[#FFCD00]" />
-                  <span>Cambiar fotografía</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (!file) return;
-                      const reader = new FileReader();
-                      reader.onload = () => {
-                        if (typeof reader.result === 'string') {
-                          updateHero({ bannerImage: reader.result });
-                        }
-                      };
-                      reader.readAsDataURL(file);
-                    }}
-                    className="hidden"
-                  />
-                </label>
-              )}
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-40 pb-8 md:py-16">
+        <h1 className="font-sans font-extrabold tracking-tight leading-[1.05] text-[2.5rem] md:text-6xl xl:text-7xl max-w-[11em] break-words">
+          <EditableText label="Título de la portada" maxLength={70} value={title} onChange={(headlineHighlight) => editHero({ headlineHighlight })} />
+        </h1>
+        <p className="mt-4 md:mt-5 text-base md:text-lg leading-relaxed text-white/90 max-w-md">
+          <EditableText label="Texto de la portada" maxLength={200} value={text} onChange={(description) => editHero({ description })} />
+        </p>
+        <button
+          type="button"
+          onClick={onExploreMenu}
+          className="mt-6 md:mt-8 w-full sm:w-auto h-14 px-8 rounded-full bg-brand hover:bg-brand-hover text-ink text-base font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+        >
+          Pedir ahora
+          <ArrowRight className="w-5 h-5" />
+        </button>
+        <p className="mt-4 text-sm text-white/90">
+          Envío gratis desde ${pricingRules.freeShippingThreshold} · Entrega en {hero.deliveryTimeEstimate || '30-40 min'}
+        </p>
       </div>
+
+      {editing && <PhotoButton maxSide={1600} className="absolute top-4 right-4" onPhoto={(bannerImage) => editHero({ bannerImage })} />}
     </section>
   );
 }

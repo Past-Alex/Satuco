@@ -8,6 +8,8 @@ export interface Allergen {
 export interface Dish {
   id: string;
   name: string;
+  /** Name shown in the menu list; the full one appears in the detail. */
+  shortName?: string;
   category: EmpanadaCategoryId;
   description: string;
   story?: string;
@@ -60,6 +62,8 @@ export interface SauceItem {
 export interface CartItem {
   dish: Dish;
   quantity: number;
+  /** Final line price with volume discount; set when the order is placed. */
+  lineTotal?: number;
   notes?: string;
   bakingStyle?: 'horneadas_calientes' | 'para_hornear_en_casa';
 }
@@ -76,6 +80,7 @@ export interface DeliveryOrder {
   orderId: string;
   items: CartItem[];
   packItems?: BoxPackOrderItem[];
+  sauceItems?: { sauce: SauceItem; quantity: number }[];
   orderType: 'delivery' | 'pickup';
   customerName: string;
   customerPhone: string;
@@ -86,7 +91,10 @@ export interface DeliveryOrder {
   deliveryFee: number;
   tipAmount: number;
   total: number;
-  paymentMethod: 'efectivo' | 'tarjeta' | 'bizum';
+  paymentMethod: 'deuna' | 'transferencia' | 'efectivo';
+  paymentStatus: 'por_verificar' | 'contra_entrega' | 'pagado' | 'rechazado';
+  paymentReference?: string;
+  couponCode?: string;
   notes?: string;
   status: 'recibido' | 'en_horno' | 'en_camino' | 'listo' | 'entregado';
   createdAt: string;
@@ -222,6 +230,10 @@ export interface SectionHeaderCopy {
   subtitle?: string;
   description: string;
   ctaText?: string;
+  /** Photo of the section, if it has one */
+  image?: string;
+  /** Dishes chosen for "Las favoritas" */
+  dishIds?: string[];
 }
 
 

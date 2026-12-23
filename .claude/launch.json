@@ -4,8 +4,24 @@
     {
       "name": "satuco-dev",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["vite", "--port=3100", "--host=127.0.0.1"],
+      "runtimeArgs": [
+        "vite",
+        "--port=3100",
+        "--host=127.0.0.1"
+      ],
       "port": 3100
+    },
+    {
+      "name": "satuco-emulators",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "--mode",
+        "emulators",
+        "--port=3101",
+        "--host=127.0.0.1"
+      ],
+      "port": 3101
     }
   ]
 }

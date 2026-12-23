@@ -1,544 +1,216 @@
-import React, { useState } from 'react';
-import { ArrowRight, Edit2, Plus, Trash2, Tag, Upload, X, Check } from 'lucide-react';
-import { useCustomization, DEFAULT_PROMO_CARDS, DEFAULT_SECTION_HEADERS } from '../context/CustomizationContext';
+import { FormEvent, useState } from 'react';
+import { useCustomization } from '../context/CustomizationContext';
 import { PromoCardItem } from '../types/restaurant';
+import { changeById, safeLink } from '../utils/config';
+import Photo from './Photo';
+import { EditableText, LinkField, PhotoButton, RemoveButton } from './edit';
+import { Dialog, Section, fieldClass, labelClass, outlineButton, primaryButton } from './ui';
 
 interface PromosSectionProps {
   onApplyCoupon: (code: string) => void;
   onSelectPack: (packId: string) => void;
-  onOpenAdminPromos?: () => void;
 }
 
-export default function PromosSection({ onApplyCoupon, onSelectPack, onOpenAdminPromos }: PromosSectionProps) {
-  const {
-    state,
-    liveEditMode,
-    savePromoCard,
-    addPromoCard,
-    deletePromoCard,
-    updateSectionHeader,
-  } = useCustomization();
+const CARD_STYLES: Record<PromoCardItem['styleVariant'], string> = {
+  primary: 'bg-brand border-brand',
+  white: 'bg-white border-line',
+  cream: 'bg-mist border-line',
+};
 
-  const [editingPromo, setEditingPromo] = useState<PromoCardItem | null>(null);
-  const [isEditingHeader, setIsEditingHeader] = useState(false);
+const NEW_PROMO: Omit<PromoCardItem, 'id'> = {
+  badge: '',
+  discountBadge: '',
+  title: '',
+  description: '',
+  codeOrPrice: '',
+  ctaText: 'Ver la carta',
+  actionType: 'link',
+  actionTarget: '#sabores',
+  styleVariant: 'white',
+  enabled: true,
+};
 
-  const sectionHeader = state.sectionHeaders?.promos || DEFAULT_SECTION_HEADERS.promos;
-  const promos = (state.promoCards && state.promoCards.length > 0 ? state.promoCards : DEFAULT_PROMO_CARDS).filter(
-    (p) => p.enabled !== false
-  );
-  const activeCoupons = (state.coupons || []).filter((c) => c.active);
+export default function PromosSection({ onApplyCoupon, onSelectPack }: PromosSectionProps) {
+  const { state, editing: pageEditing, edit } = useCustomization();
+  const [editing, setEditing] = useState<Omit<PromoCardItem, 'id'> & { id?: string } | null>(null);
 
-  const handleCreateNewPromo = () => {
-    const newPromo: Omit<PromoCardItem, 'id'> = {
-      badge: 'Nueva Promoción',
-      discountBadge: '-20% DTO',
-      title: 'Promoción Especial SATUCO',
-      description: 'Describe aquí el beneficio, descuento o paquete promocional para tus clientes.',
-      codeOrPrice: 'SATUCO20',
-      originalPriceText: '',
-      ctaText: 'Aprovechar Promo',
-      actionType: 'coupon',
-      actionTarget: state.restaurantInfo.couponCode || 'SATUCO10',
-      styleVariant: 'white',
-      enabled: true,
-    };
-    addPromoCard(newPromo);
+  const promos = state.promoCards.filter((p) => p.enabled !== false);
+  const coupons = (state.coupons ?? []).filter((c) => c.active);
+  const change = (data: Partial<PromoCardItem>) => setEditing((prev) => prev && { ...prev, ...data });
+
+  const handleSave = (e: FormEvent) => {
+    e.preventDefault();
+    if (!editing) return;
+    const { id } = editing;
+    edit((config) => ({
+      promoCards: id ? changeById(config.promoCards, id, editing) : [...config.promoCards, { ...editing, id: 'promo-' + Date.now() }],
+    }));
+    setEditing(null);
   };
 
+  const button = (promo: PromoCardItem) => {
+    const className = promo.styleVariant === 'primary' ? outlineButton : primaryButton;
+    if (promo.actionType === 'link') {
+      return <a href={safeLink(promo.actionTarget)} className={className}>{promo.ctaText}</a>;
+    }
+    return (
+      <button
+        type="button"
+        onClick={() =>
+          promo.actionType === 'coupon' ? onApplyCoupon(promo.actionTarget || promo.codeOrPrice) : onSelectPack(promo.actionTarget)
+        }
+        className={className}
+      >
+        {promo.ctaText}
+      </button>
+    );
+  };
+
+  if (promos.length === 0 && coupons.length === 0 && !pageEditing) return null;
+
   return (
-    <section id="promos" className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-10">
-        <div className="flex-1">
-          <span
-            style={{ color: state.theme.accentGoldColor }}
-            className="text-[10px] font-bold uppercase tracking-[0.25em] block mb-1"
-          >
-            {sectionHeader.badge}
-          </span>
-          <h2
-            style={{ color: state.theme.textHeadingColor }}
-            className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal"
-          >
-            {sectionHeader.title}
-          </h2>
-          {sectionHeader.description && (
-            <p className="text-xs text-[#6b5844] mt-1 max-w-2xl">{sectionHeader.description}</p>
-          )}
-        </div>
-
-        {/* Direct Edit / Add Promo Controls */}
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          {(liveEditMode || isEditingHeader) && (
-            <button
-              type="button"
-              onClick={() => setIsEditingHeader(!isEditingHeader)}
-              className="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-950 border border-amber-300 text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer"
-            >
-              <Edit2 className="w-3.5 h-3.5" />
-              <span>{isEditingHeader ? 'Cerrar Edición Título' : 'Editar Título'}</span>
-            </button>
-          )}
-
-          <button
-            type="button"
-            onClick={handleCreateNewPromo}
-            className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#FFFBF0] text-[#2A2118] border border-[#EADFC2] text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer shadow-2xs"
-          >
-            <Plus className="w-3.5 h-3.5 text-[#7A6A55]" />
-            <span>+ Añadir Promo</span>
-          </button>
-
-          {onOpenAdminPromos && (
-            <button
-              type="button"
-              onClick={onOpenAdminPromos}
-              style={{ backgroundColor: state.theme.primaryColor }}
-              className="px-3.5 py-1.5 rounded-xl text-white text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer shadow-xs"
-            >
-              <Tag className="w-3.5 h-3.5 text-amber-200" />
-              <span>Editar Promos, Cupones & %</span>
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Inline Header Editor */}
-      {isEditingHeader && (
-        <div className="mb-6 p-4 rounded-2xl bg-amber-50/90 border border-amber-300 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div>
-            <label className="block font-serif font-bold text-[#2A2118] mb-1">Insignia Superior:</label>
-            <input
-              type="text"
-              value={sectionHeader.badge}
-              onChange={(e) => updateSectionHeader('promos', { badge: e.target.value })}
-              className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2]"
-            />
-          </div>
-          <div>
-            <label className="block font-serif font-bold text-[#2A2118] mb-1">Título de la Sección:</label>
-            <input
-              type="text"
-              value={sectionHeader.title}
-              onChange={(e) => updateSectionHeader('promos', { title: e.target.value })}
-              className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2]"
-            />
-          </div>
-          <div>
-            <label className="block font-serif font-bold text-[#2A2118] mb-1">Descripción:</label>
-            <input
-              type="text"
-              value={sectionHeader.description}
-              onChange={(e) => updateSectionHeader('promos', { description: e.target.value })}
-              className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#EADFC2]"
-            />
-          </div>
-        </div>
-      )}
-
-      {/* Active Coupons Strip */}
-      {activeCoupons.length > 0 && (
-        <div className="mb-6 p-3.5 rounded-2xl bg-[#FFFBF0] border border-[#EADFC2] flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-serif text-[#2A2118]">
-            <Tag className="w-4 h-4 text-[#7A6A55]" />
-            <span className="font-bold">Cupones de Descuento Activos (Haz clic para aplicar en tu carrito):</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {activeCoupons.map((coup) => (
+    <Section
+      id="promos"
+      copyKey="promos"
+      action={
+        pageEditing && (
+          <button type="button" onClick={() => setEditing(NEW_PROMO)} className={outlineButton}>Agregar promoción</button>
+        )
+      }
+    >
+      {coupons.length > 0 && (
+        <ul aria-label="Cupones" className="mb-5 flex flex-wrap gap-2">
+          {coupons.map((coupon) => (
+            <li key={coupon.id}>
               <button
-                key={coup.id}
                 type="button"
-                onClick={() => onApplyCoupon(coup.code)}
-                className="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-[#EADFC2] text-xs font-mono font-bold text-[#2A2118] flex items-center gap-2 shadow-2xs cursor-pointer transition-transform hover:scale-102"
-                title={coup.description}
+                onClick={() => onApplyCoupon(coupon.code)}
+                className="min-h-11 px-4 py-2 rounded-full border border-dashed border-ink bg-white hover:bg-mist text-sm cursor-pointer"
               >
-                <span className="text-[#7A6A55]">{coup.code}</span>
-                <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-serif text-[10px]">
-                  -{coup.discountPercent}%
-                </span>
-                {coup.minOrderAmount > 0 && (
-                  <span className="text-[10px] font-sans text-[#7a6a58] font-normal">
-                    (&gt;${coup.minOrderAmount})
-                  </span>
-                )}
+                <strong>{coupon.code}</strong> · {coupon.discountPercent}% de descuento
+                {coupon.minOrderAmount > 0 && ` desde $${coupon.minOrderAmount}`}
               </button>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       )}
 
-      {/* Promo Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-        {promos.map((promo) => {
-          const isPrimary = promo.styleVariant === 'primary';
-          const isCream = promo.styleVariant === 'cream';
-
-          return (
-            <div
-              key={promo.id}
-              style={isPrimary ? { backgroundColor: state.theme.primaryColor } : undefined}
-              className={`p-5 sm:p-7 rounded-3xl flex flex-col justify-between shadow-xl transition-all duration-300 min-h-[280px] relative group ${
-                isPrimary
-                  ? 'text-[#FFFBF0] border border-black/10'
-                  : isCream
-                  ? 'bg-gradient-to-br from-[#FFFBF0] to-[#FFFBF0] border border-[#EADFC2] text-[#2A2118]'
-                  : 'bg-white text-[#2A2118] border border-[#EADFC2]'
-              }`}
-            >
-              {/* Quick Edit & Delete Overlay Buttons */}
-              <div
-                className={`absolute top-3 right-3 z-10 flex items-center gap-1 transition-opacity ${
-                  liveEditMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => setEditingPromo({ ...promo })}
-                  className="px-2.5 py-1 rounded-lg bg-stone-900/85 text-white text-[10px] font-serif font-bold flex items-center gap-1 cursor-pointer shadow-md"
-                  title="Editar esta promoción"
-                >
-                  <Edit2 className="w-3 h-3 text-amber-300" />
-                  <span>Editar</span>
-                </button>
-                {promos.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => deletePromoCard(promo.id)}
-                    className="p-1 rounded-lg bg-rose-600/90 text-white cursor-pointer shadow-md"
-                    title="Eliminar promoción"
-                  >
-                    <Trash2 className="w-3 h-3" />
-                  </button>
-                )}
-              </div>
-
-              <div>
-                {promo.image && (
-                  <img
-                    src={promo.image}
-                    alt={promo.title}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-36 object-cover rounded-2xl mb-4 border border-black/10"
-                  />
-                )}
-
-                <div className="flex items-center justify-between text-xs font-serif mb-3 sm:mb-4">
-                  <span
-                    className={`px-3 py-1 rounded-full uppercase tracking-wider text-[10px] ${
-                      isPrimary
-                        ? 'bg-white/20 text-[#FFFBF0] border border-white/25'
-                        : isCream
-                        ? 'bg-[#e2ebd8] text-[#3b694a]'
-                        : 'bg-[#FFF4D1] text-[#2A2118] border border-[#EADFC2]'
-                    }`}
-                  >
-                    {promo.badge}
-                  </span>
-                  <span
-                    style={!isPrimary ? { color: state.theme.primaryColor } : undefined}
-                    className={`font-serif font-bold ${isPrimary ? 'text-[#FFFBF0]' : ''}`}
-                  >
-                    {promo.discountBadge}
-                  </span>
-                </div>
-
-                <h3
-                  style={!isPrimary ? { color: state.theme.textHeadingColor } : undefined}
-                  className={`text-xl sm:text-2xl font-serif font-normal mb-2 ${isPrimary ? 'text-white' : ''}`}
-                >
-                  {promo.title}
-                </h3>
-
-                <p
-                  className={`text-xs leading-relaxed mb-4 sm:mb-6 font-sans ${
-                    isPrimary ? 'text-[#FFF4D1]' : 'text-[#6b5844]'
-                  }`}
-                >
-                  {promo.description}
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {promos.map((promo) => (
+          <article key={promo.id} className={`rounded-2xl border overflow-hidden flex flex-col ${CARD_STYLES[promo.styleVariant] ?? CARD_STYLES.white}`}>
+            {promo.image && <Photo src={promo.image} alt="" className="w-full aspect-[16/9] object-cover" />}
+            <div className="p-5 sm:p-6 flex flex-col flex-1">
+              {(promo.badge || promo.discountBadge) && (
+                <p className="mb-2 text-sm font-semibold">{[promo.badge, promo.discountBadge].filter(Boolean).join(' · ')}</p>
+              )}
+              <h3 className="font-sans text-xl font-bold leading-snug">
+                <EditableText label="Título" maxLength={80} value={promo.title} onChange={(title) => edit((config) => ({ promoCards: changeById(config.promoCards, promo.id, { title }) }))} />
+              </h3>
+              <p className="mt-2 mb-5 text-base leading-relaxed">
+                <EditableText label="Texto" maxLength={300} value={promo.description} onChange={(description) => edit((config) => ({ promoCards: changeById(config.promoCards, promo.id, { description }) }))} />
+              </p>
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
+                <p className="text-lg font-bold">
+                  {promo.codeOrPrice}
+                  {promo.originalPriceText && <s className="ml-2 text-sm font-normal">{promo.originalPriceText}</s>}
                 </p>
+                {button(promo)}
               </div>
-
-              <div
-                className={`flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t ${
-                  isPrimary ? 'border-white/20' : 'border-[#FFF4D1]'
-                }`}
-              >
-                <div className="flex items-baseline gap-1.5 shrink-0">
-                  {promo.actionType === 'coupon' ? (
-                    <span
-                      className={`text-xs sm:text-sm font-mono tracking-widest px-3 py-1.5 rounded-lg border ${
-                        isPrimary
-                          ? 'bg-white/20 text-white border-white/30'
-                          : 'bg-[#FFFBF0] text-[#2A2118] border-[#EADFC2]'
-                      }`}
-                    >
-                      {promo.codeOrPrice}
-                    </span>
-                  ) : (
-                    <>
-                      <span
-                        style={!isPrimary ? { color: state.theme.textHeadingColor } : undefined}
-                        className={`text-lg sm:text-xl font-serif ${isPrimary ? 'text-white' : ''}`}
-                      >
-                        {promo.codeOrPrice}
-                      </span>
-                      {promo.originalPriceText && (
-                        <span className={`text-xs line-through ${isPrimary ? 'text-white/60' : 'text-[#a89988]'}`}>
-                          {promo.originalPriceText}
-                        </span>
-                      )}
-                    </>
-                  )}
+              {pageEditing && (
+                <div className="mt-4 pt-3 border-t border-ink/20 flex gap-5 text-sm font-semibold">
+                  <button type="button" onClick={() => setEditing(promo)} className="py-2 underline underline-offset-4 cursor-pointer">Editar</button>
+                  <RemoveButton
+                    name={promo.title}
+                    onClick={() => edit((config) => ({ promoCards: config.promoCards.filter((p) => p.id !== promo.id) }))}
+                  />
                 </div>
-
-                {promo.actionType === 'coupon' ? (
-                  <button
-                    type="button"
-                    onClick={() => onApplyCoupon(promo.actionTarget || promo.codeOrPrice)}
-                    style={
-                      isPrimary
-                        ? { color: state.theme.textHeadingColor }
-                        : { backgroundColor: state.theme.primaryColor }
-                    }
-                    className={`px-4 py-2 rounded-full text-xs font-serif font-bold uppercase tracking-wider transition-all cursor-pointer hover:scale-105 shrink-0 ${
-                      isPrimary ? 'bg-[#FFFBF0] hover:bg-white' : 'text-white'
-                    }`}
-                  >
-                    {promo.ctaText}
-                  </button>
-                ) : promo.actionType === 'pack' ? (
-                  <button
-                    type="button"
-                    onClick={() => onSelectPack(promo.actionTarget || 'pack-12')}
-                    style={
-                      isPrimary
-                        ? { color: state.theme.textHeadingColor }
-                        : { backgroundColor: state.theme.primaryColor }
-                    }
-                    className={`px-3.5 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-serif uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 hover:scale-105 shrink-0 whitespace-nowrap ml-auto ${
-                      isPrimary ? 'bg-[#FFFBF0] hover:bg-white font-bold' : 'text-white'
-                    }`}
-                  >
-                    <span>{promo.ctaText}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                ) : (
-                  <a
-                    href={promo.actionTarget || '#catalogo'}
-                    style={
-                      isPrimary
-                        ? { color: state.theme.textHeadingColor }
-                        : { backgroundColor: state.theme.primaryColor }
-                    }
-                    className={`px-4 py-2 rounded-full text-xs font-serif uppercase tracking-wider transition-all hover:scale-105 shrink-0 ${
-                      isPrimary ? 'bg-[#FFFBF0] hover:bg-white font-bold' : 'text-white'
-                    }`}
-                  >
-                    {promo.ctaText}
-                  </a>
-                )}
-              </div>
+              )}
             </div>
-          );
-        })}
+          </article>
+        ))}
       </div>
 
-      {/* Inline Modal to Edit a Promo Card */}
-      {editingPromo && (
-        <div
-          data-lenis-prevent="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/70 backdrop-blur-xs"
-          onClick={() => setEditingPromo(null)}
-        >
-          <div
-            data-lenis-prevent="true"
-            className="w-full max-w-lg bg-white border border-[#EADFC2] rounded-3xl p-6 shadow-2xl space-y-4 text-xs"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-[#FFF4D1] pb-3">
-              <h4 className="font-serif font-bold text-lg text-[#2A2118]">
-                Editar Tarjeta Promocional
-              </h4>
-              <button
-                type="button"
-                onClick={() => setEditingPromo(null)}
-                className="p-1.5 rounded-full text-[#7a6a58] hover:text-[#2A2118] cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block font-serif font-bold text-[#2A2118] mb-1">Insignia Izquierda:</label>
-                <input
-                  type="text"
-                  value={editingPromo.badge}
-                  onChange={(e) => setEditingPromo({ ...editingPromo, badge: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
-                />
-              </div>
-              <div>
-                <label className="block font-serif font-bold text-[#2A2118] mb-1">% o Etiqueta Derecha:</label>
-                <input
-                  type="text"
-                  placeholder="Ej: -20% DTO"
-                  value={editingPromo.discountBadge}
-                  onChange={(e) => setEditingPromo({ ...editingPromo, discountBadge: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block font-serif font-bold text-[#2A2118] mb-1">Título de la Promoción:</label>
-              <input
-                type="text"
-                value={editingPromo.title}
-                onChange={(e) => setEditingPromo({ ...editingPromo, title: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
-              />
-            </div>
-
-            <div>
-              <label className="block font-serif font-bold text-[#2A2118] mb-1">Descripción:</label>
-              <textarea
-                rows={2}
-                value={editingPromo.description}
-                onChange={(e) => setEditingPromo({ ...editingPromo, description: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label className="block font-serif font-bold text-[#2A2118] mb-1">Precio o Código:</label>
-                <input
-                  type="text"
-                  value={editingPromo.codeOrPrice}
-                  onChange={(e) => setEditingPromo({ ...editingPromo, codeOrPrice: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
-                />
-              </div>
-              <div>
-                <label className="block font-serif font-bold text-[#2A2118] mb-1">Precio Tachado (Opc.):</label>
-                <input
-                  type="text"
-                  placeholder="Ej: $62.00"
-                  value={editingPromo.originalPriceText || ''}
-                  onChange={(e) => setEditingPromo({ ...editingPromo, originalPriceText: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
-                />
-              </div>
-              <div>
-                <label className="block font-serif font-bold text-[#2A2118] mb-1">Texto del Botón:</label>
-                <input
-                  type="text"
-                  value={editingPromo.ctaText}
-                  onChange={(e) => setEditingPromo({ ...editingPromo, ctaText: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label className="block font-serif font-bold text-[#2A2118] mb-1">Tipo de Acción:</label>
+      {editing && (
+        <Dialog title={editing.id ? 'Editar promoción' : 'Agregar promoción'} onClose={() => setEditing(null)} keepOnOutsideClick>
+          <form onSubmit={handleSave} className="space-y-4">
+            <label className={labelClass}>
+              Título
+              <input required maxLength={80} value={editing.title} onChange={(e) => change({ title: e.target.value })} className={fieldClass} />
+            </label>
+            <label className={labelClass}>
+              Texto
+              <textarea rows={3} maxLength={300} value={editing.description} onChange={(e) => change({ description: e.target.value })} className={`${fieldClass} h-auto py-3`} />
+            </label>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <label className={labelClass}>
+                Etiqueta
+                <input maxLength={40} placeholder="Ej: Solo esta semana" value={editing.badge} onChange={(e) => change({ badge: e.target.value })} className={fieldClass} />
+              </label>
+              <label className={labelClass}>
+                Descuento
+                <input maxLength={30} placeholder="Ej: -20%" value={editing.discountBadge} onChange={(e) => change({ discountBadge: e.target.value })} className={fieldClass} />
+              </label>
+              <label className={labelClass}>
+                Precio o código
+                <input maxLength={40} value={editing.codeOrPrice} onChange={(e) => change({ codeOrPrice: e.target.value })} className={fieldClass} />
+              </label>
+              <label className={labelClass}>
+                Precio anterior
+                <input maxLength={20} value={editing.originalPriceText ?? ''} onChange={(e) => change({ originalPriceText: e.target.value })} className={fieldClass} />
+              </label>
+              <label className={labelClass}>
+                Texto del botón
+                <input required maxLength={40} value={editing.ctaText} onChange={(e) => change({ ctaText: e.target.value })} className={fieldClass} />
+              </label>
+              <label className={labelClass}>
+                Al tocar el botón
                 <select
-                  value={editingPromo.actionType}
-                  onChange={(e) => setEditingPromo({ ...editingPromo, actionType: e.target.value as any })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
+                  value={editing.actionType}
+                  onChange={(e) => {
+                    const actionType = e.target.value as PromoCardItem['actionType'];
+                    const actionTarget =
+                      actionType === 'coupon' ? coupons[0]?.code ?? '' : actionType === 'pack' ? state.packs[0]?.id ?? '' : '#sabores';
+                    change({ actionType, actionTarget });
+                  }}
+                  className={fieldClass}
                 >
-                  <option value="coupon">Activar Cupón</option>
-                  <option value="pack">Abrir Cofre / Pack</option>
-                  <option value="link">Ir a Sección / Link</option>
+                  <option value="link">Ir a una sección o página</option>
+                  <option value="coupon">Usar un cupón</option>
+                  <option value="pack">Armar un cofre</option>
                 </select>
-              </div>
-              <div>
-                <label className="block font-serif font-bold text-[#2A2118] mb-1">Código / Destino:</label>
-                <input
-                  type="text"
-                  value={editingPromo.actionTarget}
-                  onChange={(e) => setEditingPromo({ ...editingPromo, actionTarget: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
-                />
-              </div>
-              <div>
-                <label className="block font-serif font-bold text-[#2A2118] mb-1">Estilo de Tarjeta:</label>
-                <select
-                  value={editingPromo.styleVariant}
-                  onChange={(e) => setEditingPromo({ ...editingPromo, styleVariant: e.target.value as any })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]"
-                >
-                  <option value="primary">Color Principal</option>
-                  <option value="white">Blanco Elegante</option>
-                  <option value="cream">Crema Satinado</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between p-3 rounded-xl bg-[#FFFBF0] border border-[#EADFC2]">
-              <span className="font-serif font-bold text-[#2A2118]">Fotografía Opcional en la Tarjeta:</span>
-              <div className="flex items-center gap-2">
-                <label
-                  style={{ backgroundColor: state.theme.primaryColor }}
-                  className="px-3 py-1.5 rounded-lg text-white font-serif font-bold cursor-pointer flex items-center gap-1.5"
-                >
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>{editingPromo.image ? 'Cambiar Foto' : 'Subir Foto'}</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (!file) return;
-                      const reader = new FileReader();
-                      reader.onload = () => {
-                        if (typeof reader.result === 'string') {
-                          setEditingPromo({ ...editingPromo, image: reader.result });
-                        }
-                      };
-                      reader.readAsDataURL(file);
-                    }}
-                    className="hidden"
-                  />
+              </label>
+              {editing.actionType === 'link' ? (
+                <LinkField value={editing.actionTarget} onCommit={(actionTarget) => change({ actionTarget })} />
+              ) : (
+                <label className={labelClass}>
+                  {editing.actionType === 'coupon' ? 'Cupón' : 'Cofre'}
+                  <select value={editing.actionTarget} onChange={(e) => change({ actionTarget: e.target.value })} className={fieldClass}>
+                    {editing.actionType === 'coupon'
+                      ? coupons.map((c) => <option key={c.id} value={c.code}>{c.code}</option>)
+                      : state.packs.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+                  </select>
                 </label>
-                {editingPromo.image && (
-                  <button
-                    type="button"
-                    onClick={() => setEditingPromo({ ...editingPromo, image: undefined })}
-                    className="px-2 py-1.5 rounded-lg bg-rose-100 text-rose-800 font-bold cursor-pointer"
-                  >
-                    Quitar
-                  </button>
-                )}
-              </div>
+              )}
+              <label className={labelClass}>
+                Fondo
+                <select value={editing.styleVariant} onChange={(e) => change({ styleVariant: e.target.value as PromoCardItem['styleVariant'] })} className={fieldClass}>
+                  <option value="primary">Amarillo</option>
+                  <option value="white">Blanco</option>
+                  <option value="cream">Gris claro</option>
+                </select>
+              </label>
             </div>
-
-            <div className="flex justify-end gap-2 pt-2 border-t border-[#FFF4D1]">
-              <button
-                type="button"
-                onClick={() => setEditingPromo(null)}
-                className="px-4 py-2 rounded-xl text-[#7a6a58] font-serif cursor-pointer"
-              >
-                Cancelar
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  savePromoCard(editingPromo);
-                  setEditingPromo(null);
-                }}
-                style={{ backgroundColor: state.theme.primaryColor }}
-                className="px-5 py-2 rounded-xl text-white font-serif font-bold flex items-center gap-1.5 cursor-pointer"
-              >
-                <Check className="w-4 h-4" />
-                <span>Guardar Cambios</span>
-              </button>
+            <div className="flex flex-wrap items-center gap-3">
+              {editing.image && <Photo eager src={editing.image} alt="" className="w-24 h-16 rounded-lg object-cover" />}
+              <PhotoButton label={editing.image ? 'Cambiar foto' : 'Agregar foto'} onPhoto={(image) => change({ image })} />
+              {editing.image && (
+                <button type="button" onClick={() => change({ image: undefined })} className="py-2 text-sm font-semibold underline underline-offset-4 cursor-pointer">Quitar foto</button>
+              )}
             </div>
-          </div>
-        </div>
+            <button type="submit" className={`${primaryButton} w-full`}>Guardar</button>
+          </form>
+        </Dialog>
       )}
-    </section>
+    </Section>
   );
 }
-
