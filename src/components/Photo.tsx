@@ -1,4 +1,5 @@
-import { ReactNode, useEffect, useRef, useState } from 'react';
+import { ReactNode, useContext, useEffect, useRef, useState } from 'react';
+import { DefaultPhotosReady } from '../context/CustomizationContext';
 import { isPhotoRef, loadPhoto, loadedPhoto } from '../lib/photos';
 
 interface PhotoProps {
@@ -13,22 +14,30 @@ interface PhotoProps {
 
 /** Any photo of the site: a file, a link, or one uploaded by the owner. */
 export default function Photo({ src, alt, className = '', eager = false, fallback = null }: PhotoProps) {
+  const defaultsReady = useContext(DefaultPhotosReady);
+  const sample = !eager && src?.startsWith('/src/assets/images/');
+  const waiting = sample && !defaultsReady;
   const stored = isPhotoRef(src);
   const [failed, setFailed] = useState('');
-  const [, setLoaded] = useState('');
+  const [visibleSrc, setVisibleSrc] = useState('');
   const placeholder = useRef<HTMLDivElement>(null);
-  const image = stored ? loadedPhoto(src!) : src;
+  const deferSample = sample && (waiting || visibleSrc !== src);
+  const image = stored ? loadedPhoto(src!) : deferSample ? undefined : src;
 
   useEffect(() => {
-    if (!stored || !src || loadedPhoto(src)) return;
+    if (!src || waiting || image || failed === src) return;
     let active = true;
     const load = () => {
+      if (!stored) {
+        setVisibleSrc(src);
+        return;
+      }
       loadPhoto(src).then(
-        () => active && setLoaded(src),
+        () => active && setVisibleSrc(src),
         () => active && setFailed(src)
       );
     };
-    if (eager || !placeholder.current) {
+    if (eager || !placeholder.current || typeof IntersectionObserver === 'undefined') {
       load();
       return () => {
         active = false;
@@ -40,14 +49,14 @@ export default function Photo({ src, alt, className = '', eager = false, fallbac
         observer.disconnect();
         load();
       },
-      { rootMargin: '600px' }
+      { rootMargin: stored ? '400px' : '150px' }
     );
     observer.observe(placeholder.current);
     return () => {
       active = false;
       observer.disconnect();
     };
-  }, [src, stored, eager]);
+  }, [src, stored, eager, waiting, image, failed]);
 
   if (!src || failed === src) return fallback;
   if (!image) return <div ref={placeholder} role="img" aria-label={alt || undefined} aria-hidden={!alt || undefined} className={`bg-line ${className}`} />;
@@ -57,6 +66,7 @@ export default function Photo({ src, alt, className = '', eager = false, fallbac
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
       fetchPriority={eager ? 'high' : undefined}
+      decoding={eager ? 'auto' : 'async'}
       referrerPolicy="no-referrer"
       onError={() => setFailed(src)}
       className={className}

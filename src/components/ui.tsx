@@ -9,7 +9,7 @@ export const primaryButton =
 export const outlineButton =
   'min-h-12 px-6 py-2 rounded-full border border-ink bg-white hover:bg-mist text-ink text-base font-semibold inline-flex items-center justify-center gap-2 text-center transition-colors cursor-pointer';
 export const fieldClass =
-  'mt-1 w-full h-12 px-4 rounded-xl border border-[#8F867A] bg-white text-base text-ink placeholder:text-muted focus:outline-2 focus:outline-ink';
+  'mt-1 min-w-0 max-w-full w-full h-12 px-4 rounded-xl border border-[#8F867A] bg-white text-base text-ink placeholder:text-muted focus:outline-2 focus:outline-ink';
 export const labelClass = 'block text-sm font-semibold text-ink';
 export const cardClass = 'bg-white border border-line rounded-2xl';
 
@@ -97,7 +97,6 @@ export function Dialog({ title, onClose, children, footer, side = false, wide = 
     <dialog
       ref={ref}
       aria-labelledby={titleId}
-      data-lenis-prevent="true"
       onCancel={(e) => {
         if (e.target !== ref.current) return; // file pickers also send "cancel"
         e.preventDefault();
@@ -111,7 +110,7 @@ export function Dialog({ title, onClose, children, footer, side = false, wide = 
       }}
       className={`${shape} p-0 overflow-hidden bg-white text-ink backdrop:bg-ink/60`}
     >
-      <div className={`flex flex-col ${side ? 'h-full' : 'max-h-[94dvh] sm:max-h-[90dvh]'}`}>
+      <div className={`dialog-layout flex flex-col ${side ? 'h-full' : 'max-h-[94dvh] sm:max-h-[90dvh]'}`}>
         <div className="shrink-0 pl-5 sm:pl-6 pr-3 py-3 flex items-center justify-between gap-3 border-b border-line">
           <h2 id={titleId} className="font-sans text-lg sm:text-xl font-bold">{title}</h2>
           <button
@@ -123,8 +122,8 @@ export function Dialog({ title, onClose, children, footer, side = false, wide = 
             <X className="w-5 h-5" />
           </button>
         </div>
-        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-5 sm:p-6">{children}</div>
-        {footer && <div className="shrink-0 px-5 sm:px-6 py-4 border-t border-line bg-white">{footer}</div>}
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3 min-[360px]:p-5 sm:p-6">{children}</div>
+        {footer && <div className="dialog-footer shrink-0 px-3 min-[360px]:px-5 sm:px-6 py-4 border-t border-line bg-white">{footer}</div>}
       </div>
     </dialog>
   );

@@ -39,11 +39,13 @@ async function fetchPhoto(ref: string): Promise<string> {
 
   const data = (await getDoc(doc(db, COLLECTION, id))).data()?.data;
   if (typeof data !== 'string') throw new Error(`Photo ${id} not found`);
-  await cache?.put(`/${CACHE_NAME}/${id}`, new Response(data)).catch(() => undefined);
+  void cache?.put(`/${CACHE_NAME}/${id}`, new Response(data)).catch(() => undefined);
   return data;
 }
 
 export function loadPhoto(ref: string): Promise<string> {
+  const cached = loaded.get(ref);
+  if (cached) return Promise.resolve(cached);
   let pending = loading.get(ref);
   if (!pending) {
     pending = fetchPhoto(ref).then((data) => {

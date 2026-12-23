@@ -10,9 +10,9 @@ const section = (id: string, name: string, description: string, enabled = false)
 
 export const DEFAULT_SECTIONS_ORDER: SectionOrderItem[] = [
   section('hero', 'Portada', 'Foto grande, título y botón para pedir', true),
-  section('favorites', 'Las favoritas', 'Tres empanadas destacadas', true),
   section('menu', 'Carta', 'Todas las empanadas y salsas, por unidad', true),
   section('boxBuilder', 'Cofres', 'Cajas de varias unidades para armar o pedir surtidas', true),
+  section('favorites', 'Las favoritas', 'Tres empanadas destacadas', true),
   section('craftStory', 'Nuestra historia', 'Quiénes son y cómo hacen las empanadas', true),
   section('locationMap', 'Locales', 'Direcciones, horarios y mapa', true),
   section('promos', 'Promociones', 'Ofertas y cupones activos'),
@@ -87,7 +87,7 @@ const copy = (title: string, description = ''): SectionHeaderCopy => ({ badge: '
 
 export const DEFAULT_SECTION_HEADERS: Record<string, SectionHeaderCopy> = {
   favorites: copy('Las favoritas'),
-  menu: copy('Carta'),
+  menu: copy('La carta'),
   boxBuilder: copy('Cofres para compartir', 'Elige el tamaño y los sabores. Las salsas van incluidas.'),
   craftStory: copy(
     'De nuestra tierra, a tu mesa',

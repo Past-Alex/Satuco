@@ -1,33 +1,24 @@
-import { Fragment, useState, useEffect, useRef } from 'react';
-import Lenis from 'lenis';
-import { motion } from 'motion/react';
-import { ShoppingBag } from 'lucide-react';
+import { Fragment, lazy, memo, Suspense, useState, useEffect, useRef } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import PromosSection from './components/PromosSection';
-import BoxBuilderDialog from './components/BoxBuilderDialog';
 import CofresSection from './components/CofresSection';
 import CartaSection from './components/CartaSection';
 import FavoritesSection from './components/FavoritesSection';
 import SaucesSection from './components/SaucesSection';
-import BakingGuideSection from './components/BakingGuideSection';
-import CraftStorySection from './components/CraftStorySection';
-import PhotoGallerySection from './components/PhotoGallerySection';
-import LocationMapSection from './components/LocationMapSection';
-import PaymentGatewaySection from './components/PaymentGatewaySection';
+import BakingGuideSectionView from './components/BakingGuideSection';
+import CraftStorySectionView from './components/CraftStorySection';
+import PhotoGallerySectionView from './components/PhotoGallerySection';
+import LocationMapSectionView from './components/LocationMapSection';
+import PaymentGatewaySectionView from './components/PaymentGatewaySection';
 import OrderTrackingSection from './components/OrderTrackingSection';
-import CateringSection from './components/CateringSection';
-import ReviewsSection from './components/ReviewsSection';
-import FaqSection from './components/FaqSection';
+import CateringSectionView from './components/CateringSection';
+import ReviewsSectionView from './components/ReviewsSection';
+import FaqSectionView from './components/FaqSection';
 import LocationFooter from './components/LocationFooter';
-import DishDetailModal from './components/DishDetailModal';
-import CartDrawer from './components/CartDrawer';
-import AddressModal from './components/AddressModal';
-import AdminLoginModal from './components/AdminLoginModal';
-import EditorBar from './components/EditorBar';
+import BuyBar from './components/BuyBar';
 import { SectionFrame } from './components/SectionEditing';
-import SettingsPanel, { SettingsTab } from './components/SettingsPanel';
-import WishlistModal from './components/WishlistModal';
+import type { SettingsTab } from './components/SettingsPanel';
 import Toast from './components/Toast';
 import CustomSectionRenderer from './components/CustomSectionRenderer';
 import { CustomizationProvider, IS_MOBILE_PREVIEW, useCustomization } from './context/CustomizationContext';
@@ -37,6 +28,23 @@ import { buildOrderInquiryLink } from './utils/orderMessage';
 import { buildAssortedBox, dishLineTotal } from './utils/pricing';
 import { dishShortName } from './utils/dishes';
 
+const CartDrawer = lazy(() => import('./components/CartDrawer'));
+const EditorBar = lazy(() => import('./components/EditorBar'));
+const AdminLoginModal = lazy(() => import('./components/AdminLoginModal'));
+const SettingsPanel = lazy(() => import('./components/SettingsPanel'));
+const BoxBuilderDialog = lazy(() => import('./components/BoxBuilderDialog'));
+const AddressModal = lazy(() => import('./components/AddressModal'));
+const WishlistModal = lazy(() => import('./components/WishlistModal'));
+const DishDetailModal = lazy(() => import('./components/DishDetailModal'));
+const BakingGuideSection = memo(BakingGuideSectionView);
+const PhotoGallerySection = memo(PhotoGallerySectionView);
+const CraftStorySection = memo(CraftStorySectionView);
+const LocationMapSection = memo(LocationMapSectionView);
+const PaymentGatewaySection = memo(PaymentGatewaySectionView);
+const CateringSection = memo(CateringSectionView);
+const ReviewsSection = memo(ReviewsSectionView);
+const FaqSection = memo(FaqSectionView);
+
 function AppContent() {
   const { state, isAdmin, editing } = useCustomization();
   const [selectedAddress, setSelectedAddress] = useState('');
@@ -45,13 +53,13 @@ function AppContent() {
   const [builderPackId, setBuilderPackId] = useState<string | null>(null);
   const [isAdminLoginOpen, setIsAdminLoginOpen] = useState(false);
   const [settingsTab, setSettingsTab] = useState<SettingsTab | null>(null);
-  const [searchQuery, setSearchQuery] = useState('');
 
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [packItems, setPackItems] = useState<BoxPackOrderItem[]>([]);
   const [sauceItems, setSauceItems] = useState<{ sauce: SauceItem; quantity: number }[]>([]);
   
-  const [isCartOpen, setIsCartOpen] = useState(false);
+  // Once opened, keep checkout mounted while an order awaits confirmation.
+  const [isCartOpen, setIsCartOpen] = useState<boolean | null>(null);
   const [selectedDish, setSelectedDish] = useState<Dish | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -74,61 +82,6 @@ function AppContent() {
   });
   const [requestedCoupon, setRequestedCoupon] = useState<{ code: string } | null>(null);
 
-  const lenisRef = useRef<Lenis | null>(null);
-
-  // Initialize Lenis for buttery-smooth momentum scrolling
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      prevent: (node) => {
-        return (
-          node.hasAttribute('data-lenis-prevent') ||
-          Boolean(node.closest('[data-lenis-prevent]'))
-        );
-      },
-    });
-
-    lenisRef.current = lenis;
-
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    const rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, []);
-
-  const isAnyModalOpen =
-    isAddressModalOpen ||
-    builderPackId !== null ||
-    isAdminLoginOpen ||
-    settingsTab !== null ||
-    isCartOpen ||
-    isWishlistOpen ||
-    selectedDish !== null;
-
-  // Pause Lenis and unlock natural modal scrolling when any modal or drawer is open
-  useEffect(() => {
-    if (lenisRef.current) {
-      if (isAnyModalOpen) {
-        lenisRef.current.stop();
-        document.body.style.overflow = 'hidden';
-      } else {
-        lenisRef.current.start();
-        document.body.style.overflow = '';
-      }
-    }
-  }, [isAnyModalOpen]);
-
-  // Top scroll reading progress bar
   const totalCartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0) +
     packItems.reduce((acc, p) => acc + p.pack.empanadasCount, 0) +
     sauceItems.reduce((acc, s) => acc + s.quantity, 0);
@@ -138,11 +91,20 @@ function AppContent() {
   const subtotalSauces = sauceItems.reduce((acc, s) => acc + s.sauce.price * s.quantity, 0);
   const cartSubtotal = subtotalDishes + subtotalPacks + subtotalSauces;
 
+  const freeShippingThreshold = state.pricingRules.freeShippingThreshold ?? state.restaurantInfo.freeShippingThreshold ?? 20;
+  const showBuyBar = totalCartCount > 0 && !isCartOpen;
+
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => {
       setToastMessage(null);
     }, 4000);
+  };
+
+  // On phones the buy bar already tells it, and the notice would cover the products
+  const showAdded = (msg: string) => {
+    if (isCartOpen || (!isAdmin && window.matchMedia('(max-width: 639px)').matches)) return;
+    showToast(msg);
   };
 
   const handleToggleWishlist = (dishId: string) => {
@@ -204,7 +166,7 @@ function AppContent() {
     });
 
     soundFx.playCrunch();
-    showToast(`Añadido: ${quantity} ${dishShortName(dish)}`);
+    showAdded(`Añadido: ${quantity} ${dishShortName(dish)}`);
   };
 
   // Add custom configured box
@@ -224,7 +186,7 @@ function AppContent() {
       return [...prev, { sauce, quantity: 1 }];
     });
     soundFx.playBoxDrop();
-    showToast(`Añadido: ${sauce.name}`);
+    showAdded(`Añadido: ${sauce.name}`);
   };
 
   const handleUpdateQuantity = (index: number, quantity: number) => {
@@ -287,7 +249,7 @@ function AppContent() {
       case 'favorites':
         return <FavoritesSection {...dishList} />;
       case 'menu':
-        return <CartaSection {...dishList} sauceItems={sauceItems} onSetSauceQuantity={handleSetSauceQuantity} />;
+        return <CartaSection {...dishList} onBuildBox={setBuilderPackId} sauceItems={sauceItems} onSetSauceQuantity={handleSetSauceQuantity} />;
       case 'boxBuilder':
         return (
           <CofresSection
@@ -328,7 +290,7 @@ function AppContent() {
 
   return (
     <div 
-      className={`min-h-screen text-ink selection:bg-ink/20 ${isAdmin && !IS_MOBILE_PREVIEW ? 'pb-24 bg-ink' : 'bg-white'}`}
+      className={`min-h-screen text-ink selection:bg-ink/20 ${isAdmin && !IS_MOBILE_PREVIEW ? 'pb-24 bg-ink' : 'bg-white'} ${showBuyBar && !isAdmin ? 'max-sm:pb-24' : ''}`}
     >
       {/* Header with Address Picker, E-Commerce Search, Free Shipping Tracker & Sound FX */}
       <Navbar
@@ -340,8 +302,6 @@ function AppContent() {
         onOpenOrderTracking={handleTrackOrder}
         onSelectDish={(dish) => setSelectedDish(dish)}
         selectedAddress={selectedAddress}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
       />
 
       <main>
@@ -367,82 +327,96 @@ function AppContent() {
       {/* Footer */}
       <LocationFooter onOpenAdmin={handleOpenAdminTrigger} />
 
-      {isAdmin && !IS_MOBILE_PREVIEW && <EditorBar onOpenSettings={() => setSettingsTab('productos')} onMessage={showToast} />}
+      <Suspense fallback={null}>
+        {isAdmin && !IS_MOBILE_PREVIEW && <EditorBar onOpenSettings={() => setSettingsTab('productos')} onMessage={showToast} />}
+      </Suspense>
 
-      {totalCartCount > 0 && !isCartOpen && (
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className={`fixed right-4 sm:right-6 z-40 ${isAdmin && !IS_MOBILE_PREVIEW ? 'bottom-28' : 'bottom-5'}`}>
-          <button
-            type="button"
-            onClick={() => setIsCartOpen(true)}
-            className="h-14 px-6 rounded-full bg-ink hover:bg-black text-white text-base font-bold shadow-xl flex items-center gap-3 cursor-pointer transition-colors"
-          >
-            <ShoppingBag className="w-5 h-5" />
-            Ver carrito
-            <span className="tabular-nums">${cartSubtotal.toFixed(2)}</span>
-          </button>
-        </motion.div>
-      )}
-
-      {builderPackId !== null && (
-        <BoxBuilderDialog initialPackId={builderPackId} onClose={() => setBuilderPackId(null)} onAddBox={handleAddBoxToCart} />
-      )}
-
-      {isAddressModalOpen && (
-        <AddressModal onClose={() => setIsAddressModalOpen(false)} currentAddress={selectedAddress} onSelectAddress={setSelectedAddress} />
-      )}
-
-      {selectedDish && (
-        <DishDetailModal key={selectedDish.id} dish={selectedDish} onClose={() => setSelectedDish(null)} onAddToCart={handleAddToCart} />
-      )}
-
-      {isWishlistOpen && (
-        <WishlistModal
-          onClose={() => setIsWishlistOpen(false)}
-          wishlistIds={wishlistIds}
-          onToggleWishlist={handleToggleWishlist}
-          onAddAllToCart={(dishes) => {
-            dishes.forEach((dish) => handleAddToCart(dish));
-            if (dishes.length > 1) showToast(`Añadidas ${dishes.length} empanadas`);
-          }}
-          onSelectDish={(dish) => {
-            setIsWishlistOpen(false);
-            setSelectedDish(dish);
-          }}
+      {showBuyBar && (
+        <BuyBar
+          count={totalCartCount}
+          subtotal={cartSubtotal}
+          missingForFreeDelivery={Math.max(0, freeShippingThreshold - cartSubtotal)}
+          aboveEditor={isAdmin && !IS_MOBILE_PREVIEW}
+          onOpenCart={() => setIsCartOpen(true)}
         />
       )}
 
-      <CartDrawer
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-        items={cartItems}
-        packItems={packItems}
-        sauceItems={sauceItems}
-        deliveryAddress={selectedAddress}
-        onUpdateQuantity={handleUpdateQuantity}
-        onRemovePackItem={handleRemovePackItem}
-        onSetSauceQuantity={handleSetSauceQuantity}
-        onClearCart={handleClearCart}
-        requestedCoupon={requestedCoupon}
-        onOrderPlaced={(order) => {
-          setLastConfirmedOrderId(order.orderId);
-          try {
-            localStorage.setItem('satuco_last_order', order.orderId);
-          } catch {}
-        }}
-      />
+      <Suspense fallback={null}>
+        {builderPackId !== null && (
+          <BoxBuilderDialog initialPackId={builderPackId} onClose={() => setBuilderPackId(null)} onAddBox={handleAddBoxToCart} />
+        )}
+      </Suspense>
+
+      <Suspense fallback={null}>
+        {isAddressModalOpen && (
+          <AddressModal onClose={() => setIsAddressModalOpen(false)} currentAddress={selectedAddress} onSelectAddress={setSelectedAddress} />
+        )}
+      </Suspense>
+
+      <Suspense fallback={null}>
+        {selectedDish && (
+          <DishDetailModal key={selectedDish.id} dish={selectedDish} onClose={() => setSelectedDish(null)} onAddToCart={handleAddToCart} />
+        )}
+      </Suspense>
+
+      <Suspense fallback={null}>
+        {isWishlistOpen && (
+          <WishlistModal
+            onClose={() => setIsWishlistOpen(false)}
+            wishlistIds={wishlistIds}
+            onToggleWishlist={handleToggleWishlist}
+            onAddAllToCart={(dishes) => {
+              dishes.forEach((dish) => handleAddToCart(dish));
+              if (dishes.length > 1) showToast(`Añadidas ${dishes.length} empanadas`);
+            }}
+            onSelectDish={(dish) => {
+              setIsWishlistOpen(false);
+              setSelectedDish(dish);
+            }}
+          />
+        )}
+      </Suspense>
+
+      <Suspense fallback={null}>
+        {isCartOpen !== null && (
+          <CartDrawer
+            isOpen={isCartOpen}
+            onClose={() => setIsCartOpen(false)}
+            items={cartItems}
+            packItems={packItems}
+            sauceItems={sauceItems}
+            deliveryAddress={selectedAddress}
+            onUpdateQuantity={handleUpdateQuantity}
+            onRemovePackItem={handleRemovePackItem}
+            onSetSauceQuantity={handleSetSauceQuantity}
+            onClearCart={handleClearCart}
+            requestedCoupon={requestedCoupon}
+            onOrderPlaced={(order) => {
+              setLastConfirmedOrderId(order.orderId);
+              try {
+                localStorage.setItem('satuco_last_order', order.orderId);
+              } catch {}
+            }}
+          />
+        )}
+      </Suspense>
 
       {/* Admin Modals */}
-      {isAdminLoginOpen && (
-        <AdminLoginModal
-          onClose={() => setIsAdminLoginOpen(false)}
-          onSuccess={() => {
-            setIsAdminLoginOpen(false);
-            showToast('Ya puedes editar: toca un texto o una foto.');
-          }}
-        />
-      )}
+      <Suspense fallback={null}>
+        {isAdminLoginOpen && (
+          <AdminLoginModal
+            onClose={() => setIsAdminLoginOpen(false)}
+            onSuccess={() => {
+              setIsAdminLoginOpen(false);
+              showToast('Ya puedes editar: toca un texto o una foto.');
+            }}
+          />
+        )}
+      </Suspense>
 
-      {isAdmin && settingsTab && <SettingsPanel initialTab={settingsTab} onClose={() => setSettingsTab(null)} />}
+      <Suspense fallback={null}>
+        {isAdmin && settingsTab && <SettingsPanel initialTab={settingsTab} onClose={() => setSettingsTab(null)} />}
+      </Suspense>
 
       <Toast message={toastMessage} onClose={() => setToastMessage(null)} />
     </div>

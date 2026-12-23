@@ -44,6 +44,9 @@ interface CustomizationContextType {
 
 const CustomizationContext = createContext<CustomizationContextType | undefined>(undefined);
 
+// On a first visit, give the published photos a chance to replace the samples.
+export const DefaultPhotosReady = createContext(true);
+
 function readStoredConfig(): AppCustomizationState {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
@@ -59,6 +62,12 @@ export const CustomizationProvider: React.FC<{ children: React.ReactNode }> = ({
   const [synced, setSynced] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [preview, setPreview] = useState(IS_MOBILE_PREVIEW);
+  const [allowDefaults, setAllowDefaults] = useState(published !== INITIAL_STATE);
+  useEffect(() => {
+    if (synced || allowDefaults) return;
+    const timer = window.setTimeout(() => setAllowDefaults(true), 800);
+    return () => window.clearTimeout(timer);
+  }, [synced, allowDefaults]);
   const draft = useDraft(published, isAdmin && synced, IS_MOBILE_PREVIEW);
   const state = (isAdmin && draft.draft) || published;
 
@@ -143,7 +152,7 @@ export const CustomizationProvider: React.FC<{ children: React.ReactNode }> = ({
         importBackup,
       }}
     >
-      {children}
+      <DefaultPhotosReady.Provider value={synced || allowDefaults}>{children}</DefaultPhotosReady.Provider>
     </CustomizationContext.Provider>
   );
 };

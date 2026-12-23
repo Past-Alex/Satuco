@@ -10,7 +10,7 @@ interface EditorBarProps {
 }
 
 const barButton =
-  'h-11 px-2.5 sm:px-4 rounded-full hover:bg-white/15 inline-flex items-center justify-center gap-2 text-sm font-semibold whitespace-nowrap cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
+  'h-11 px-1 sm:px-2 lg:px-4 rounded-full hover:bg-white/15 inline-flex items-center justify-center gap-2 text-sm font-semibold whitespace-nowrap cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
 const smallButton = 'min-h-9 px-1 text-sm underline underline-offset-4 whitespace-nowrap cursor-pointer';
 
 /** Always at the bottom for the admin: state of the draft, undo, preview and publish. */
@@ -80,7 +80,7 @@ export default function EditorBar({ onOpenSettings, onMessage }: EditorBarProps)
             </button>
           </div>
 
-          <div className="flex items-center justify-between sm:justify-end gap-1 sm:gap-2">
+          <div className="flex items-center overflow-x-auto sm:shrink-0 justify-between sm:justify-end gap-1 sm:gap-2">
             {preview ? (
               <>
                 <button type="button" onClick={closePreview} className={barButton}><Pencil className="w-4 h-4" />Seguir editando</button>
@@ -100,7 +100,7 @@ export default function EditorBar({ onOpenSettings, onMessage }: EditorBarProps)
               type="button"
               disabled={!ready || !hasChanges || publishing}
               onClick={handlePublish}
-              className="h-11 px-4 sm:px-6 rounded-full bg-brand hover:bg-brand-hover text-ink text-sm font-bold whitespace-nowrap cursor-pointer disabled:bg-white/20 disabled:text-white/70 disabled:cursor-not-allowed"
+              className="h-11 px-2 sm:px-4 lg:px-6 rounded-full bg-brand hover:bg-brand-hover text-ink text-sm font-bold whitespace-nowrap cursor-pointer disabled:bg-white/20 disabled:text-white/70 disabled:cursor-not-allowed"
             >
               {publishing ? 'Publicando…' : 'Publicar'}
             </button>
